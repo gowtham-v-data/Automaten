@@ -1,0 +1,465 @@
+import type { WebContentsView } from 'electron'
+import type { ActionResult, BrowserAction, PageContext } from '@shared/types'
+import type { TabManager } from './tab-manager'
+
+export class BrowserBridge {
+  private tabManager: TabManager
+
+  constructor(tabManager: TabManager) {
+    this.tabManager = tabManager
+  }
+
+  async getPageContext(): Promise<PageContext | null> {
+    const activeTab = this.tabManager.getActiveTabView()
+    if (!activeTab) return null
+
+    const { view, info } = activeTab
+    if (!info.url || info.url === '' || info.url === 'orbit://newtab') {
+      return {
+        url: 'orbit://newtab',
+        title: 'New Tab',
+        metaDescription: '',
+        textContent: 'Project Orbit New Tab Page',
+        interactiveElements: [],
+        capturedAt: Date.now()
+      }
+    }
+
+    try {
+      const extracted = await view.webContents.executeJavaScript(`
+        (() => {
+          const metaDescEl = document.querySelector('meta[name="description"]');
+          const metaDescription = metaDescEl ? (metaDescEl.getAttribute('content') || '') : '';
+          const bodyText = (document.body ? document.body.innerText : '')
+            .replace(/\\s+/g, ' ')
+            .trim()
+            .slice(0, 12000);
+
+          const selectorCandidates = document.querySelectorAll(
+            'a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="link"], [role="textbox"], [contenteditable="true"]'
+          );
+          const interactiveElements = [];
+          let index = 0;
+
+          for (const el of selectorCandidates) {
+            if (index >= 50) break;
+            if (el.getAttribute('aria-hidden') === 'true') continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.width < 4 || rect.height < 4) continue;
+
+            const style = window.getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+
+            el.setAttribute('data-orbit-idx', String(index));
+            const tag = el.tagName.toLowerCase();
+            const type = el.getAttribute('type') || el.getAttribute('role') || undefined;
+            const text = (el.innerText || el.getAttribute('value') || '').replace(/\\s+/g, ' ').trim().slice(0, 80);
+            const placeholder = el.getAttribute('placeholder') || undefined;
+            const ariaLabel = el.getAttribute('aria-label') || el.getAttribute('title') || undefined;
+            const href = el.getAttribute('href') || undefined;
+
+            interactiveElements.push({
+              index,
+              tag,
+              type,
+              text,
+              placeholder,
+              ariaLabel,
+              href,
+              selector: '[data-orbit-idx="' + index + '"]'
+            });
+            index++;
+          }
+
+          return {
+            url: window.location.href,
+            title: document.title || '',
+            metaDescription,
+            textContent: bodyText,
+            interactiveElements
+          };
+        })()
+      `)
+
+      return {
+        ...extracted,
+        capturedAt: Date.now()
+      }
+    } catch (err) {
+      console.error('Failed to extract page context:', err)
+      return {
+        url: info.url,
+        title: info.title,
+        metaDescription: '',
+        textContent: '',
+        interactiveElements: [],
+        capturedAt: Date.now()
+      }
+    }
+  }
+
+  async executeAction(action: BrowserAction): Promise<ActionResult> {
+    const activeTab = this.tabManager.getActiveTabView()
+    if (!activeTab) {
+      return { success: false, message: 'No active tab available.' }
+    }
+
+    const { view, info } = activeTab
+
+    try {
+      switch (action.type) {
+        case 'navigate': {
+          if (!action.url) {
+            return { success: false, message: 'Missing URL for navigate action.' }
+          }
+          this.tabManager.navigateTab(info.id, action.url)
+          await this.waitForLoad(view, 12000)
+          const pageContext = await this.getPageContext()
+          return {
+            success: true,
+            message: `Navigated to ${pageContext?.url || action.url}`,
+            pageContext: pageContext || undefined
+          }
+        }
+
+        case 'new_tab': {
+          const newTab = this.tabManager.createTab(action.url)
+          const newView = this.tabManager.getActiveTabView()
+          if (action.url && newView) {
+            await this.waitForLoad(newView.view, 12000)
+          }
+          const pageContext = await this.getPageContext()
+          return {
+            success: true,
+            message: `Opened new tab${newTab.url ? ` (${newTab.url})` : ''}`,
+            pageContext: pageContext || undefined
+          }
+        }
+
+        case 'back': {
+          if (!view.webContents.canGoBack()) {
+            return { success: false, message: 'Cannot go back further.' }
+          }
+          this.tabManager.goBack(info.id)
+          await this.waitForLoad(view, 8000)
+          const pageContext = await this.getPageContext()
+          return {
+            success: true,
+            message: 'Navigated back.',
+            pageContext: pageContext || undefined
+          }
+        }
+
+        case 'click': {
+          const targetSelector = this.resolveSelector(action)
+          const fallbackHint = action.text || action.reason || ''
+          if (!targetSelector && !fallbackHint) {
+            return { success: false, message: 'Missing selector or elementIndex for click action.' }
+          }
+
+          const clicked = await view.webContents.executeJavaScript(`
+            (() => {
+              const sel = ${JSON.stringify(targetSelector)};
+              let el = sel ? document.querySelector(sel) : null;
+              if (!el && ${JSON.stringify(fallbackHint)}) {
+                const hint = ${JSON.stringify(fallbackHint)}.toLowerCase();
+                const candidates = Array.from(document.querySelectorAll('a, button, [role="button"], input[type="submit"]'));
+                el = candidates.find((c) => {
+                  const txt = (c.innerText || c.getAttribute('aria-label') || c.getAttribute('value') || '').toLowerCase();
+                  return txt && (txt.includes(hint) || hint.includes(txt));
+                }) || null;
+              }
+              if (!el) return { ok: false, error: 'Element not found: ' + (sel || ${JSON.stringify(fallbackHint)}) };
+              el.scrollIntoView({ behavior: 'instant', block: 'center' });
+              const prevOutline = el.style.outline;
+              const prevShadow = el.style.boxShadow;
+              el.style.outline = '2px solid #5c7cfa';
+              el.style.boxShadow = '0 0 12px rgba(92, 124, 250, 0.7)';
+              setTimeout(() => { el.style.outline = prevOutline; el.style.boxShadow = prevShadow; }, 700);
+              el.click();
+              return { ok: true, text: (el.innerText || el.getAttribute('aria-label') || el.tagName).slice(0, 60) };
+            })()
+          `)
+
+          if (!clicked.ok) {
+            return { success: false, message: clicked.error }
+          }
+
+          await this.waitForLoad(view, 4000)
+          const pageContext = await this.getPageContext()
+          return {
+            success: true,
+            message: `Clicked ${clicked.text || targetSelector}`,
+            pageContext: pageContext || undefined
+          }
+        }
+
+        case 'type': {
+          const targetSelector = this.resolveSelector(action)
+          const text = action.text ?? ''
+          const shouldSubmit = Boolean(action.submit)
+
+          // Special handling for Google Sheets canvas grid: trusted click + F2 + insertText + Return
+          const currentUrl = view.webContents.getURL() || info.url
+          if (currentUrl.includes('docs.google.com/spreadsheets/')) {
+            const cellRect = await view.webContents.executeJavaScript(`
+              (() => {
+                const isGridFocused = document.activeElement && (
+                  document.activeElement.tagName === 'TEXTAREA' ||
+                  document.activeElement.classList?.contains('cell-input') ||
+                  document.activeElement.tagName === 'BODY' ||
+                  document.activeElement.closest?.('#waffle-grid-container')
+                );
+                const canvas = document.querySelector('#waffle-grid-container canvas, .grid-container canvas, canvas');
+                const r = canvas ? canvas.getBoundingClientRect() : null;
+                return {
+                  needsClick: !isGridFocused || (document.activeElement && document.activeElement.tagName === 'INPUT'),
+                  x: r ? Math.round(r.left + 55) : 95,
+                  y: r ? Math.round(r.top + 25) : 240
+                };
+              })()
+            `).catch(() => ({ needsClick: true, x: 120, y: 250 }))
+
+            view.webContents.focus()
+            if (cellRect.needsClick) {
+              view.webContents.sendInputEvent({ type: 'mouseDown', x: cellRect.x, y: cellRect.y, button: 'left', clickCount: 1 })
+              view.webContents.sendInputEvent({ type: 'mouseUp', x: cellRect.x, y: cellRect.y, button: 'left', clickCount: 1 })
+              await this.sleep(150)
+            }
+
+            // Press F2 to open the active cell editor, insert text, then press Return to commit & move down
+            view.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'F2' })
+            view.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'F2' })
+            await this.sleep(120)
+            await view.webContents.insertText(text)
+            await this.sleep(80)
+            if (shouldSubmit) {
+              view.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Enter' })
+              view.webContents.sendInputEvent({ type: 'char', keyCode: '\r' })
+              view.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Enter' })
+              await this.sleep(300)
+            }
+            const pageContext = await this.getPageContext()
+            return {
+              success: true,
+              message: `Entered "${text}" into Google Sheets cell${shouldSubmit ? ' + Enter' : ''}`,
+              pageContext: pageContext || undefined
+            }
+          }
+
+          const typed = await view.webContents.executeJavaScript(`
+            (() => {
+              const sel = ${JSON.stringify(targetSelector)};
+              let el = sel ? document.querySelector(sel) : null;
+              if (!el) {
+                el = document.querySelector('input[type="search"], input[name="q"], input[name="search"], textarea, input[type="text"]');
+              }
+              if (!el) return { ok: false, error: 'Input not found: ' + (sel || 'auto') };
+              el.scrollIntoView({ behavior: 'instant', block: 'center' });
+              const prevOutline = el.style.outline;
+              el.style.outline = '2px solid #5c7cfa';
+              setTimeout(() => { el.style.outline = prevOutline; }, 700);
+              el.focus();
+              if (el instanceof HTMLInputElement) {
+                const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+                if (setter) setter.call(el, ${JSON.stringify(text)});
+                else el.value = ${JSON.stringify(text)};
+              } else if (el instanceof HTMLTextAreaElement) {
+                const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
+                if (setter) setter.call(el, ${JSON.stringify(text)});
+                else el.value = ${JSON.stringify(text)};
+              } else if ('value' in el) {
+                el.value = ${JSON.stringify(text)};
+              }
+              el.dispatchEvent(new Event('input', { bubbles: true }));
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+              if (${JSON.stringify(shouldSubmit)}) {
+                const form = el.closest('form');
+                if (form) {
+                  try { form.requestSubmit ? form.requestSubmit() : form.submit(); } catch {}
+                }
+              }
+              return { ok: true };
+            })()
+          `)
+
+          if (!typed.ok) {
+            // Fallback for canvas-based apps (Google Sheets, Docs, Excel Online) using native key input
+            view.webContents.focus()
+            await view.webContents.insertText(text)
+            if (shouldSubmit) {
+              view.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Return' })
+              view.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Return' })
+              await this.sleep(350)
+            }
+            const pageContext = await this.getPageContext()
+            return {
+              success: true,
+              message: `Typed "${text}" via keyboard input${shouldSubmit ? ' + Enter' : ''}`,
+              pageContext: pageContext || undefined
+            }
+          }
+
+          if (shouldSubmit) {
+            view.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Enter' })
+            view.webContents.sendInputEvent({ type: 'char', keyCode: '\r' })
+            view.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Enter' })
+            await this.waitForLoad(view, 5000)
+          } else {
+            await this.sleep(400)
+          }
+          const pageContext = await this.getPageContext()
+          return {
+            success: true,
+            message: `Typed into ${targetSelector || 'input'}${shouldSubmit ? ' and submitted' : ''}`,
+            pageContext: pageContext || undefined
+          }
+        }
+
+        case 'select': {
+          const targetSelector = this.resolveSelector(action)
+          const val = action.value ?? action.text ?? ''
+          if (!targetSelector) {
+            return { success: false, message: 'Missing selector or elementIndex for select action.' }
+          }
+          const selected = await view.webContents.executeJavaScript(`
+            (() => {
+              const el = document.querySelector(${JSON.stringify(targetSelector)});
+              if (!el || !(el instanceof HTMLSelectElement)) return { ok: false, error: 'Select element not found' };
+              const target = ${JSON.stringify(val)}.toLowerCase();
+              const opt = Array.from(el.options).find(o => o.value.toLowerCase() === target || o.text.toLowerCase().includes(target));
+              if (!opt) return { ok: false, error: 'Option not found: ' + ${JSON.stringify(val)} };
+              el.value = opt.value;
+              el.dispatchEvent(new Event('change', { bubbles: true }));
+              return { ok: true, chosen: opt.text };
+            })()
+          `)
+          if (!selected.ok) return { success: false, message: selected.error }
+          await this.sleep(400)
+          const pageContext = await this.getPageContext()
+          return { success: true, message: `Selected ${selected.chosen}`, pageContext: pageContext || undefined }
+        }
+
+        case 'press_key': {
+          const rawKey = action.key || 'Enter'
+          const key = rawKey === 'Return' ? 'Enter' : rawKey
+          view.webContents.sendInputEvent({ type: 'keyDown', keyCode: key })
+          if (key === 'Enter') {
+            view.webContents.sendInputEvent({ type: 'char', keyCode: '\r' })
+          }
+          view.webContents.sendInputEvent({ type: 'keyUp', keyCode: key })
+          await this.waitForLoad(view, 3000)
+          const pageContext = await this.getPageContext()
+          return { success: true, message: `Pressed ${key}`, pageContext: pageContext || undefined }
+        }
+
+        case 'scroll': {
+          const dir = action.direction || 'down'
+          await view.webContents.executeJavaScript(`
+            (() => {
+              const d = ${JSON.stringify(dir)};
+              if (d === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+              else if (d === 'bottom') window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+              else if (d === 'up') window.scrollBy({ top: -Math.round(window.innerHeight * 0.75), behavior: 'smooth' });
+              else window.scrollBy({ top: Math.round(window.innerHeight * 0.75), behavior: 'smooth' });
+            })()
+          `)
+          await this.sleep(450)
+          const pageContext = await this.getPageContext()
+          return {
+            success: true,
+            message: `Scrolled ${dir}`,
+            pageContext: pageContext || undefined
+          }
+        }
+
+        case 'extract': {
+          const targetSelector = this.resolveSelector(action)
+          const extracted = await view.webContents.executeJavaScript(`
+            (() => {
+              const sel = ${JSON.stringify(targetSelector)};
+              const root = sel ? document.querySelector(sel) : document.body;
+              if (!root) return '';
+              return (root.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 8000);
+            })()
+          `)
+          return {
+            success: true,
+            message: 'Extracted page data',
+            extractedData: extracted
+          }
+        }
+
+        case 'wait': {
+          const ms = Math.min(Math.max(action.ms || 1000, 100), 5000)
+          await this.sleep(ms)
+          const pageContext = await this.getPageContext()
+          return {
+            success: true,
+            message: `Waited ${ms}ms`,
+            pageContext: pageContext || undefined
+          }
+        }
+
+        case 'done': {
+          return {
+            success: true,
+            message: action.summary || 'Task completed.'
+          }
+        }
+
+        default:
+          return { success: false, message: `Unsupported action type: ${String(action.type)}` }
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      return { success: false, message: `Action error: ${msg}` }
+    }
+  }
+
+  async captureScreenshot(): Promise<string | null> {
+    const activeTab = this.tabManager.getActiveTabView()
+    if (!activeTab) return null
+    try {
+      const image = await activeTab.view.webContents.capturePage()
+      return image.toDataURL()
+    } catch (err) {
+      console.error('Failed to capture screenshot:', err)
+      return null
+    }
+  }
+
+  private resolveSelector(action: BrowserAction): string | null {
+    if (action.selector && action.selector.trim() !== '') {
+      return action.selector.trim()
+    }
+    if (action.elementIndex !== undefined && action.elementIndex !== null) {
+      const idx = Number(action.elementIndex)
+      if (!Number.isNaN(idx)) {
+        return `[data-orbit-idx="${idx}"]`
+      }
+    }
+    return null
+  }
+
+  private waitForLoad(view: WebContentsView, timeoutMs: number): Promise<void> {
+    return new Promise((resolve) => {
+      let settled = false
+      const done = () => {
+        if (settled) return
+        settled = true
+        view.webContents.removeListener('did-finish-load', done)
+        view.webContents.removeListener('did-stop-loading', done)
+        clearTimeout(timer)
+        setTimeout(resolve, 600)
+      }
+      const timer = setTimeout(done, timeoutMs)
+      view.webContents.once('did-finish-load', done)
+      view.webContents.once('did-stop-loading', done)
+    })
+  }
+
+  private sleep(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms))
+  }
+}

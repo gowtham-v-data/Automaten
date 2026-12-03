@@ -1,0 +1,17 @@
+node_modules/
+out/
+dist/
+dist-web/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+coding_sandbox/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.local
+.DS_Store
+Thumbs.db

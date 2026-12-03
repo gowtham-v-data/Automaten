@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: clover-backend
+    runtime: docker
+    plan: free
+    envVars:
+      - key: ORBIT_DB_PATH
+        value: /tmp/clover.db
+    healthCheckPath: /health

@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "outDir": "out/types",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@shared/*": ["./desktop/shared/*"]
+    }
+  },
+  "include": [
+    "desktop/main/**/*.ts",
+    "desktop/preload/**/*.ts",
+    "desktop/shared/**/*.ts",
+    "electron.vite.config.ts"
+  ]
+}

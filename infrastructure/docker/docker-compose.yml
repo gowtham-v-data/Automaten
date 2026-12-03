@@ -1,0 +1,17 @@
+services:
+  orbit-backend:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - orbit_data:/data
+    environment:
+      - ORBIT_BACKEND_HOST=0.0.0.0
+      - ORBIT_BACKEND_PORT=8000
+      - ORBIT_DB_PATH=/data/orbit_ai.db
+    restart: unless-stopped
+
+volumes:
+  orbit_data:
