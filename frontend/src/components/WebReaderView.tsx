@@ -10,6 +10,7 @@ interface WebPageData {
   meta_description: string
   text_content: string
   links: { title: string; url: string }[]
+  youtube_videos?: { video_id: string; title: string; url: string; thumbnail: string }[]
 }
 
 function getYouTubeEmbedUrl(rawUrl: string): string | null {
@@ -38,6 +39,7 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [data, setData] = useState<WebPageData | null>(null)
+  const [ytQuery, setYtQuery] = useState('')
 
   const activeTabId = useTabStore((s) => s.activeTabId)
   const navigateTab = useTabStore((s) => s.navigateTab)
@@ -159,6 +161,46 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
                   <p className="text-xs text-chrome-text-secondary pt-1">{data.meta_description}</p>
                 )}
               </div>
+
+              {data.youtube_videos && data.youtube_videos.length > 0 && (
+                <div className="space-y-3">
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (!ytQuery.trim()) return
+                      openLink(`https://www.youtube.com/results?search_query=${encodeURIComponent(ytQuery.trim())}`)
+                    }}
+                    className="flex gap-2"
+                  >
+                    <input
+                      value={ytQuery}
+                      onChange={(e) => setYtQuery(e.target.value)}
+                      placeholder="Search YouTube videos..."
+                      className="flex-1 h-9 px-3 rounded-lg bg-chrome-surface border border-chrome-border text-xs text-chrome-text outline-none focus:border-red-500"
+                    />
+                    <button
+                      type="submit"
+                      className="px-4 h-9 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-medium"
+                    >
+                      Search YouTube
+                    </button>
+                  </form>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                    {data.youtube_videos.map((v) => (
+                      <button
+                        key={v.video_id}
+                        onClick={() => openLink(v.url)}
+                        className="text-left rounded-lg overflow-hidden border border-chrome-border bg-chrome-surface hover:border-red-500/60 transition-colors group"
+                      >
+                        <img src={v.thumbnail} alt={v.title} className="w-full aspect-video object-cover bg-black" />
+                        <div className="p-2 text-xs font-medium text-chrome-text group-hover:text-red-400 line-clamp-2">
+                          {v.title}
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {data.links.length > 0 && (
                 <div className="space-y-2">

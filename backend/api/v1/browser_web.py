@@ -88,6 +88,28 @@ async def fetch_web_page(url: str = Query(..., description="Public http/https UR
 
     text_content = _strip_tags(html)[:12000]
 
+    youtube_videos: List[Dict[str, str]] = []
+    if "youtube.com" in (parsed.hostname or ""):
+        seen_vids = set()
+        for vid, vtitle in re.findall(
+            r'"videoId"\s*:\s*"([a-zA-Z0-9_-]{11})".{0,400}?"title"\s*:\s*\{\s*"runs"\s*:\s*\[\s*\{\s*"text"\s*:\s*"([^"]+)"',
+            html,
+            re.S,
+        ):
+            if vid in seen_vids:
+                continue
+            seen_vids.add(vid)
+            youtube_videos.append(
+                {
+                    "video_id": vid,
+                    "title": unescape(vtitle),
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                    "thumbnail": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                }
+            )
+            if len(youtube_videos) >= 18:
+                break
+
     return {
         "ok": True,
         "url": target,
@@ -97,4 +119,5 @@ async def fetch_web_page(url: str = Query(..., description="Public http/https UR
         "meta_description": meta_desc,
         "text_content": text_content,
         "links": links,
+        "youtube_videos": youtube_videos,
     }
