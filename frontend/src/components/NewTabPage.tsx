@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react'
-import { Search, Globe, Github, Mail, BookOpen, MessageCircle } from 'lucide-react'
+import { Search, Globe, Github, Mail, BookOpen, MessageCircle, Download } from 'lucide-react'
 import { useTabStore } from '@/stores/tabStore'
+import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 
 const SHORTCUTS = [
   { name: 'Google', url: 'https://www.google.com', icon: Search, color: 'bg-blue-500' },
@@ -43,6 +44,19 @@ export default function NewTabPage() {
         <p className="text-sm text-chrome-text-secondary text-center mt-1">
           AI-Powered Browser
         </p>
+        {isWebFallbackMode() && (
+          <div className="mt-3 flex justify-center">
+            <a
+              href="https://github.com/gowtham-v-data/Clover/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-xs transition-colors"
+            >
+              <Download size={13} />
+              Download Clover Desktop (.exe)
+            </a>
+          </div>
+        )}
       </div>
 
       {/* Search bar */}

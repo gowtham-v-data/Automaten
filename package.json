@@ -1,12 +1,14 @@
 {
   "name": "clover-browser",
   "version": "0.1.0",
+  "author": "Gowtham",
   "description": "Clover - AI-powered desktop browser with autonomous agent capabilities",
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",
     "build:web": "vite build --config vite.web.config.ts",
+    "dist:win": "npm run build && electron-builder --win",
     "start": "electron-vite dev",
     "preview": "electron-vite preview"
   },
@@ -38,5 +40,40 @@
     "electron@33.4.11": true,
     "better-sqlite3@11.10.0": true,
     "esbuild@0.21.5": true
+  },
+  "build": {
+    "appId": "com.clover.browser",
+    "productName": "Clover",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/*.pyc"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
   }
 }
