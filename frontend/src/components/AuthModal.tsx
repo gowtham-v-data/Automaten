@@ -42,6 +42,7 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
       try {
         g.accounts.id.initialize({
           client_id: GOOGLE_CLIENT_ID,
+          ux_mode: 'popup',
           callback: async (response: { credential?: string }) => {
             if (!response.credential) return
             setLoading(true)
