@@ -19,6 +19,7 @@ from backend.api.v1.system import router as system_router
 from backend.api.v1.mcp import router as mcp_router
 from backend.api.v1.routines import router as routines_router
 from backend.api.v1.library import router as library_router
+from backend.api.v1.browser_web import router as browser_web_router
 from backend.routines.scheduler import scheduler
 
 
@@ -64,6 +65,7 @@ v1_router.include_router(system_router)
 v1_router.include_router(mcp_router)
 v1_router.include_router(routines_router)
 v1_router.include_router(library_router)
+v1_router.include_router(browser_web_router)
 
 app.include_router(v1_router)
 

@@ -371,6 +371,8 @@ export function ensureOrbitWebBridge(): void {
     },
     page: {
       getContext: async () => {
+        const cached = (window as unknown as { __CLOVER_WEB_PAGE_CONTEXT__?: unknown }).__CLOVER_WEB_PAGE_CONTEXT__
+        if (cached) return cached as ReturnType<OrbitAPI['page']['getContext']> extends Promise<infer R> ? R : never
         const active = tabs.find((t) => t.id === activeTabId)
         if (!active || active.url === 'orbit://newtab') return null
         return {

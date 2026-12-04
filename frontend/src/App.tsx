@@ -18,6 +18,7 @@ import Sidebar from '@/components/Sidebar'
 import FindBar from '@/components/FindBar'
 import ProfileSwitcher from '@/components/ProfileSwitcher'
 import VoiceControlButton from '@/components/VoiceControlButton'
+import WebReaderView from '@/components/WebReaderView'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 
 export default function App() {
@@ -286,27 +287,9 @@ export default function App() {
           {/* Show NewTabPage when active tab has no URL */}
           {isNewTab && <NewTabPage />}
 
-          {/* Web mode preview when running outside Electron */}
+          {/* Web mode reader/preview when running outside Electron */}
           {!isNewTab && isWebFallbackMode() && activeTab?.url && (
-            <div className="absolute inset-0 flex flex-col bg-[#141414]">
-              <div className="h-8 px-3 flex items-center justify-between bg-chrome-surface border-b border-chrome-border text-xs text-chrome-text-secondary">
-                <span className="truncate">Web Preview: {activeTab.url}</span>
-                <a
-                  href={activeTab.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-orbit-400 hover:underline shrink-0 ml-2"
-                >
-                  Open in New Tab ↗
-                </a>
-              </div>
-              <iframe
-                src={activeTab.url}
-                title={activeTab.title || 'Clover Web Preview'}
-                className="flex-1 w-full border-0 bg-white"
-                sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
-              />
-            </div>
+            <WebReaderView url={activeTab.url} title={activeTab.title} />
           )}
 
           {/* Find bar overlay */}
