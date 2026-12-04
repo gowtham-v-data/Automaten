@@ -24,6 +24,8 @@ jobs:
 
       - name: Build Windows Installer (.exe)
         run: npm run dist:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
 
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
