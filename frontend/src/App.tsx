@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback, useState } from 'react'
-import { Sparkles, Bot, Network, Database, Code2, Plug, Store, FileSearch, Server, Clock, Library, History, Download, Bookmark, Settings, User, LogOut, Bell, X } from 'lucide-react'
+import { Sparkles, Bot, Network, Database, Code2, Plug, Store, FileSearch, Server, Clock, Library, History, Download, Bookmark, Settings, User, LogOut, Bell, X, MoreVertical, AppWindow } from 'lucide-react'
 import clsx from 'clsx'
 import { useTabStore } from '@/stores/tabStore'
 import { useBookmarkStore } from '@/stores/bookmarkStore'
@@ -44,6 +44,7 @@ export default function App() {
     }
   })
   const [updateInfo, setUpdateInfo] = useState<{ version: string; url: string } | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Check for app updates on GitHub Releases + validate saved auth token
   useEffect(() => {
@@ -160,15 +161,15 @@ export default function App() {
           <AddressBar />
           <VoiceControlButton />
         </div>
-        <div className="flex items-center gap-0.5 no-drag overflow-x-auto no-scrollbar max-w-full shrink-0">
+        <div className="flex items-center gap-1 no-drag shrink-0 relative">
           <button
             onClick={() => togglePanel('ai')}
-            title="Orbit AI Assistant (Ctrl+Shift+A)"
+            title="Clover AI Assistant (Ctrl+Shift+A)"
             className={clsx(
-              'flex items-center gap-1 px-2 py-1 rounded text-xs font-medium transition-colors',
+              'flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-colors',
               isSidebarOpen && sidebarPanel === 'ai'
                 ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-orbit-400'
+                : 'hover:bg-chrome-hover text-orbit-600'
             )}
           >
             <Sparkles size={14} />
@@ -187,90 +188,6 @@ export default function App() {
             <Bot size={14} />
           </button>
           <button
-            onClick={() => togglePanel('multi-agent')}
-            title="Multi-Agent Orchestrator"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'multi-agent'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
-            )}
-          >
-            <Network size={14} />
-          </button>
-          <button
-            onClick={() => togglePanel('rag')}
-            title="Knowledge Base (RAG)"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'rag'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
-            )}
-          >
-            <Database size={14} />
-          </button>
-          <button
-            onClick={() => togglePanel('coding')}
-            title="Coding Sandbox"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'coding'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
-            )}
-          >
-            <Code2 size={14} />
-          </button>
-          <button
-            onClick={() => togglePanel('integrations')}
-            title="Integrations"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'integrations'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
-            )}
-          >
-            <Plug size={14} />
-          </button>
-          <button
-            onClick={() => togglePanel('marketplace')}
-            title="Marketplace & Teams"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'marketplace'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
-            )}
-          >
-            <Store size={14} />
-          </button>
-          <button
-            onClick={() => togglePanel('research')}
-            title="Research & System Health"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'research'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
-            )}
-          >
-            <FileSearch size={14} />
-          </button>
-          <button
-            onClick={() => togglePanel('mcp')}
-            title="MCP Servers & Local Files"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'mcp'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
-            )}
-          >
-            <Server size={14} />
-          </button>
-          <button
             onClick={() => togglePanel('routines')}
             title="Routines & Scheduled Automation"
             className={clsx(
@@ -284,7 +201,7 @@ export default function App() {
           </button>
           <button
             onClick={() => togglePanel('library')}
-            title="Library (Files, Projects, Skills, Meetings, Use Cases)"
+            title="Library"
             className={clsx(
               'p-1.5 rounded transition-colors',
               isSidebarOpen && sidebarPanel === 'library'
@@ -294,46 +211,68 @@ export default function App() {
           >
             <Library size={14} />
           </button>
+
+          {/* Menu Bar Dropdown */}
           <button
-            onClick={() => togglePanel('bookmarks')}
-            title="Bookmarks"
+            onClick={() => setMenuOpen((v) => !v)}
+            title="More tools & settings"
             className={clsx(
               'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'bookmarks' ? 'bg-chrome-active' : 'hover:bg-chrome-hover'
+              menuOpen ? 'bg-chrome-active text-chrome-text' : 'hover:bg-chrome-hover text-chrome-text-secondary'
             )}
           >
-            <Bookmark size={14} className="text-chrome-text-secondary" />
+            <MoreVertical size={15} />
           </button>
-          <button
-            onClick={() => togglePanel('history')}
-            title="History (Ctrl+H)"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'history' ? 'bg-chrome-active' : 'hover:bg-chrome-hover'
-            )}
-          >
-            <History size={14} className="text-chrome-text-secondary" />
-          </button>
-          <button
-            onClick={() => togglePanel('downloads')}
-            title="Downloads (Ctrl+J)"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'downloads' ? 'bg-chrome-active' : 'hover:bg-chrome-hover'
-            )}
-          >
-            <Download size={14} className="text-chrome-text-secondary" />
-          </button>
-          <button
-            onClick={() => togglePanel('settings')}
-            title="Settings"
-            className={clsx(
-              'p-1.5 rounded transition-colors',
-              isSidebarOpen && sidebarPanel === 'settings' ? 'bg-chrome-active' : 'hover:bg-chrome-hover'
-            )}
-          >
-            <Settings size={14} className="text-chrome-text-secondary" />
-          </button>
+
+          {menuOpen && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} />
+              <div className="absolute right-0 top-9 z-50 w-56 rounded-xl bg-white border border-chrome-border shadow-xl py-1.5 text-xs text-chrome-text">
+                {[
+                  { id: 'multi-agent' as const, label: 'Multi-Agent Orchestrator', icon: Network },
+                  { id: 'rag' as const, label: 'Knowledge Base (RAG)', icon: Database },
+                  { id: 'coding' as const, label: 'Coding Sandbox', icon: Code2 },
+                  { id: 'integrations' as const, label: 'Integrations', icon: Plug },
+                  { id: 'marketplace' as const, label: 'Marketplace & Teams', icon: Store },
+                  { id: 'research' as const, label: 'Research & System', icon: FileSearch },
+                  { id: 'mcp' as const, label: 'MCP Servers & Files', icon: Server },
+                  { id: 'bookmarks' as const, label: 'Bookmarks', icon: Bookmark },
+                  { id: 'history' as const, label: 'History (Ctrl+H)', icon: History },
+                  { id: 'downloads' as const, label: 'Downloads (Ctrl+J)', icon: Download },
+                  { id: 'settings' as const, label: 'Settings', icon: Settings },
+                ].map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        togglePanel(item.id)
+                        setMenuOpen(false)
+                      }}
+                      className={clsx(
+                        'w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-chrome-hover transition-colors',
+                        isSidebarOpen && sidebarPanel === item.id && 'bg-emerald-50 text-emerald-700 font-medium'
+                      )}
+                    >
+                      <Icon size={14} className="shrink-0" />
+                      <span>{item.label}</span>
+                    </button>
+                  )
+                })}
+                <div className="my-1 border-t border-chrome-border" />
+                <button
+                  onClick={() => {
+                    window.orbit.window.newWindow()
+                    setMenuOpen(false)
+                  }}
+                  className="w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-chrome-hover transition-colors"
+                >
+                  <AppWindow size={14} className="shrink-0" />
+                  <span>New Window (Ctrl+N)</span>
+                </button>
+              </div>
+            </>
+          )}
         </div>
         <ProfileSwitcher />
         {authUser ? (
