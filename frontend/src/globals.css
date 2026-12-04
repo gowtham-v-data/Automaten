@@ -25,17 +25,17 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #3c4043;
+    background: #cbd5e1;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #5f6368;
+    background: #94a3b8;
   }
 
   input::selection,
   textarea::selection {
-    background: rgba(92, 124, 250, 0.3);
+    background: rgba(16, 185, 129, 0.25);
   }
 }
 
@@ -46,5 +46,13 @@
 
   .no-drag {
     -webkit-app-region: no-drag;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }

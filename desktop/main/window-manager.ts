@@ -13,7 +13,7 @@ export function createMainWindow(): BrowserWindow {
     title: 'Clover',
     frame: false,
     show: true,
-    backgroundColor: '#202124',
+    backgroundColor: '#ffffff',
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: false,

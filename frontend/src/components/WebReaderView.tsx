@@ -84,11 +84,11 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
   }
 
   return (
-    <div className="absolute inset-0 flex flex-col bg-[#141418] text-chrome-text">
+    <div className="absolute inset-0 flex flex-col bg-white text-chrome-text">
       {/* Top Bar */}
-      <div className="h-9 px-3 flex items-center justify-between bg-chrome-surface border-b border-chrome-border text-xs gap-2 shrink-0">
+      <div className="h-9 px-2 sm:px-3 flex items-center justify-between bg-chrome-surface border-b border-chrome-border text-xs gap-2 shrink-0">
         <div className="flex items-center gap-1.5 min-w-0">
-          <Globe size={13} className="text-emerald-400 shrink-0" />
+          <Globe size={13} className="text-emerald-600 shrink-0" />
           <span className="truncate text-chrome-text-secondary">{data?.title || url}</span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">

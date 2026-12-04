@@ -43,13 +43,13 @@ export default function NewTabPage() {
   )
 
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-chrome-bg via-[#1a1a2e] to-[#16162a] p-8">
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-white p-4 sm:p-8 overflow-y-auto">
       {/* Logo */}
-      <div className="mb-10">
-        <h1 className="text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-orbit-500 text-center">
+      <div className="mb-6 sm:mb-10 text-center">
+        <h1 className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-emerald-700 text-center">
           🍀 Clover
         </h1>
-        <p className="text-sm text-chrome-text-secondary text-center mt-1">
+        <p className="text-xs sm:text-sm text-chrome-text-secondary text-center mt-1">
           AI-Powered Browser
         </p>
         {isWebFallbackMode() && (
@@ -58,7 +58,7 @@ export default function NewTabPage() {
               href="https://github.com/gowtham-v-data/Clover/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/30 text-xs transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-xs font-medium transition-colors shadow-sm"
             >
               <Download size={13} />
               Download Clover Desktop (.exe)
@@ -68,15 +68,15 @@ export default function NewTabPage() {
       </div>
 
       {/* Search bar */}
-      <form onSubmit={handleSearch} className="w-full max-w-[580px] mb-10">
-        <div className="flex items-center h-11 bg-chrome-surface rounded-full px-4 gap-3 border border-chrome-border hover:border-chrome-text-secondary focus-within:border-orbit-500 transition-colors shadow-lg">
-          <Search size={18} className="text-chrome-text-secondary shrink-0" />
+      <form onSubmit={handleSearch} className="w-full max-w-[580px] mb-8 sm:mb-10">
+        <div className="flex items-center h-11 bg-white rounded-full px-4 gap-3 border border-slate-200 hover:border-emerald-400 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all shadow-sm">
+          <Search size={18} className="text-slate-400 shrink-0" />
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search the web or enter a URL"
-            className="flex-1 bg-transparent text-sm text-chrome-text outline-none placeholder:text-chrome-text-secondary"
+            className="flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 min-w-0"
             autoFocus
             spellCheck={false}
           />
@@ -84,14 +84,14 @@ export default function NewTabPage() {
       </form>
 
       {/* Quick shortcuts */}
-      <div className="grid grid-cols-6 gap-4 max-w-[480px]">
+      <div className="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4 w-full max-w-[480px]">
         {SHORTCUTS.map((shortcut) => {
           const Icon = shortcut.icon
           return (
             <button
               key={shortcut.name}
               onClick={() => handleShortcut(shortcut.url)}
-              className="flex flex-col items-center gap-2 p-3 rounded-xl hover:bg-white/5 transition-colors group"
+              className="flex flex-col items-center gap-2 p-2.5 sm:p-3 rounded-xl hover:bg-slate-100 transition-colors group"
               title={shortcut.url}
             >
               <div
@@ -108,8 +108,8 @@ export default function NewTabPage() {
       </div>
 
       {/* Footer */}
-      <div className="absolute bottom-4">
-        <span className="text-xs text-chrome-text-secondary/50">Project Orbit v0.1.0</span>
+      <div className="mt-8 sm:absolute sm:bottom-4">
+        <span className="text-xs text-slate-400">Clover v0.1.2</span>
       </div>
     </div>
   )

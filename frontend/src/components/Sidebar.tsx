@@ -41,7 +41,7 @@ export default function Sidebar() {
   if (!sidebarPanel) return null
 
   return (
-    <div className="w-[380px] border-l border-chrome-border bg-chrome-bg flex flex-col shrink-0">
+    <div className="fixed inset-0 z-40 w-full md:static md:w-[380px] border-l border-chrome-border bg-chrome-bg flex flex-col shrink-0 shadow-xl md:shadow-none">
       {/* Header */}
       <div className="h-10 flex items-center justify-between px-4 border-b border-chrome-border shrink-0">
         <h2 className="text-sm font-medium text-chrome-text">

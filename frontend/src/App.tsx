@@ -1,5 +1,5 @@
-import { useEffect, useRef, useCallback } from 'react'
-import { Sparkles, Bot, Network, Database, Code2, Plug, Store, FileSearch, Server, Clock, Library, History, Download, Bookmark, Settings } from 'lucide-react'
+import { useEffect, useRef, useCallback, useState } from 'react'
+import { Sparkles, Bot, Network, Database, Code2, Plug, Store, FileSearch, Server, Clock, Library, History, Download, Bookmark, Settings, User, LogOut, Bell, X } from 'lucide-react'
 import clsx from 'clsx'
 import { useTabStore } from '@/stores/tabStore'
 import { useBookmarkStore } from '@/stores/bookmarkStore'
@@ -19,7 +19,11 @@ import FindBar from '@/components/FindBar'
 import ProfileSwitcher from '@/components/ProfileSwitcher'
 import VoiceControlButton from '@/components/VoiceControlButton'
 import WebReaderView from '@/components/WebReaderView'
+import AuthModal, { type AuthUser } from '@/components/AuthModal'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
+import { API_BASE } from '@/lib/api'
+
+const CURRENT_APP_VERSION = 'v0.1.2'
 
 export default function App() {
   const contentRef = useRef<HTMLDivElement>(null)
@@ -29,6 +33,41 @@ export default function App() {
   const sidebarPanel = useUIStore((s) => s.sidebarPanel)
   const togglePanel = useUIStore((s) => s.togglePanel)
   const findBarVisible = useUIStore((s) => s.findBarVisible)
+
+  const [authOpen, setAuthOpen] = useState(false)
+  const [authUser, setAuthUser] = useState<AuthUser | null>(() => {
+    try {
+      const raw = localStorage.getItem('clover_auth_user')
+      return raw ? (JSON.parse(raw) as AuthUser) : null
+    } catch {
+      return null
+    }
+  })
+  const [updateInfo, setUpdateInfo] = useState<{ version: string; url: string } | null>(null)
+
+  // Check for app updates on GitHub Releases + validate saved auth token
+  useEffect(() => {
+    const token = localStorage.getItem('clover_auth_token')
+    if (token) {
+      fetch(`${API_BASE}/auth/me`, { headers: { Authorization: `Bearer ${token}` } })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.user) {
+            setAuthUser(d.user)
+            localStorage.setItem('clover_auth_user', JSON.stringify(d.user))
+          }
+        })
+        .catch(() => {})
+    }
+    fetch('https://api.github.com/repos/gowtham-v-data/Clover/releases/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (rel?.tag_name && rel.tag_name !== CURRENT_APP_VERSION) {
+          setUpdateInfo({ version: rel.tag_name, url: rel.html_url })
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   // Initialize all stores
   useEffect(() => {
@@ -89,14 +128,39 @@ export default function App() {
   return (
     <div className="h-screen flex flex-col bg-chrome-bg text-chrome-text overflow-hidden">
       <TitleBar />
+      {updateInfo && (
+        <div className="px-3 py-1.5 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between text-xs text-emerald-800 shrink-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <Bell size={13} className="text-emerald-600 shrink-0" />
+            <span className="truncate">
+              <strong>Clover {updateInfo.version}</strong> is available!
+            </span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href={updateInfo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-medium"
+            >
+              Update
+            </a>
+            <button onClick={() => setUpdateInfo(null)} className="p-0.5 hover:bg-emerald-100 rounded">
+              <X size={13} />
+            </button>
+          </div>
+        </div>
+      )}
       <TabBar />
 
-      {/* Navigation + Address Bar */}
-      <div className="flex items-center px-2 py-1 gap-1 bg-chrome-bg border-b border-chrome-border">
-        <NavigationControls />
-        <AddressBar />
-        <VoiceControlButton />
-        <div className="flex items-center gap-0.5 no-drag shrink-0">
+      {/* Navigation + Address Bar (mobile responsive) */}
+      <div className="flex flex-wrap md:flex-nowrap items-center px-2 py-1 gap-1.5 bg-chrome-bg border-b border-chrome-border">
+        <div className="flex items-center gap-1 flex-1 min-w-[240px]">
+          <NavigationControls />
+          <AddressBar />
+          <VoiceControlButton />
+        </div>
+        <div className="flex items-center gap-0.5 no-drag overflow-x-auto no-scrollbar max-w-full shrink-0">
           <button
             onClick={() => togglePanel('ai')}
             title="Orbit AI Assistant (Ctrl+Shift+A)"
@@ -272,6 +336,32 @@ export default function App() {
           </button>
         </div>
         <ProfileSwitcher />
+        {authUser ? (
+          <div className="flex items-center gap-1 pl-1">
+            <span className="hidden sm:inline text-xs font-medium text-emerald-700 max-w-[90px] truncate">
+              {authUser.name}
+            </span>
+            <button
+              onClick={() => {
+                localStorage.removeItem('clover_auth_token')
+                localStorage.removeItem('clover_auth_user')
+                setAuthUser(null)
+              }}
+              title="Sign Out"
+              className="p-1.5 rounded hover:bg-chrome-hover text-chrome-text-secondary"
+            >
+              <LogOut size={13} />
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={() => setAuthOpen(true)}
+            className="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium shrink-0"
+          >
+            <User size={12} />
+            <span className="hidden sm:inline">Sign In</span>
+          </button>
+        )}
       </div>
 
       {/* Bookmarks Bar */}
@@ -282,7 +372,7 @@ export default function App() {
         {/* Content area where WebContentsView renders */}
         <div
           ref={contentRef}
-          className="flex-1 relative bg-[#1a1a1a]"
+          className="flex-1 relative bg-white"
         >
           {/* Show NewTabPage when active tab has no URL */}
           {isNewTab && <NewTabPage />}
@@ -299,6 +389,16 @@ export default function App() {
         {/* Sidebar */}
         {isSidebarOpen && <Sidebar />}
       </div>
+
+      <AuthModal
+        open={authOpen}
+        onClose={() => setAuthOpen(false)}
+        onAuthenticated={(user, token) => {
+          localStorage.setItem('clover_auth_token', token)
+          localStorage.setItem('clover_auth_user', JSON.stringify(user))
+          setAuthUser(user)
+        }}
+      />
     </div>
   )
 }
