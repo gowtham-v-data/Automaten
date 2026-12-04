@@ -8,6 +8,7 @@ import { useUIStore } from '@/stores/uiStore'
 export default function AddressBar() {
   const activeTab = useTabStore((s) => s.getActiveTab())
   const navigateTab = useTabStore((s) => s.navigateTab)
+  const createTab = useTabStore((s) => s.createTab)
   const isUrlBookmarked = useBookmarkStore((s) => s.isUrlBookmarked)
   const createBookmark = useBookmarkStore((s) => s.createBookmark)
   const addressBarFocused = useUIStore((s) => s.addressBarFocused)
@@ -34,11 +35,15 @@ export default function AddressBar() {
   const handleSubmit = useCallback(
     (e: React.FormEvent) => {
       e.preventDefault()
-      if (!activeTab || !urlInput.trim()) return
-      navigateTab(activeTab.id, urlInput.trim())
+      if (!urlInput.trim()) return
+      if (activeTab) {
+        navigateTab(activeTab.id, urlInput.trim())
+      } else {
+        createTab(urlInput.trim())
+      }
       inputRef.current?.blur()
     },
-    [activeTab, urlInput, navigateTab]
+    [activeTab, urlInput, navigateTab, createTab]
   )
 
   const handleFocus = useCallback(() => {

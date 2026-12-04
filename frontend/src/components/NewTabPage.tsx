@@ -16,22 +16,30 @@ export default function NewTabPage() {
   const [searchInput, setSearchInput] = useState('')
   const activeTab = useTabStore((s) => s.getActiveTab())
   const navigateTab = useTabStore((s) => s.navigateTab)
+  const createTab = useTabStore((s) => s.createTab)
 
   const handleSearch = useCallback(
     (e: React.FormEvent) => {
       e.preventDefault()
-      if (!searchInput.trim() || !activeTab) return
-      navigateTab(activeTab.id, searchInput.trim())
+      if (!searchInput.trim()) return
+      if (activeTab) {
+        navigateTab(activeTab.id, searchInput.trim())
+      } else {
+        createTab(searchInput.trim())
+      }
     },
-    [searchInput, activeTab, navigateTab]
+    [searchInput, activeTab, navigateTab, createTab]
   )
 
   const handleShortcut = useCallback(
     (url: string) => {
-      if (!activeTab) return
-      navigateTab(activeTab.id, url)
+      if (activeTab) {
+        navigateTab(activeTab.id, url)
+      } else {
+        createTab(url)
+      }
     },
-    [activeTab, navigateTab]
+    [activeTab, navigateTab, createTab]
   )
 
   return (

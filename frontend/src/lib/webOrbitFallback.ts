@@ -59,23 +59,27 @@ export function ensureOrbitWebBridge(): void {
     defaultZoomLevel: 100,
   }
 
-  let tabs: TabInfo[] = readJson<TabInfo[]>('tabs', [
-    {
-      id: 'web-tab-1',
-      url: 'orbit://newtab',
-      title: 'New Tab',
-      favicon: '',
-      isLoading: false,
-      canGoBack: false,
-      canGoForward: false,
-      isActive: true,
-      isPinned: false,
-      isMuted: false,
-      isAudible: false,
-      groupId: null,
-      order: 0,
-    },
-  ])
+  let tabs: TabInfo[] = readJson<TabInfo[]>('tabs', [])
+  if (tabs.length === 0) {
+    tabs = [
+      {
+        id: 'web-tab-1',
+        url: 'orbit://newtab',
+        title: 'New Tab',
+        favicon: '',
+        isLoading: false,
+        canGoBack: false,
+        canGoForward: false,
+        isActive: true,
+        isPinned: false,
+        isMuted: false,
+        isAudible: false,
+        groupId: null,
+        order: 0,
+      },
+    ]
+    writeJson('tabs', tabs)
+  }
   let tabGroups: TabGroupInfo[] = []
   let activeTabId = tabs.find((t) => t.isActive)?.id || tabs[0]?.id || null
 
@@ -115,6 +119,11 @@ export function ensureOrbitWebBridge(): void {
       },
       close: async (tabId: string) => {
         tabs = tabs.filter((t) => t.id !== tabId).map((t, i) => ({ ...t, order: i }))
+        if (tabs.length === 0) {
+          closedListeners.forEach((cb) => cb(tabId))
+          await api.tabs.create('orbit://newtab')
+          return
+        }
         if (activeTabId === tabId) {
           activeTabId = tabs[tabs.length - 1]?.id || null
           if (activeTabId) {
