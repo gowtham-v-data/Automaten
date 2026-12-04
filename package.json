@@ -1,6 +1,6 @@
 {
   "name": "clover-browser",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "author": "Gowtham",
   "description": "Clover - AI-powered desktop browser with autonomous agent capabilities",
   "main": "./out/main/index.js",

@@ -1,9 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Minus, Square, X, Copy } from 'lucide-react'
 import clsx from 'clsx'
+import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 
 export default function TitleBar() {
   const [isMaximized, setIsMaximized] = useState(false)
+  const isWeb = isWebFallbackMode()
 
   useEffect(() => {
     window.orbit.window.isMaximized().then(setIsMaximized)
@@ -22,8 +24,9 @@ export default function TitleBar() {
       {/* Spacer */}
       <div className="flex-1" />
 
-      {/* Window controls */}
-      <div className="flex items-center no-drag">
+      {/* Window controls (Electron desktop only) */}
+      {!isWeb && (
+        <div className="flex items-center no-drag">
         <button
           onClick={() => window.orbit.window.minimize()}
           className="h-8 w-11 flex items-center justify-center hover:bg-chrome-hover transition-colors"
@@ -52,7 +55,8 @@ export default function TitleBar() {
         >
           <X size={14} className="text-chrome-text-secondary" />
         </button>
-      </div>
+        </div>
+      )}
     </div>
   )
 }

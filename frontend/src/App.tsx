@@ -23,7 +23,7 @@ import AuthModal, { type AuthUser } from '@/components/AuthModal'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 import { API_BASE } from '@/lib/api'
 
-const CURRENT_APP_VERSION = 'v0.1.2'
+const CURRENT_APP_VERSION = 'v0.1.3'
 
 export default function App() {
   const contentRef = useRef<HTMLDivElement>(null)

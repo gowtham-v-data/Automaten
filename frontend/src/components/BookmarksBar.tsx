@@ -13,7 +13,7 @@ export default function BookmarksBar() {
   }
 
   return (
-    <div className="h-7 flex items-center px-2 gap-1 bg-chrome-bg border-b border-chrome-border overflow-hidden shrink-0">
+    <div className="h-7 hidden sm:flex items-center px-2 gap-1 bg-chrome-bg border-b border-chrome-border overflow-x-auto no-scrollbar shrink-0">
       {barItems.length === 0 ? (
         <span className="text-xs text-chrome-text-secondary">
           Add bookmarks to the bookmarks bar
