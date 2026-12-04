@@ -26,45 +26,69 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const googleBtnRef = useRef<HTMLDivElement>(null)
+  const onAuthRef = useRef(onAuthenticated)
+  const onCloseRef = useRef(onClose)
+  onAuthRef.current = onAuthenticated
+  onCloseRef.current = onClose
 
   useEffect(() => {
-    if (!open || !GOOGLE_CLIENT_ID || !googleBtnRef.current) return
-    const g = (window as unknown as { google?: any }).google
-    if (!g?.accounts?.id) return
-    try {
-      g.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: async (response: { credential?: string }) => {
-          if (!response.credential) return
-          setLoading(true)
-          setError(null)
-          try {
-            const res = await fetch(`${API_BASE}/auth/google`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ credential: response.credential }),
-            })
-            const data = await res.json()
-            if (!res.ok) throw new Error(data.detail || 'Google sign-in failed')
-            onAuthenticated(data.user, data.token)
-            onClose()
-          } catch (err) {
-            setError(err instanceof Error ? err.message : String(err))
-          } finally {
-            setLoading(false)
-          }
-        },
-      })
-      googleBtnRef.current.innerHTML = ''
-      g.accounts.id.renderButton(googleBtnRef.current, {
-        theme: 'outline',
-        size: 'large',
-        width: '100%',
-      })
-    } catch {
-      // ignore if GSI script not ready
+    if (!open || !GOOGLE_CLIENT_ID) return
+
+    let cancelled = false
+    const renderGoogleButton = () => {
+      if (cancelled || !googleBtnRef.current) return false
+      const g = (window as unknown as { google?: any }).google
+      if (!g?.accounts?.id) return false
+      try {
+        g.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: async (response: { credential?: string }) => {
+            if (!response.credential) return
+            setLoading(true)
+            setError(null)
+            try {
+              const res = await fetch(`${API_BASE}/auth/google`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ credential: response.credential }),
+              })
+              const data = await res.json()
+              if (!res.ok) throw new Error(data.detail || 'Google sign-in failed')
+              onAuthRef.current(data.user, data.token)
+              onCloseRef.current()
+            } catch (err) {
+              setError(err instanceof Error ? err.message : String(err))
+            } finally {
+              setLoading(false)
+            }
+          },
+        })
+        googleBtnRef.current.innerHTML = ''
+        g.accounts.id.renderButton(googleBtnRef.current, {
+          theme: 'outline',
+          size: 'large',
+          width: 320,
+          text: mode === 'signup' ? 'signup_with' : 'continue_with',
+        })
+        return true
+      } catch {
+        return false
+      }
     }
-  }, [open, onAuthenticated, onClose])
+
+    if (!renderGoogleButton()) {
+      const timer = setInterval(() => {
+        if (renderGoogleButton()) clearInterval(timer)
+      }, 300)
+      return () => {
+        cancelled = true
+        clearInterval(timer)
+      }
+    }
+    return () => {
+      cancelled = true
+    }
+  }, [open, mode])
 
   if (!open) return null
 
