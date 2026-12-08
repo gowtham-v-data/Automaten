@@ -130,4 +130,43 @@
   .animate-clover-zzz {
     animation: clover-zzz 2.2s ease-in-out infinite;
   }
+
+  @keyframes clover-spin360 {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes clover-squish {
+    0% { transform: scale(1, 1); }
+    35% { transform: scale(1.25, 0.72); }
+    70% { transform: scale(0.88, 1.12); }
+    100% { transform: scale(1, 1); }
+  }
+
+  @keyframes clover-float-bubble {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes clover-shiver {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px) rotate(-4deg); }
+    75% { transform: translateX(3px) rotate(4deg); }
+  }
+
+  .animate-clover-spin {
+    animation: clover-spin360 0.7s linear infinite;
+  }
+
+  .animate-clover-squish {
+    animation: clover-squish 0.55s ease-out;
+  }
+
+  .animate-clover-float {
+    animation: clover-float-bubble 2.4s ease-in-out infinite;
+  }
+
+  .animate-clover-shiver {
+    animation: clover-shiver 0.25s ease-in-out infinite;
+  }
 }
