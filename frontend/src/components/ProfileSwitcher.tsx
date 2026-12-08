@@ -1,9 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { User, Plus, ChevronDown } from 'lucide-react'
 import { useProfileStore } from '@/stores/profileStore'
+import { useUIStore } from '@/stores/uiStore'
 
 export default function ProfileSwitcher() {
   const [isOpen, setIsOpen] = useState(false)
+  const setOverlayOpen = useUIStore((s) => s.setOverlayOpen)
+
+  useEffect(() => {
+    setOverlayOpen(isOpen)
+    return () => setOverlayOpen(false)
+  }, [isOpen, setOverlayOpen])
   const [showCreate, setShowCreate] = useState(false)
   const [newName, setNewName] = useState('')
   const currentProfile = useProfileStore((s) => s.currentProfile)

@@ -32,7 +32,18 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
   onCloseRef.current = onClose
 
   useEffect(() => {
-    if (!open || !GOOGLE_CLIENT_ID) return
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onCloseRef.current()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const isDesktopFile = typeof window !== 'undefined' && window.location.protocol === 'file:'
+
+  useEffect(() => {
+    if (!open || !GOOGLE_CLIENT_ID || isDesktopFile) return
 
     let cancelled = false
     const renderGoogleButton = () => {
@@ -97,6 +108,8 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
     e.preventDefault()
     setLoading(true)
     setError(null)
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), 10000)
     try {
       const endpoint = mode === 'signup' ? '/auth/signup' : '/auth/login'
       const body = mode === 'signup' ? { name, email, password } : { email, password }
@@ -104,21 +117,33 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
+        signal: ctrl.signal,
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.detail || 'Authentication failed')
       onAuthenticated(data.user, data.token)
       onClose()
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      if (err instanceof Error && err.name === 'AbortError') {
+        setError('Backend request timed out. Make sure the AI backend is running.')
+      } else {
+        setError(err instanceof Error ? err.message : String(err))
+      }
     } finally {
+      clearTimeout(timer)
       setLoading(false)
     }
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-      <div className="w-full max-w-sm rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4 text-slate-900">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="w-full max-w-sm rounded-2xl bg-white border border-slate-200 shadow-2xl p-6 space-y-4 text-slate-900"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="text-lg">🍀</span>
@@ -193,13 +218,17 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
           <div className="flex-grow border-t border-slate-200" />
         </div>
 
-        {GOOGLE_CLIENT_ID ? (
+        {GOOGLE_CLIENT_ID && !isDesktopFile ? (
           <div ref={googleBtnRef} className="flex justify-center" />
         ) : (
           <button
             type="button"
             onClick={() =>
-              setError('Set VITE_GOOGLE_CLIENT_ID in Vercel environment variables to enable 1-click Google Sign-In.')
+              setError(
+                isDesktopFile
+                  ? 'Google Sign-In is supported on Clover Web (https://clover-ten-gamma.vercel.app). Use Email & Password here on Desktop.'
+                  : 'Set VITE_GOOGLE_CLIENT_ID in Vercel environment variables to enable 1-click Google Sign-In.'
+              )
             }
             className="w-full h-10 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm font-medium flex items-center justify-center gap-2 text-slate-700"
           >

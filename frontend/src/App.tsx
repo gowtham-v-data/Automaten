@@ -33,6 +33,7 @@ export default function App() {
   const sidebarPanel = useUIStore((s) => s.sidebarPanel)
   const togglePanel = useUIStore((s) => s.togglePanel)
   const findBarVisible = useUIStore((s) => s.findBarVisible)
+  const overlayOpen = useUIStore((s) => s.overlayOpen)
 
   const [authOpen, setAuthOpen] = useState(false)
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => {
@@ -82,8 +83,12 @@ export default function App() {
   // Register keyboard shortcuts
   useKeyboardShortcuts()
 
-  // Report content area bounds to main process
+  // Report content area bounds to main process (hide WebContentsView when modal/menu overlay is open)
   const reportBounds = useCallback(() => {
+    if (authOpen || menuOpen || overlayOpen) {
+      window.orbit.contentBounds.update({ x: 0, y: 0, width: 0, height: 0 })
+      return
+    }
     const el = contentRef.current
     if (!el) return
     const rect = el.getBoundingClientRect()
@@ -93,7 +98,7 @@ export default function App() {
       width: Math.round(rect.width),
       height: Math.round(rect.height)
     })
-  }, [])
+  }, [authOpen, menuOpen, overlayOpen])
 
   useEffect(() => {
     const el = contentRef.current
@@ -117,12 +122,12 @@ export default function App() {
     }
   }, [reportBounds])
 
-  // Re-report bounds when sidebar or bookmarks bar changes
+  // Re-report bounds when sidebar, bookmarks bar, or overlays change
   useEffect(() => {
-    // Small delay to let the DOM update
+    reportBounds()
     const timer = setTimeout(reportBounds, 50)
     return () => clearTimeout(timer)
-  }, [isSidebarOpen, showBookmarksBar, reportBounds])
+  }, [isSidebarOpen, showBookmarksBar, authOpen, menuOpen, overlayOpen, reportBounds])
 
   const isNewTab = !activeTab?.url || activeTab.url === '' || activeTab.url === 'orbit://newtab'
 

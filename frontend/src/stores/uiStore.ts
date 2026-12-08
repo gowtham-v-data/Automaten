@@ -7,11 +7,13 @@ interface UIState {
   isSidebarOpen: boolean
   findBarVisible: boolean
   addressBarFocused: boolean
+  overlayOpen: boolean
   openPanel: (panel: SidebarPanel) => void
   closePanel: () => void
   togglePanel: (panel: SidebarPanel) => void
   toggleFindBar: () => void
   setAddressBarFocused: (focused: boolean) => void
+  setOverlayOpen: (open: boolean) => void
 }
 
 export const useUIStore = create<UIState>((set, get) => ({
@@ -19,6 +21,7 @@ export const useUIStore = create<UIState>((set, get) => ({
   isSidebarOpen: false,
   findBarVisible: false,
   addressBarFocused: false,
+  overlayOpen: false,
 
   openPanel: (panel) => set({ sidebarPanel: panel, isSidebarOpen: true }),
 
@@ -35,5 +38,7 @@ export const useUIStore = create<UIState>((set, get) => ({
 
   toggleFindBar: () => set((state) => ({ findBarVisible: !state.findBarVisible })),
 
-  setAddressBarFocused: (focused) => set({ addressBarFocused: focused })
+  setAddressBarFocused: (focused) => set({ addressBarFocused: focused }),
+
+  setOverlayOpen: (open) => set({ overlayOpen: open })
 }))

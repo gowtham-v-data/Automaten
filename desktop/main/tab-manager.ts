@@ -362,16 +362,21 @@ export class TabManager {
   updateContentBounds(bounds: ContentBounds): void {
     this.contentBounds = bounds
 
-    // Reposition active tab view
+    // Reposition or hide active tab view (prevents WebContentsView from covering React modals/menus)
     if (this.activeTabId) {
       const tab = this.tabs.get(this.activeTabId)
       if (tab && tab.info.url) {
-        tab.view.setBounds(bounds)
+        if (bounds.width <= 0 || bounds.height <= 0) {
+          tab.view.setVisible(false)
+        } else {
+          tab.view.setVisible(true)
+          tab.view.setBounds(bounds)
+        }
       }
     }
 
-    // On first bounds update, initialize tabs
-    if (!this.tabsInitialized) {
+    // On first non-zero bounds update, initialize tabs
+    if (!this.tabsInitialized && bounds.width > 0 && bounds.height > 0) {
       this.tabsInitialized = true
       this.initializeTabs()
     }
