@@ -20,6 +20,7 @@ import ProfileSwitcher from '@/components/ProfileSwitcher'
 import VoiceControlButton from '@/components/VoiceControlButton'
 import WebReaderView from '@/components/WebReaderView'
 import AuthModal, { type AuthUser } from '@/components/AuthModal'
+import RoamingToyBuddy from '@/components/RoamingToyBuddy'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 import { API_BASE } from '@/lib/api'
 
@@ -341,6 +342,9 @@ export default function App() {
         {/* Sidebar */}
         {isSidebarOpen && <Sidebar />}
       </div>
+
+      {/* Live Roaming Toy Buddy Stage across bottom of browser */}
+      <RoamingToyBuddy />
 
       <AuthModal
         open={authOpen}
