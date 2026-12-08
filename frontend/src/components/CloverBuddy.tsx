@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import clsx from 'clsx'
 
 export type BuddyMood = 'idle' | 'happy' | 'thinking' | 'sad' | 'excited'
@@ -17,151 +18,165 @@ export function detectPromptMood(text: string): BuddyMood {
 }
 
 const MOOD_LABELS: Record<BuddyMood, string> = {
-  idle: 'Ready to help',
-  happy: 'Happy to assist!',
-  thinking: 'Thinking...',
-  sad: 'Oops, let me help fix that',
-  excited: 'Woohoo! Let’s go!',
+  idle: 'Waking up & ready!',
+  happy: 'Walking along with you',
+  thinking: 'Running on your task...',
+  sad: 'Oh no — let me help fix it',
+  excited: 'Woohoo! Everything works!',
 }
 
 export default function CloverBuddy({
   mood = 'idle',
-  size = 54,
+  size = 56,
   label,
 }: {
   mood?: BuddyMood
   size?: number
   label?: string
 }) {
+  const [clicked, setClicked] = useState(false)
+  const effectiveMood: BuddyMood = clicked ? 'excited' : mood
+  const isMoving = effectiveMood === 'happy' || effectiveMood === 'thinking' || effectiveMood === 'excited'
+  const isRunning = effectiveMood === 'thinking' || effectiveMood === 'excited'
+
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
+    <button
+      type="button"
+      onClick={() => {
+        setClicked(true)
+        setTimeout(() => setClicked(false), 1600)
+      }}
+      title="Click Clover Buddy to interact!"
+      className="inline-flex items-center gap-2.5 select-none text-left group cursor-pointer focus:outline-none"
+    >
       <div
         className={clsx(
-          'relative flex items-center justify-center transition-transform duration-300 ease-out',
-          mood === 'happy' && 'animate-bounce',
-          mood === 'excited' && '-translate-y-1 scale-105',
-          mood === 'thinking' && 'animate-pulse',
-          mood === 'sad' && 'translate-y-0.5 scale-95 opacity-90'
+          'relative flex items-center justify-center transition-transform duration-300',
+          isRunning ? 'animate-clover-run' : isMoving ? 'animate-clover-walk' : 'group-hover:-translate-y-0.5',
+          effectiveMood === 'sad' && 'translate-y-0.5 opacity-90'
         )}
         style={{ width: size, height: size }}
       >
         <svg viewBox="0 0 120 140" className="w-full h-full drop-shadow-sm">
           {/* Ground shadow */}
-          <ellipse cx="60" cy="132" rx="28" ry="5" fill="#cbd5e1" opacity="0.7" />
+          <ellipse cx="60" cy="133" rx="24" ry="4.5" fill="#cbd5e1" opacity="0.75" />
 
-          {/* Body & arms */}
-          <g className="transition-all duration-300">
-            {/* Left Arm */}
-            <path
-              d={
-                mood === 'excited' || mood === 'happy'
-                  ? 'M38 78 Q20 62 24 50'
-                  : mood === 'sad'
-                    ? 'M38 80 Q32 102 35 112'
-                    : 'M38 78 Q30 96 34 108'
-              }
-              stroke="#7896ab"
-              strokeWidth="10"
-              strokeLinecap="round"
-              fill="none"
-            />
-            {/* Right Arm */}
-            <path
-              d={
-                mood === 'excited'
-                  ? 'M82 78 Q100 62 96 50'
-                  : mood === 'thinking'
-                    ? 'M82 78 Q96 72 86 58'
-                    : mood === 'sad'
-                      ? 'M82 80 Q88 102 85 112'
-                      : 'M82 78 Q90 96 86 108'
-              }
-              stroke="#7896ab"
-              strokeWidth="10"
-              strokeLinecap="round"
-              fill="none"
-            />
-            {/* Torso */}
-            <rect x="40" y="72" width="40" height="36" rx="14" fill="#7c9eb5" />
-            {/* Left Leg */}
-            <rect x="44" y="102" width="12" height="26" rx="6" fill="#7192a8" />
-            {/* Right Leg */}
-            <rect x="64" y="102" width="12" height="26" rx="6" fill="#7192a8" />
+          {/* Legs (animated walking/running) */}
+          <g className={isMoving ? 'animate-clover-leg-l' : ''}>
+            <rect x="46" y="102" width="10" height="24" rx="5" fill="#1e293b" />
+            <ellipse cx="49" cy="127" rx="7" ry="4" fill="#059669" />
+          </g>
+          <g className={isMoving ? 'animate-clover-leg-r' : ''}>
+            <rect x="64" y="102" width="10" height="24" rx="5" fill="#1e293b" />
+            <ellipse cx="69" cy="127" rx="7" ry="4" fill="#059669" />
           </g>
 
-          {/* Rounded Triangle Head (matching reference toy) */}
+          {/* Left Arm */}
           <path
-            d="M60 8 C74 8 104 48 104 64 C104 76 86 78 60 78 C34 78 16 76 16 64 C16 48 46 8 60 8 Z"
-            fill="#93b7d1"
-            stroke="#7fa5c1"
-            strokeWidth="2"
+            d={
+              effectiveMood === 'excited'
+                ? 'M40 74 Q24 56 26 44'
+                : effectiveMood === 'sad'
+                  ? 'M40 76 Q33 96 36 105'
+                  : 'M40 74 Q28 88 33 99'
+            }
+            stroke="#f5c6a5"
+            strokeWidth="8"
+            strokeLinecap="round"
+            fill="none"
+            className={effectiveMood === 'excited' ? 'animate-clover-wave' : ''}
           />
 
-          {/* Eyes */}
-          {mood === 'sad' ? (
-            <>
-              <path d="M37 50 Q45 55 53 50" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" fill="none" />
-              <path d="M69 50 Q77 55 85 50" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" fill="none" />
-              <circle cx="45" cy="54" r="4" fill="#0f172a" />
-              <circle cx="77" cy="54" r="4" fill="#0f172a" />
-            </>
-          ) : (
-            <>
-              {/* Eye whites */}
-              <ellipse cx="45" cy="50" rx="10" ry="8" fill="#ffffff" />
-              <ellipse cx="77" cy="50" rx="10" ry="8" fill="#ffffff" />
-              {/* Eyebrows */}
-              <path
-                d={mood === 'thinking' ? 'M35 41 Q45 37 54 41' : 'M35 42 Q45 38 55 42'}
-                stroke="#334155"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                fill="none"
-              />
-              <path
-                d={mood === 'thinking' ? 'M68 39 Q77 35 87 40' : 'M67 42 Q77 38 87 42'}
-                stroke="#334155"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                fill="none"
-              />
-              {/* Pupils */}
-              <circle cx={mood === 'thinking' ? 48 : 45} cy={mood === 'thinking' ? 48 : 51} r="5.2" fill="#0f172a" />
-              <circle cx={mood === 'thinking' ? 80 : 77} cy={mood === 'thinking' ? 48 : 51} r="5.2" fill="#0f172a" />
-              {/* Eye sparkle when happy/excited */}
-              {(mood === 'happy' || mood === 'excited') && (
-                <>
-                  <circle cx="43" cy="49" r="1.8" fill="#ffffff" />
-                  <circle cx="75" cy="49" r="1.8" fill="#ffffff" />
-                </>
-              )}
-            </>
-          )}
+          {/* Right Arm */}
+          <path
+            d={
+              effectiveMood === 'excited' || effectiveMood === 'happy'
+                ? 'M80 74 Q96 58 94 46'
+                : effectiveMood === 'sad'
+                  ? 'M80 76 Q87 96 84 105'
+                  : 'M80 74 Q92 88 87 99'
+            }
+            stroke="#f5c6a5"
+            strokeWidth="8"
+            strokeLinecap="round"
+            fill="none"
+            className={effectiveMood === 'happy' || effectiveMood === 'excited' ? 'animate-clover-wave' : ''}
+          />
+
+          {/* Clover Emerald Hoodie Torso */}
+          <rect x="40" y="68" width="40" height="38" rx="14" fill="#10b981" />
+          {/* Little clover badge on chest */}
+          <circle cx="60" cy="86" r="5" fill="#ecfdf5" opacity="0.9" />
+
+          {/* Human Head */}
+          <circle cx="60" cy="42" r="24" fill="#fbd3b6" stroke="#f3be98" strokeWidth="1.5" />
+
+          {/* Hair */}
+          <path
+            d="M36 40 C36 20 50 14 62 15 C76 16 85 24 84 40 C80 30 70 26 58 27 C47 28 40 32 36 40 Z"
+            fill="#1e293b"
+          />
+
+          {/* Rosy cheeks */}
+          <ellipse cx="44" cy="48" rx="4" ry="2.2" fill="#fda4af" opacity="0.6" />
+          <ellipse cx="76" cy="48" rx="4" ry="2.2" fill="#fda4af" opacity="0.6" />
+
+          {/* Natural Blinking Eyes */}
+          <g className="animate-clover-blink">
+            {effectiveMood === 'sad' ? (
+              <>
+                <path d="M44 42 Q49 46 54 42" stroke="#1e293b" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                <path d="M66 42 Q71 46 76 42" stroke="#1e293b" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+              </>
+            ) : (
+              <>
+                <ellipse cx="49" cy="42" rx="4.2" ry="4.8" fill="#ffffff" />
+                <ellipse cx="71" cy="42" rx="4.2" ry="4.8" fill="#ffffff" />
+                <circle cx={effectiveMood === 'thinking' ? 50.5 : 49} cy="42.5" r="2.7" fill="#0f172a" />
+                <circle cx={effectiveMood === 'thinking' ? 72.5 : 71} cy="42.5" r="2.7" fill="#0f172a" />
+                <circle cx="48" cy="40.8" r="1" fill="#ffffff" />
+                <circle cx="70" cy="40.8" r="1" fill="#ffffff" />
+              </>
+            )}
+          </g>
+
+          {/* Eyebrows */}
+          <path
+            d={effectiveMood === 'sad' ? 'M44 36 L54 34' : 'M44 35 Q49 32 54 35'}
+            stroke="#1e293b"
+            strokeWidth="2"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <path
+            d={effectiveMood === 'sad' ? 'M66 34 L76 36' : 'M66 35 Q71 32 76 35'}
+            stroke="#1e293b"
+            strokeWidth="2"
+            strokeLinecap="round"
+            fill="none"
+          />
 
           {/* Mouth */}
-          {mood === 'happy' || mood === 'excited' ? (
-            <path d="M47 63 Q61 72 75 62" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" fill="none" />
-          ) : mood === 'sad' ? (
-            <path d="M48 68 Q61 61 74 68" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" fill="none" />
-          ) : mood === 'thinking' ? (
-            <circle cx="62" cy="64" r="3.2" fill="#334155" />
+          {effectiveMood === 'happy' || effectiveMood === 'excited' ? (
+            <path d="M51 52 Q60 60 69 52" stroke="#9f1239" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          ) : effectiveMood === 'sad' ? (
+            <path d="M52 57 Q60 51 68 57" stroke="#9f1239" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+          ) : effectiveMood === 'thinking' ? (
+            <circle cx="61" cy="54" r="2.4" fill="#9f1239" />
           ) : (
-            <path d="M48 64 L72 63 Q75 63 74 60" stroke="#1e293b" strokeWidth="2.8" strokeLinecap="round" fill="none" />
-          )}
-
-          {/* Happy sparkles */}
-          {mood === 'excited' && (
-            <>
-              <circle cx="18" cy="24" r="3" fill="#10b981" />
-              <circle cx="102" cy="22" r="3.5" fill="#10b981" />
-            </>
+            <path d="M53 53 Q60 56 67 53" stroke="#9f1239" strokeWidth="2.2" strokeLinecap="round" fill="none" />
           )}
         </svg>
       </div>
       <div className="min-w-0">
-        <div className="text-xs font-semibold text-chrome-text leading-tight">Clover Buddy</div>
-        <div className="text-[11px] text-chrome-text-secondary truncate">{label || MOOD_LABELS[mood]}</div>
+        <div className="text-xs font-semibold text-chrome-text leading-tight flex items-center gap-1">
+          <span>Clover Buddy</span>
+          {isRunning && <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />}
+        </div>
+        <div className="text-[11px] text-chrome-text-secondary truncate">
+          {clicked ? 'Hi there! Ready when you are!' : label || MOOD_LABELS[effectiveMood]}
+        </div>
       </div>
-    </div>
+    </button>
   )
 }

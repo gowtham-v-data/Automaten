@@ -164,62 +164,65 @@ export default function App() {
       )}
       <TabBar />
 
-      {/* Navigation + Address Bar (mobile responsive) */}
-      <div className="flex flex-wrap md:flex-nowrap items-center px-2 py-1 gap-1.5 bg-chrome-bg border-b border-chrome-border">
-        <div className="flex items-center gap-1 flex-1 min-w-[240px]">
+      {/* Navigation + Address Bar (Modern sleek top layout, mobile responsive) */}
+      <div className="flex flex-wrap md:flex-nowrap items-center px-3 py-1.5 gap-2 bg-white border-b border-slate-200 shadow-xs">
+        <div className="flex items-center gap-1.5 flex-1 min-w-[240px]">
           <NavigationControls />
           <AddressBar />
           <VoiceControlButton />
         </div>
-        <div className="flex items-center gap-1 no-drag shrink-0 relative">
+        <div className="flex items-center gap-1.5 no-drag shrink-0 relative">
           <button
             onClick={() => togglePanel('ai')}
             title="Clover AI Assistant (Ctrl+Shift+A)"
             className={clsx(
-              'flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-colors',
+              'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'ai'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-orbit-600'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
             )}
           >
-            <Sparkles size={14} />
+            <Sparkles size={13} />
             <span>AI</span>
           </button>
           <button
             onClick={() => togglePanel('companions')}
             title="AI Companions"
             className={clsx(
-              'p-1.5 rounded transition-colors',
+              'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'companions'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'hover:bg-slate-100 text-slate-600'
             )}
           >
-            <Bot size={14} />
+            <Bot size={13} />
+            <span className="hidden lg:inline">Companions</span>
           </button>
           <button
             onClick={() => togglePanel('routines')}
             title="Routines & Scheduled Automation"
             className={clsx(
-              'p-1.5 rounded transition-colors',
+              'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'routines'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'hover:bg-slate-100 text-slate-600'
             )}
           >
-            <Clock size={14} />
+            <Clock size={13} />
+            <span className="hidden lg:inline">Routines</span>
           </button>
           <button
             onClick={() => togglePanel('library')}
             title="Library"
             className={clsx(
-              'p-1.5 rounded transition-colors',
+              'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'library'
-                ? 'bg-orbit-600 text-white'
-                : 'hover:bg-chrome-hover text-chrome-text-secondary'
+                ? 'bg-emerald-600 text-white shadow-sm'
+                : 'hover:bg-slate-100 text-slate-600'
             )}
           >
-            <Library size={14} />
+            <Library size={13} />
+            <span className="hidden lg:inline">Library</span>
           </button>
 
           {/* Menu Bar Dropdown */}
