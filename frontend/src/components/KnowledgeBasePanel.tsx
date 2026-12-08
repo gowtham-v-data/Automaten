@@ -1,13 +1,15 @@
 import { useEffect, useState, useRef } from 'react'
 import {
   Search, Upload, Globe, Trash2, Plus, Database,
-  FileText, AlertTriangle, Loader2, ShieldCheck, History
+  FileText, AlertTriangle, Loader2, ShieldCheck, History, BookOpen, ExternalLink
 } from 'lucide-react'
 import clsx from 'clsx'
 import { useRAGStore } from '@/stores/ragStore'
+import { useTabStore } from '@/stores/tabStore'
+import { API_BASE } from '@/lib/api'
 import MarkdownContent from '@/components/MarkdownContent'
 
-type RagTab = 'query' | 'sources' | 'logs'
+type RagTab = 'query' | 'sources' | 'learning' | 'logs'
 
 export default function KnowledgeBasePanel() {
   const [tab, setTab] = useState<RagTab>('query')
@@ -15,7 +17,24 @@ export default function KnowledgeBasePanel() {
   const [showNewKb, setShowNewKb] = useState(false)
   const [newKbName, setNewKbName] = useState('')
   const [statusMsg, setStatusMsg] = useState<string | null>(null)
+  const [learningItems, setLearningItems] = useState<any[]>([])
+  const [learningFilter, setLearningFilter] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const activeTab = useTabStore((s) => s.getActiveTab())
+  const navigateTab = useTabStore((s) => s.navigateTab)
+  const createTab = useTabStore((s) => s.createTab)
+
+  const loadLearningHistory = async () => {
+    try {
+      const res = await fetch(`${API_BASE}/knowledge-bases/learning-history`)
+      if (res.ok) {
+        const data = await res.json()
+        setLearningItems(data.items || [])
+      }
+    } catch {
+      // ignore
+    }
+  }
 
   const knowledgeBases = useRAGStore((s) => s.knowledgeBases)
   const selectedKbId = useRAGStore((s) => s.selectedKbId)
@@ -36,6 +55,7 @@ export default function KnowledgeBasePanel() {
 
   useEffect(() => {
     loadKnowledgeBases()
+    loadLearningHistory()
   }, [loadKnowledgeBases])
 
   const handleQuery = (e: React.FormEvent) => {
@@ -115,6 +135,7 @@ export default function KnowledgeBasePanel() {
         {(
           [
             { id: 'query', label: 'Ask KB', icon: Search },
+            { id: 'learning', label: `Learning (${learningItems.length})`, icon: BookOpen },
             { id: 'sources', label: `Sources (${documents.length})`, icon: FileText },
             { id: 'logs', label: 'Logs', icon: History }
           ] as const
@@ -150,6 +171,80 @@ export default function KnowledgeBasePanel() {
         {statusMsg && (
           <div className="bg-orbit-600/15 border border-orbit-500/30 rounded-lg p-2 text-xs text-orbit-200">
             {statusMsg}
+          </div>
+        )}
+
+        {tab === 'learning' && (
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-1.5">
+              <input
+                type="text"
+                value={learningFilter}
+                onChange={(e) => setLearningFilter(e.target.value)}
+                placeholder="Search what you learned (e.g. python, w3schools)..."
+                className="flex-1 h-8 px-2.5 bg-chrome-surface border border-chrome-border rounded-lg text-xs text-chrome-text outline-none focus:border-orbit-500"
+              />
+              <button
+                onClick={loadLearningHistory}
+                className="px-2.5 h-8 rounded-lg bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-xs text-chrome-text-secondary"
+              >
+                Refresh
+              </button>
+            </div>
+            {learningItems.length === 0 ? (
+              <div className="text-center py-8 text-xs text-chrome-text-secondary">
+                No saved learning summaries yet. Open any tutorial (like W3Schools Python) and click <strong>Summarize Page</strong> in AI Assistant — it will be saved here automatically!
+              </div>
+            ) : (
+              learningItems
+                .filter((item) => {
+                  const q = learningFilter.trim().toLowerCase()
+                  if (!q) return true
+                  return (
+                    String(item.title || '').toLowerCase().includes(q) ||
+                    String(item.source_uri || '').toLowerCase().includes(q)
+                  )
+                })
+                .map((item) => (
+                  <div
+                    key={item.id}
+                    className="p-2.5 rounded-lg border border-chrome-border bg-chrome-surface space-y-1.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-chrome-text truncate">{item.title}</div>
+                        <div className="text-[10px] text-orbit-600 truncate">{item.source_uri}</div>
+                      </div>
+                      <span className="text-[10px] text-chrome-text-secondary shrink-0">
+                        {new Date(item.updated_at || item.created_at).toLocaleDateString()}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2 pt-1">
+                      {item.source_uri && (
+                        <button
+                          onClick={() => {
+                            if (activeTab) navigateTab(activeTab.id, item.source_uri)
+                            else createTab(item.source_uri)
+                          }}
+                          className="flex items-center gap-1 px-2 py-1 rounded bg-orbit-600 hover:bg-orbit-700 text-white text-[11px]"
+                        >
+                          <ExternalLink size={11} /> Reopen Page
+                        </button>
+                      )}
+                      <button
+                        onClick={() => {
+                          selectKb('learning-history-kb')
+                          setQuery(`What did I learn from "${item.title}"?`)
+                          setTab('query')
+                        }}
+                        className="px-2 py-1 rounded bg-chrome-bg hover:bg-chrome-hover border border-chrome-border text-[11px] text-chrome-text"
+                      >
+                        Review Summary
+                      </button>
+                    </div>
+                  </div>
+                ))
+            )}
           </div>
         )}
 

@@ -45,6 +45,15 @@ async def list_knowledge_bases():
         return {"knowledge_bases": [dict(r) for r in rows]}
 
 
+@router.get("/learning-history")
+async def get_learning_history():
+    with get_conn() as conn:
+        rows = conn.execute(
+            "SELECT * FROM documents WHERE kb_id = 'learning-history-kb' ORDER BY updated_at DESC"
+        ).fetchall()
+    return {"items": [dict(r) for r in rows]}
+
+
 @router.post("")
 async def create_knowledge_base(req: CreateKBRequest):
     if not req.name.strip():

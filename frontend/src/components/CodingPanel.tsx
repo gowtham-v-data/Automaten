@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
   Play, FlaskConical, Save, Plus, Trash2, Sparkles,
-  Loader2, AlertTriangle, Code2
+  Loader2, AlertTriangle, Code2, Globe, ExternalLink
 } from 'lucide-react'
 import clsx from 'clsx'
 import MarkdownContent from '@/components/MarkdownContent'
+import { useTabStore } from '@/stores/tabStore'
 
 import { API_BASE } from '@/lib/api'
 
@@ -33,6 +34,49 @@ export default function CodingPanel() {
   const [aiLoading, setAiLoading] = useState(false)
   const [aiReply, setAiReply] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const createTab = useTabStore((s) => s.createTab)
+
+  const handleImportFromPage = async () => {
+    setError(null)
+    setAiLoading(true)
+    try {
+      const ctx = await window.orbit.page.getContext()
+      if (!ctx || !ctx.url || ctx.url === 'orbit://newtab') {
+        throw new Error('Open a webpage (e.g. W3Schools Python) first.')
+      }
+      const res = await fetch(`${API_BASE}/coding/ai`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          task: 'generate',
+          prompt: `Extract or write a clean runnable ${activeFile.endsWith('.html') ? 'HTML' : 'Python'} example from this webpage (${ctx.title} - ${ctx.url}):\n\n${(ctx.textContent || '').slice(0, 4000)}`,
+          code,
+          filename: activeFile,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.detail || 'Failed to extract code from page')
+      const reply = data.reply || ''
+      setAiReply(reply)
+      const match = reply.match(/```(?:\w+)?\n([\s\S]*?)```/)
+      if (match && match[1]) {
+        setCode(match[1])
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to import code from page')
+    } finally {
+      setAiLoading(false)
+    }
+  }
+
+  const handlePreviewInBrowser = async () => {
+    const html = activeFile.endsWith('.html')
+      ? code
+      : `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:24px;"><h2>${activeFile}</h2><pre style="background:#f8fafc;padding:16px;border-radius:8px;border:1px solid #e2e8f0;overflow:auto;">${code.replace(/</g, '&lt;')}</pre>${
+          runOutput ? `<h3>Output (exit ${runOutput.exit_code})</h3><pre style="background:#0f172a;color:#e2e8f0;padding:16px;border-radius:8px;">${(runOutput.stdout || runOutput.stderr).replace(/</g, '&lt;')}</pre>` : ''
+        }</body></html>`
+    await createTab(`data:text/html;charset=utf-8,${encodeURIComponent(html)}`)
+  }
 
   const loadFiles = async (selectPath?: string) => {
     try {
@@ -236,6 +280,23 @@ export default function CodingPanel() {
           >
             <FlaskConical size={12} className="text-orbit-400" />
             Run Tests
+          </button>
+          <button
+            onClick={handleImportFromPage}
+            disabled={aiLoading}
+            title="Import code example from current browser tab"
+            className="flex items-center gap-1 px-2 py-1 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-xs text-chrome-text disabled:opacity-50"
+          >
+            <Globe size={12} className="text-orbit-600" />
+            From Page
+          </button>
+          <button
+            onClick={handlePreviewInBrowser}
+            title="Open preview in a new Clover browser tab"
+            className="flex items-center gap-1 px-2 py-1 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-xs text-chrome-text"
+          >
+            <ExternalLink size={12} className="text-orbit-600" />
+            Tab
           </button>
           <span className="ml-auto text-[10px] text-chrome-text-secondary flex items-center gap-1">
             <Code2 size={11} /> Sandboxed

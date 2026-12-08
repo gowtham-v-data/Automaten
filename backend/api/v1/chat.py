@@ -1,3 +1,4 @@
+import time
 import uuid
 from typing import Any, Dict, Optional
 from fastapi import APIRouter, HTTPException
@@ -105,7 +106,33 @@ async def summarize(req: SummarizeRequest):
     assistant_msg = save_chat_message(
         str(uuid.uuid4()), "assistant", summary, page_url, page_title
     )
-    return {"summary": summary, "assistant_message": assistant_msg}
+
+    # Auto-save summarized webpage into "Learning History" Knowledge Base
+    saved_to_kb = False
+    try:
+        from backend.database import get_conn
+        from backend.rag.pipeline import ingest_document
+        kb_id = "learning-history-kb"
+        now = int(time.time() * 1000)
+        with get_conn() as conn:
+            exists = conn.execute("SELECT id FROM knowledge_bases WHERE id = ?", (kb_id,)).fetchone()
+            if not exists:
+                conn.execute(
+                    "INSERT INTO knowledge_bases (id, name, description, access_scope, created_at, updated_at) VALUES (?, ?, ?, 'private', ?, ?)",
+                    (kb_id, "Learning History", "Automatically saved summaries of pages you studied.", now, now),
+                )
+        ingest_document(
+            kb_id=kb_id,
+            title=page_title or page_url or "Studied Webpage",
+            source_type="learning",
+            source_uri=page_url or "",
+            raw_text=f"# {page_title or page_url}\nURL: {page_url}\n\n{summary}",
+        )
+        saved_to_kb = True
+    except Exception:
+        pass
+
+    return {"summary": summary, "assistant_message": assistant_msg, "saved_to_kb": saved_to_kb}
 
 
 @router.post("/improve-prompt")
