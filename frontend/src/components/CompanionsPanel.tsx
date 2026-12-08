@@ -8,6 +8,7 @@ import clsx from 'clsx'
 import { useCompanionStore, type Companion } from '@/stores/companionStore'
 import { useAIStore } from '@/stores/aiStore'
 import MarkdownContent from '@/components/MarkdownContent'
+import CloverBuddy, { detectPromptMood, type BuddyMood } from '@/components/CloverBuddy'
 
 const ALL_TOOLS = [
   { id: 'browser_read', label: 'Read current webpage' },
@@ -114,7 +115,7 @@ export default function CompanionsPanel() {
             <div
               key={c.id}
               className={clsx(
-                'bg-chrome-surface border border-chrome-border rounded-lg p-3 space-y-2',
+                'bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-200',
                 c.is_archived && 'opacity-60'
               )}
             >
@@ -128,10 +129,10 @@ export default function CompanionsPanel() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between pt-1 border-t border-chrome-border/60">
+              <div className="flex items-center justify-between pt-1.5 border-t border-slate-100">
                 <button
                   onClick={() => openChat(c)}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded bg-orbit-600/20 hover:bg-orbit-600/30 text-orbit-300 text-xs font-medium transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium shadow-sm transition-all duration-200"
                 >
                   <MessageSquare size={12} /> Chat
                 </button>
@@ -269,11 +270,18 @@ function CompanionChatView({
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {messages.length === 0 ? (
-          <div className="text-center py-10 px-4 text-xs text-chrome-text-secondary">
-            <p className="font-medium text-chrome-text mb-1">
-              {companion.avatar} {companion.name}
-            </p>
-            <p>{companion.description}</p>
+          <div className="flex flex-col items-center text-center py-8 px-4 text-xs text-chrome-text-secondary space-y-3">
+            <CloverBuddy
+              mood={sending ? 'thinking' : error ? 'sad' : 'happy'}
+              size={64}
+              label={`${companion.name} is ready!`}
+            />
+            <div>
+              <p className="font-semibold text-chrome-text mb-1">
+                {companion.avatar} {companion.name}
+              </p>
+              <p>{companion.description}</p>
+            </div>
           </div>
         ) : (
           messages.map((m) => (

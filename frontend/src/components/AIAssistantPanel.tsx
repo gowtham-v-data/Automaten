@@ -7,15 +7,33 @@ import {
 import clsx from 'clsx'
 import { useAIStore } from '@/stores/aiStore'
 import MarkdownContent from '@/components/MarkdownContent'
+import CloverBuddy, { detectPromptMood, type BuddyMood } from '@/components/CloverBuddy'
 
 type SubTab = 'chat' | 'tasks' | 'healing' | 'models'
 
 export default function AIAssistantPanel() {
   const [subTab, setSubTab] = useState<SubTab>('chat')
   const backendOnline = useAIStore((s) => s.backendOnline)
+  const chatLoading = useAIStore((s) => s.chatLoading)
+  const taskLoading = useAIStore((s) => s.taskLoading)
+  const chatError = useAIStore((s) => s.chatError)
+  const taskError = useAIStore((s) => s.taskError)
+  const messages = useAIStore((s) => s.messages)
   const checkBackend = useAIStore((s) => s.checkBackend)
   const loadChatHistory = useAIStore((s) => s.loadChatHistory)
   const loadModelConfigs = useAIStore((s) => s.loadModelConfigs)
+
+  const lastUserMsg = [...messages].reverse().find((m) => m.role === 'user')?.content || ''
+  const buddyMood: BuddyMood =
+    chatError || taskError
+      ? 'sad'
+      : chatLoading || taskLoading
+        ? 'thinking'
+        : lastUserMsg
+          ? detectPromptMood(lastUserMsg)
+          : backendOnline
+            ? 'happy'
+            : 'idle'
 
   useEffect(() => {
     checkBackend()
@@ -72,6 +90,11 @@ export default function AIAssistantPanel() {
           />
           {backendOnline ? 'Online' : 'Offline'}
         </span>
+      </div>
+
+      {/* Interactive Clover Buddy Toy */}
+      <div className="px-3 py-2 border-b border-chrome-border bg-gradient-to-r from-emerald-50/70 via-white to-sky-50/60 transition-all duration-300">
+        <CloverBuddy mood={buddyMood} size={44} />
       </div>
 
       {/* Tab Content */}

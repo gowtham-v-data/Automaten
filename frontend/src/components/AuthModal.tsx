@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { X, Mail, Lock, User, Loader2 } from 'lucide-react'
 import { API_BASE } from '@/lib/api'
+import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 
 export interface AuthUser {
   id: string
@@ -40,10 +41,10 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const isDesktopFile = typeof window !== 'undefined' && window.location.protocol === 'file:'
+  const isDesktopApp = !isWebFallbackMode()
 
   useEffect(() => {
-    if (!open || !GOOGLE_CLIENT_ID || isDesktopFile) return
+    if (!open || !GOOGLE_CLIENT_ID || isDesktopApp) return
 
     let cancelled = false
     const renderGoogleButton = () => {
@@ -218,21 +219,36 @@ export default function AuthModal({ open, onClose, onAuthenticated }: AuthModalP
           <div className="flex-grow border-t border-slate-200" />
         </div>
 
-        {GOOGLE_CLIENT_ID && !isDesktopFile ? (
+        {GOOGLE_CLIENT_ID && !isDesktopApp ? (
           <div ref={googleBtnRef} className="flex justify-center" />
         ) : (
           <button
             type="button"
-            onClick={() =>
-              setError(
-                isDesktopFile
-                  ? 'Google Sign-In is supported on Clover Web (https://clover-ten-gamma.vercel.app). Use Email & Password here on Desktop.'
-                  : 'Set VITE_GOOGLE_CLIENT_ID in Vercel environment variables to enable 1-click Google Sign-In.'
-              )
-            }
-            className="w-full h-10 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm font-medium flex items-center justify-center gap-2 text-slate-700"
+            disabled={loading}
+            onClick={async () => {
+              if (isDesktopApp) {
+                setLoading(true)
+                setError(null)
+                try {
+                  const res = await window.orbit.auth.googleLogin()
+                  if (res.ok && res.user && res.token) {
+                    onAuthRef.current(res.user, res.token)
+                    onCloseRef.current()
+                  } else if (res.error && res.error !== 'Sign-in window closed.') {
+                    setError(res.error)
+                  }
+                } catch (err) {
+                  setError(err instanceof Error ? err.message : String(err))
+                } finally {
+                  setLoading(false)
+                }
+                return
+              }
+              setError('Set VITE_GOOGLE_CLIENT_ID in Vercel environment variables to enable 1-click Google Sign-In.')
+            }}
+            className="w-full h-10 rounded-lg border border-slate-200 hover:bg-slate-50 text-sm font-medium flex items-center justify-center gap-2 text-slate-700 transition-colors disabled:opacity-50"
           >
-            <span>G</span> Continue with Google
+            <span className="font-bold text-emerald-600">G</span> Continue with Google
           </button>
         )}
 

@@ -1,4 +1,4 @@
-import { dialog, ipcMain, type BrowserWindow } from 'electron'
+import { BrowserWindow as ElectronBrowserWindow, dialog, ipcMain, type BrowserWindow } from 'electron'
 import { readFile, stat, writeFile } from 'fs/promises'
 import { basename } from 'path'
 import { IPC } from '@shared/types'
@@ -226,5 +226,56 @@ export function registerIpcHandlers({
       source = basename(targetFile)
     }
     return browserImporter.importFromFile(targetFile, source)
+  })
+
+  // === Desktop Google OAuth via Clover Web Bridge ===
+  ipcMain.handle(IPC.AUTH_GOOGLE_LOGIN, async () => {
+    return new Promise((resolve) => {
+      let settled = false
+      const authWin = new ElectronBrowserWindow({
+        width: 480,
+        height: 640,
+        parent: mainWindow,
+        modal: true,
+        title: 'Sign in with Google - Clover',
+        autoHideMenuBar: true,
+        webPreferences: {
+          contextIsolation: true,
+          nodeIntegration: false,
+        },
+      })
+
+      const tryExtract = (urlStr: string) => {
+        if (settled || !urlStr.includes('#clover_auth=')) return
+        try {
+          const hashPart = urlStr.split('#clover_auth=')[1]
+          const parsed = JSON.parse(decodeURIComponent(hashPart))
+          if (parsed?.token && parsed?.user) {
+            settled = true
+            resolve({ ok: true, user: parsed.user, token: parsed.token })
+            authWin.close()
+          }
+        } catch {
+          // ignore malformed hash
+        }
+      }
+
+      authWin.webContents.on('did-navigate-in-page', (_e, url) => tryExtract(url))
+      authWin.webContents.on('did-navigate', (_e, url) => tryExtract(url))
+      authWin.on('closed', () => {
+        if (!settled) {
+          settled = true
+          resolve({ ok: false, error: 'Sign-in window closed.' })
+        }
+      })
+
+      authWin.loadURL('https://clover-ten-gamma.vercel.app/?desktopAuth=1').catch((err) => {
+        if (!settled) {
+          settled = true
+          resolve({ ok: false, error: err instanceof Error ? err.message : String(err) })
+          authWin.close()
+        }
+      })
+    })
   })
 }

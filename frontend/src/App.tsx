@@ -35,7 +35,12 @@ export default function App() {
   const findBarVisible = useUIStore((s) => s.findBarVisible)
   const overlayOpen = useUIStore((s) => s.overlayOpen)
 
-  const [authOpen, setAuthOpen] = useState(false)
+  const [authOpen, setAuthOpen] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('desktopAuth') === '1'
+    }
+    return false
+  })
   const [authUser, setAuthUser] = useState<AuthUser | null>(() => {
     try {
       const raw = localStorage.getItem('clover_auth_user')
@@ -341,6 +346,9 @@ export default function App() {
           localStorage.setItem('clover_auth_token', token)
           localStorage.setItem('clover_auth_user', JSON.stringify(user))
           setAuthUser(user)
+          if (new URLSearchParams(window.location.search).get('desktopAuth') === '1') {
+            window.location.hash = `#clover_auth=${encodeURIComponent(JSON.stringify({ user, token }))}`
+          }
         }}
       />
     </div>

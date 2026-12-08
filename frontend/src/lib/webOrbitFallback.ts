@@ -370,6 +370,9 @@ export function ensureOrbitWebBridge(): void {
       detectBrowsers: async () => [],
       importBookmarks: async () => ({ ok: false, source: 'Web', bookmarksImported: 0, error: 'Use Desktop app for local browser import' }),
     },
+    auth: {
+      googleLogin: async () => ({ ok: false, error: 'Use Google Sign-In button directly on Web' }),
+    },
     sessions: {
       save: async () => {},
       restore: async () => null,

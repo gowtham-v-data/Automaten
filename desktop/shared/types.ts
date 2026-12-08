@@ -247,6 +247,9 @@ export const IPC = {
   IMPORT_DETECT_BROWSERS: 'import:detectBrowsers',
   IMPORT_BROWSER_DATA: 'import:browserData',
 
+  // Auth
+  AUTH_GOOGLE_LOGIN: 'auth:googleLogin',
+
   // Sessions
   SESSION_SAVE: 'session:save',
   SESSION_RESTORE: 'session:restore',
@@ -422,6 +425,9 @@ export interface OrbitAPI {
   importer: {
     detectBrowsers(): Promise<DetectedBrowserSource[]>
     importBookmarks(filePath?: string, sourceName?: string): Promise<BrowserImportResult>
+  }
+  auth: {
+    googleLogin(): Promise<{ ok: boolean; user?: { id: string; email: string; name: string; provider: string; avatar_url?: string }; token?: string; error?: string }>
   }
   sessions: {
     save(): Promise<void>

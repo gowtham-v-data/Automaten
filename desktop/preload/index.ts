@@ -142,6 +142,10 @@ const api: OrbitAPI = {
       ipcRenderer.invoke(IPC.IMPORT_BROWSER_DATA, filePath, sourceName),
   },
 
+  auth: {
+    googleLogin: () => ipcRenderer.invoke(IPC.AUTH_GOOGLE_LOGIN),
+  },
+
   sessions: {
     save: () => ipcRenderer.invoke(IPC.SESSION_SAVE),
     restore: () => ipcRenderer.invoke(IPC.SESSION_RESTORE),
