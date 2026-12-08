@@ -109,7 +109,7 @@ export default function NewTabPage() {
 
       {/* Footer */}
       <div className="mt-8 sm:absolute sm:bottom-4">
-        <span className="text-xs text-slate-400">Clover v0.1.3</span>
+        <span className="text-xs text-slate-400">Clover v0.1.5</span>
       </div>
     </div>
   )

@@ -11,6 +11,7 @@ export function createMainWindow(): BrowserWindow {
     minHeight: 600,
     center: true,
     title: 'Clover',
+    icon: join(__dirname, '../../build/icon.png'),
     frame: false,
     show: true,
     backgroundColor: '#ffffff',

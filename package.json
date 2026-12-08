@@ -1,6 +1,6 @@
 {
   "name": "clover-browser",
-  "version": "0.1.3",
+  "version": "0.1.5",
   "author": "Gowtham",
   "description": "Clover - AI-powered desktop browser with autonomous agent capabilities",
   "main": "./out/main/index.js",
@@ -44,11 +44,13 @@
   "build": {
     "appId": "com.clover.browser",
     "productName": "Clover",
+    "icon": "build/icon.ico",
     "directories": {
       "output": "dist"
     },
     "files": [
-      "out/**/*"
+      "out/**/*",
+      "build/icon.png"
     ],
     "extraResources": [
       {
@@ -62,7 +64,7 @@
       }
     ],
     "win": {
-      "signAndEditExecutable": false,
+      "icon": "build/icon.ico",
       "target": [
         {
           "target": "nsis",
@@ -73,6 +75,8 @@
       ]
     },
     "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     }
