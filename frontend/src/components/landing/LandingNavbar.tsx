@@ -1,21 +1,28 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Download, LogIn } from 'lucide-react'
+import { Menu, X, Download, LogIn, BookOpen } from 'lucide-react'
 import CloverLogo from './CloverLogo'
 
 interface LandingNavbarProps {
+  currentPath: string
+  onNavigate: (path: string) => void
   onOpenAuth: () => void
   onOpenWebApp: () => void
 }
 
 const NAV_LINKS = [
-  { label: 'Features', href: '#features' },
-  { label: 'AI Companions', href: '#companions' },
-  { label: 'Use Cases', href: '#automation' },
-  { label: 'Security', href: '#security' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'Features', path: '/features' },
+  { label: 'AI Companions', path: '/companions' },
+  { label: 'Docs', path: '/docs' },
+  { label: 'Security', path: '/security' },
+  { label: 'Download', path: '/download' },
 ]
 
-export default function LandingNavbar({ onOpenAuth, onOpenWebApp }: LandingNavbarProps) {
+export default function LandingNavbar({
+  currentPath,
+  onNavigate,
+  onOpenAuth,
+  onOpenWebApp,
+}: LandingNavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -29,41 +36,53 @@ export default function LandingNavbar({ onOpenAuth, onOpenWebApp }: LandingNavba
     return () => document.removeEventListener('scroll', onScroll, { capture: true })
   }, [])
 
-  const scrollTo = (href: string) => {
+  const go = (path: string) => {
     setMobileOpen(false)
-    const el = document.querySelector(href)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    onNavigate(path)
   }
 
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-500 ease-out ${
         scrolled
-          ? 'bg-white/92 backdrop-blur-xl border-b border-[#E8DDD0] shadow-[0_6px_28px_-12px_rgba(120,90,56,0.15)]'
-          : 'bg-white/70 backdrop-blur-md border-b border-transparent'
+          ? 'bg-white/95 backdrop-blur-xl border-b border-[#E8DDD0] shadow-[0_6px_28px_-12px_rgba(120,90,56,0.15)]'
+          : 'bg-white/80 backdrop-blur-md border-b border-[#E8DDD0]/60'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
         {/* Left: Logo + Wordmark */}
-        <a href="#top" className="flex items-center gap-2.5 shrink-0 group">
+        <button
+          type="button"
+          onClick={() => go('/')}
+          className="flex items-center gap-2.5 shrink-0 group cursor-pointer"
+        >
           <CloverLogo size={32} />
           <span className="text-lg font-bold tracking-wider text-[#1F1A14] group-hover:text-[#9C7448] transition-colors duration-300">
             CLOVER
           </span>
-        </a>
+        </button>
 
-        {/* Center: Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((link) => (
-            <button
-              key={link.href}
-              type="button"
-              onClick={() => scrollTo(link.href)}
-              className="text-sm font-medium text-[#5E5448] hover:text-[#1F1A14] transition-colors duration-300 cursor-pointer"
-            >
-              {link.label}
-            </button>
-          ))}
+        {/* Center: Desktop Multi-Page Navigation */}
+        <div className="hidden md:flex items-center gap-2">
+          {NAV_LINKS.map((link) => {
+            const active = currentPath === link.path
+            const isDocs = link.path === '/docs'
+            return (
+              <button
+                key={link.path}
+                type="button"
+                onClick={() => go(link.path)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-300 cursor-pointer ${
+                  active
+                    ? 'bg-[#FAF5EC] text-[#7A5934] border border-[#C49B6C]'
+                    : 'text-[#5E5448] hover:text-[#1F1A14] hover:bg-[#FAF5EC]/70 border border-transparent'
+                }`}
+              >
+                {isDocs && <BookOpen size={14} className="text-[#9C7448]" />}
+                {link.label}
+              </button>
+            )
+          })}
         </div>
 
         {/* Right: Sign In + Web App + Download */}
@@ -85,7 +104,7 @@ export default function LandingNavbar({ onOpenAuth, onOpenWebApp }: LandingNavba
           </button>
           <button
             type="button"
-            onClick={() => scrollTo('#download')}
+            onClick={() => go('/download')}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[#9C7448] hover:bg-[#856038] text-white shadow-sm shadow-[#9C7448]/25 transition-all duration-300 cursor-pointer"
           >
             <Download size={15} />
@@ -107,12 +126,25 @@ export default function LandingNavbar({ onOpenAuth, onOpenWebApp }: LandingNavba
       {/* Mobile Menu Drawer */}
       {mobileOpen && (
         <div className="md:hidden bg-[#FAF5EC] border-b border-[#E8DDD0] px-4 py-4 space-y-2 transition-all duration-300">
+          <button
+            type="button"
+            onClick={() => go('/')}
+            className={`block w-full text-left px-3 py-2 rounded-xl text-sm font-medium ${
+              currentPath === '/' ? 'bg-white text-[#7A5934] border border-[#C49B6C]' : 'text-[#5E5448] hover:bg-white'
+            }`}
+          >
+            Home
+          </button>
           {NAV_LINKS.map((link) => (
             <button
-              key={link.href}
+              key={link.path}
               type="button"
-              onClick={() => scrollTo(link.href)}
-              className="block w-full text-left px-3 py-2 rounded-xl text-sm font-medium text-[#5E5448] hover:text-[#1F1A14] hover:bg-white transition-colors"
+              onClick={() => go(link.path)}
+              className={`block w-full text-left px-3 py-2 rounded-xl text-sm font-medium ${
+                currentPath === link.path
+                  ? 'bg-white text-[#7A5934] border border-[#C49B6C]'
+                  : 'text-[#5E5448] hover:text-[#1F1A14] hover:bg-white'
+              }`}
             >
               {link.label}
             </button>
@@ -140,7 +172,7 @@ export default function LandingNavbar({ onOpenAuth, onOpenWebApp }: LandingNavba
             </button>
             <button
               type="button"
-              onClick={() => scrollTo('#download')}
+              onClick={() => go('/download')}
               className="w-full px-3 py-2 rounded-xl text-sm font-semibold text-white bg-[#9C7448]"
             >
               Download CLOVER

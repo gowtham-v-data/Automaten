@@ -4,16 +4,12 @@ import { LANDING_CONFIG } from '@/config/landingConfig'
 import CloverLogo from './CloverLogo'
 
 interface LandingFooterProps {
+  onNavigate: (path: string) => void
   onOpenWebApp: () => void
 }
 
-export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
+export default function LandingFooter({ onNavigate, onOpenWebApp }: LandingFooterProps) {
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null)
-
-  const scrollTo = (id: string) => {
-    const el = document.querySelector(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth' })
-  }
 
   return (
     <footer className="border-t border-[#E8DDD0] bg-[#FAF5EC] pt-16 pb-10">
@@ -21,12 +17,16 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E8DDD0]">
           {/* Brand column */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => onNavigate('/')}
+              className="flex items-center gap-2.5 cursor-pointer"
+            >
               <CloverLogo size={32} />
               <span className="text-lg font-bold tracking-wider text-[#1F1A14]">
                 {LANDING_CONFIG.brandName}
               </span>
-            </div>
+            </button>
             <p className="text-sm text-[#5E5448] leading-relaxed max-w-sm">
               Your Browser. Your AI. Your Rules. CLOVER is an agentic desktop browser combining real multi-tab browsing, customizable AI companions, autonomous workflows, and local-first knowledge bases.
             </p>
@@ -59,7 +59,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollTo('#features')}
+                  onClick={() => onNavigate('/features')}
                   className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Features
@@ -68,7 +68,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollTo('#companions')}
+                  onClick={() => onNavigate('/companions')}
                   className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   AI Companions
@@ -77,7 +77,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => scrollTo('#download')}
+                  onClick={() => onNavigate('/download')}
                   className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Download
@@ -102,14 +102,22 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
             </h4>
             <ul className="space-y-2.5 text-sm text-[#5E5448]">
               <li>
-                <a
-                  href={`${LANDING_CONFIG.githubUrl}#readme`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#9C7448] transition-colors"
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/docs')}
+                  className="hover:text-[#9C7448] font-medium text-[#7A5934] transition-colors cursor-pointer"
                 >
-                  Documentation <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                  Documentation
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/security')}
+                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
+                >
+                  Security &amp; Privacy
+                </button>
               </li>
               <li>
                 <a
