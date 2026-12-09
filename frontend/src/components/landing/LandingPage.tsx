@@ -27,7 +27,7 @@ function getNormalizedPath(): string {
 
 function getStoredUser(): AuthUser | null {
   try {
-    const raw = localStorage.getItem('clover_auth_user')
+    const raw = localStorage.getItem('AUTOMATEN_auth_user')
     return raw ? (JSON.parse(raw) as AuthUser) : null
   } catch {
     return null
@@ -42,8 +42,8 @@ export default function LandingPage({ onOpenWebApp: _onOpenWebApp }: LandingPage
 
   const handleSignOut = () => {
     try {
-      localStorage.removeItem('clover_auth_token')
-      localStorage.removeItem('clover_auth_user')
+      localStorage.removeItem('AUTOMATEN_auth_token')
+      localStorage.removeItem('AUTOMATEN_auth_user')
     } catch {
       // ignore storage errors
     }
@@ -136,8 +136,8 @@ export default function LandingPage({ onOpenWebApp: _onOpenWebApp }: LandingPage
         variant="sandal"
         onAuthenticated={(user, token) => {
           try {
-            localStorage.setItem('clover_auth_token', token)
-            localStorage.setItem('clover_auth_user', JSON.stringify(user))
+            localStorage.setItem('AUTOMATEN_auth_token', token)
+            localStorage.setItem('AUTOMATEN_auth_user', JSON.stringify(user))
           } catch {
             // ignore storage errors
           }

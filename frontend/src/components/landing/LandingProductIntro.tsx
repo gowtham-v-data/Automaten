@@ -23,7 +23,7 @@ export default function LandingProductIntro() {
               More than a browser. Your intelligent workspace.
             </h2>
             <p className="mt-4 text-[#5E5448] text-base leading-relaxed">
-              CLOVER unifies real Chromium web browsing with autonomous AI execution — so research, coding,
+              AUTOMATEN unifies real Chromium web browsing with autonomous AI execution — so research, coding,
               and repetitive workflows happen in one calm, focused place.
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function LandingProductIntro() {
 
             <div className="p-6 sm:p-7 rounded-2xl bg-white border border-[#C49B6C] shadow-[0_16px_40px_-16px_rgba(156,116,72,0.22)]">
               <div className="text-xs font-semibold uppercase tracking-wider text-[#9C7448] mb-4">
-                Agentic Browsing with CLOVER
+                Agentic Browsing with AUTOMATEN
               </div>
               <ul className="space-y-3 text-sm text-[#1F1A14]">
                 {[

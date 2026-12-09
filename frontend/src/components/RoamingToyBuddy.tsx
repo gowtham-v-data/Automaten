@@ -40,7 +40,7 @@ type RoamAction =
 type FacingDir = 'front' | 'back' | 'left' | 'right'
 
 const ACTION_LABELS: Record<RoamAction, string> = {
-  walking: 'Strolling across Clover...',
+  walking: 'Strolling across Automaten...',
   running: 'Sprinting on your task!',
   faceplant: 'Dramatic faceplant... *peeks*',
   spin_dizzy: 'Wait, where am I?!',

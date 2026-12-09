@@ -78,7 +78,7 @@ export default function SettingsPage() {
                 className="accent-orbit-500"
               />
               <span className="text-xs text-chrome-text capitalize">
-                {opt === 'orbit' ? 'Clover New Tab' : opt === 'homepage' ? 'Homepage' : 'Blank Page'}
+                {opt === 'orbit' ? 'Automaten New Tab' : opt === 'homepage' ? 'Homepage' : 'Blank Page'}
               </span>
             </label>
           ))}

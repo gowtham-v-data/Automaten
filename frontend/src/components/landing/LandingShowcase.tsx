@@ -15,7 +15,7 @@ export default function LandingShowcase() {
               </div>
               <h3 className="text-2xl font-bold text-[#1F1A14]">Automation that learns to recover.</h3>
               <p className="text-sm text-[#5E5448] leading-relaxed">
-                When a selector changes or an action fails, CLOVER logs the workflow error, diagnoses the
+                When a selector changes or an action fails, AUTOMATEN logs the workflow error, diagnoses the
                 root cause, attempts safe recovery, and reports the outcome in the Healing monitor.
               </p>
               <div className="p-4 rounded-xl bg-[#FAF5EC] border border-[#E8DDD0] space-y-2 text-xs">
@@ -102,11 +102,11 @@ export default function LandingShowcase() {
     """Count occurrences cleanly."""
     return {item: items.count(item) for item in set(items)}
 
-print(analyze_items(["clover", "ai", "clover"]))`}
+print(analyze_items(["AUTOMATEN", "ai", "AUTOMATEN"]))`}
               </pre>
               <div className="px-4 py-2.5 bg-[#FAF5EC] border-t border-[#E8DDD0] flex items-center gap-2 text-[#7A5934]">
                 <Terminal size={13} className="text-[#9C7448]" />
-                <span>Exit 0 • {`{'clover': 2, 'ai': 1}`}</span>
+                <span>Exit 0 • {`{'AUTOMATEN': 2, 'ai': 1}`}</span>
               </div>
             </div>
           </div>

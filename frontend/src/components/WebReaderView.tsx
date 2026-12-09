@@ -134,7 +134,7 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
       ) : mode === 'iframe' ? (
         <iframe
           src={url}
-          title={title || 'Clover Web Preview'}
+          title={title || 'Automaten Web Preview'}
           className="flex-1 w-full border-0 bg-white"
           sandbox="allow-same-origin allow-scripts allow-forms allow-popups"
         />

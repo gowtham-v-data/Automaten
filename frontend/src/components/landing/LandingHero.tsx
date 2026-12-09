@@ -45,7 +45,7 @@ export default function LandingHero() {
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-[#5E5448] text-center max-w-2xl mx-auto leading-relaxed">
-          Meet CLOVER — the agentic browser that goes beyond searching. Browse the web, delegate complex tasks
+          Meet AUTOMATEN — the agentic browser that goes beyond searching. Browse the web, delegate complex tasks
           to AI companions, automate workflows, and get real work done from one calm, intelligent workspace.
         </p>
 
@@ -57,7 +57,7 @@ export default function LandingHero() {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold bg-[#9C7448] hover:bg-[#856038] text-white shadow-lg shadow-[#9C7448]/25 transition-all duration-300 cursor-pointer"
           >
             <Download size={17} />
-            Download CLOVER
+            Download AUTOMATEN
           </button>
           <button
             type="button"
@@ -125,7 +125,7 @@ export default function LandingHero() {
                 <Plus size={13} />
               </span>
             </div>
-            <span className="hidden sm:inline text-[11px] text-[#85796B] shrink-0">CLOVER Desktop</span>
+            <span className="hidden sm:inline text-[11px] text-[#85796B] shrink-0">AUTOMATEN Desktop</span>
           </div>
 
           {/* Address Bar + Toolbar */}
@@ -165,11 +165,11 @@ export default function LandingHero() {
                 <h3 className="text-xl font-bold text-[#1F1A14]">
                   {activeMockTab === 'research'
                     ? 'FastAPI — Modern Python Web Framework'
-                    : 'Clover — Agentic Browser & Workspace'}
+                    : 'AUTOMATEN — Agentic Browser & Workspace'}
                 </h3>
                 <p className="text-sm text-[#5E5448] leading-relaxed">
                   {activeMockTab === 'research'
-                    ? 'FastAPI is a modern, fast web framework for building APIs with Python based on standard Python type hints. CLOVER can summarize this page into your Knowledge Base or extract runnable examples into the Coding Sandbox.'
+                    ? 'FastAPI is a modern, fast web framework for building APIs with Python based on standard Python type hints. AUTOMATEN can summarize this page into your Knowledge Base or extract runnable examples into the Coding Sandbox.'
                     : 'Open-source Electron + FastAPI + React workspace combining real Chromium browsing, custom AI companions, LangGraph orchestration, MCP tool routing, and automated routines.'}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -242,7 +242,7 @@ export default function LandingHero() {
               </div>
 
               <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-white border border-[#E8DDD0] text-xs text-[#85796B]">
-                <span className="flex-1 truncate">Ask CLOVER or delegate a web task...</span>
+                <span className="flex-1 truncate">Ask AUTOMATEN or delegate a web task...</span>
                 <span className="p-1.5 rounded-lg bg-[#9C7448] text-white">
                   <Send size={12} />
                 </span>

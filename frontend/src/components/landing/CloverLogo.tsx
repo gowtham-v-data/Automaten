@@ -1,3 +1,40 @@
+export function AutomatenWordmark({ height = 22 }: { height?: number }) {
+  const width = Math.round(height * 6.4)
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 256 40"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="AUTOMATEN"
+    >
+      {/* A */}
+      <path d="M2 36L13.5 4H18.5L30 36H24.2L16 11.8L7.8 36H2Z" fill="#9C7448" />
+      <polygon points="16,24 12.2,33.5 19.8,33.5" fill="#5E6E64" />
+      {/* U */}
+      <path d="M35 4H40.5V23.5C40.5 28.4 43.4 31 47.5 31C51.6 31 54.5 28.4 54.5 23.5V4H60V23.8C60 31.6 54.8 36.2 47.5 36.2C40.2 36.2 35 31.6 35 23.8V4Z" fill="#9C7448" />
+      {/* T */}
+      <path d="M66 4H89V9.2H80.2V36H74.8V9.2H66V4Z" fill="#9C7448" />
+      {/* O */}
+      <path d="M107.5 3.6C116.8 3.6 123.6 10.6 123.6 20C123.6 29.4 116.8 36.4 107.5 36.4C98.2 36.4 91.4 29.4 91.4 20C91.4 10.6 98.2 3.6 107.5 3.6ZM107.5 8.8C101.4 8.8 97 13.5 97 20C97 26.5 101.4 31.2 107.5 31.2C113.6 31.2 118 26.5 118 20C118 13.5 113.6 8.8 107.5 8.8Z" fill="#9C7448" />
+      {/* M */}
+      <path d="M130 36V4H135.8L146.5 23.2L157.2 4H163V36H157.5V14.4L148.2 30.8H144.8L135.5 14.4V36H130Z" fill="#9C7448" />
+      {/* A */}
+      <path d="M168 36L179.5 4H184.5L196 36H190.2L182 11.8L173.8 36H168Z" fill="#9C7448" />
+      <polygon points="182,24 178.2,33.5 185.8,33.5" fill="#5E6E64" />
+      {/* T */}
+      <path d="M196 4H219V9.2H210.2V36H204.8V9.2H196V4Z" fill="#9C7448" />
+      {/* E (three horizontal bars matching logo) */}
+      <rect x="223" y="4" width="16" height="5.2" fill="#9C7448" />
+      <rect x="223" y="17.4" width="14" height="5.2" fill="#9C7448" />
+      <rect x="223" y="30.8" width="16" height="5.2" fill="#9C7448" />
+      {/* N */}
+      <path d="M243 36V4H248.2L256 17.5V36H250.6V19.6L248.4 15.8V36H243Z" fill="#9C7448" />
+    </svg>
+  )
+}
+
 export default function CloverLogo({ size = 32 }: { size?: number }) {
   return (
     <svg
@@ -8,25 +45,9 @@ export default function CloverLogo({ size = 32 }: { size?: number }) {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      {/* Orbital ring */}
-      <ellipse
-        cx="32"
-        cy="32"
-        rx="26"
-        ry="12"
-        transform="rotate(-24 32 32)"
-        stroke="#C49B6C"
-        strokeWidth="2.2"
-        strokeOpacity="0.9"
-      />
-      {/* Four-leaf warm sandal clover */}
-      <circle cx="32" cy="19" r="9" fill="#9C7448" />
-      <circle cx="45" cy="32" r="9" fill="#B88E60" />
-      <circle cx="32" cy="45" r="9" fill="#9C7448" />
-      <circle cx="19" cy="32" r="9" fill="#B88E60" />
-      <circle cx="32" cy="32" r="5.5" fill="#EFE4D3" />
-      {/* Orbiting node */}
-      <circle cx="53" cy="21" r="3.2" fill="#9C7448" />
+      <rect x="6" y="6" width="52" height="52" rx="14" fill="#FAF5EC" stroke="#C49B6C" strokeWidth="2.5" />
+      <path d="M18 46L29.5 16H34.5L46 46H40.2L32 23.8L23.8 46H18Z" fill="#9C7448" />
+      <polygon points="32,33.5 27.6,43.5 36.4,43.5" fill="#5E6E64" />
     </svg>
   )
 }

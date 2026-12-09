@@ -1,8 +1,8 @@
 {
-  "name": "clover-browser",
+  "name": "automaten-browser",
   "version": "0.1.5",
   "author": "Gowtham",
-  "description": "Clover - AI-powered desktop browser with autonomous agent capabilities",
+  "description": "Automaten - AI-powered desktop browser with autonomous agent capabilities",
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
@@ -42,8 +42,8 @@
     "esbuild@0.21.5": true
   },
   "build": {
-    "appId": "com.clover.browser",
-    "productName": "Clover",
+    "appId": "com.automaten.browser",
+    "productName": "Automaten",
     "icon": "build/icon.ico",
     "directories": {
       "output": "dist"

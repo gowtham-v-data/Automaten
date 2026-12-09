@@ -18,7 +18,7 @@ const SECURITY_CONTROLS = [
   {
     icon: ShieldCheck,
     title: 'Approval Before Consequential Actions',
-    desc: 'Before sending emails, submitting web forms, writing files, or modifying external services, CLOVER pauses for your explicit confirmation.',
+    desc: 'Before sending emails, submitting web forms, writing files, or modifying external services, AUTOMATEN pauses for your explicit confirmation.',
   },
   {
     icon: KeyRound,
@@ -64,7 +64,7 @@ export default function LandingSecurity() {
               Powerful AI. You stay in control.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#5E5448] leading-relaxed">
-              CLOVER is built around explicit user consent, transparent execution traces, and strict separation between browsing, credentials, and AI actions.
+              AUTOMATEN is built around explicit user consent, transparent execution traces, and strict separation between browsing, credentials, and AI actions.
             </p>
           </div>
         </Reveal>
@@ -99,7 +99,7 @@ export default function LandingSecurity() {
         <Reveal>
           <div className="mt-10 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#5E5448]">
             <span>
-              <strong className="text-[#1F1A14]">Honest architecture note:</strong> When using cloud LLM providers (OpenAI, Gemini, Claude, Groq), prompts and retrieved context are sent to the provider you configure. For fully local inference, pair CLOVER with <strong className="text-[#9C7448]">Ollama</strong>.
+              <strong className="text-[#1F1A14]">Honest architecture note:</strong> When using cloud LLM providers (OpenAI, Gemini, Claude, Groq), prompts and retrieved context are sent to the provider you configure. For fully local inference, pair AUTOMATEN with <strong className="text-[#9C7448]">Ollama</strong>.
             </span>
           </div>
         </Reveal>

@@ -4,11 +4,11 @@ import Reveal from './Reveal'
 
 const STEPS = [
   { step: 1, title: 'User describes a task', detail: '“Open Wikipedia, search Quantum Computing, and summarize key milestones.”' },
-  { step: 2, title: 'CLOVER creates an execution plan', detail: 'Breaks the goal into safe, inspectable browser actions.' },
+  { step: 2, title: 'AUTOMATEN creates an execution plan', detail: 'Breaks the goal into safe, inspectable browser actions.' },
   { step: 3, title: 'AI agent opens websites', detail: 'Navigates active Chromium tab and indexes up to 50 interactive elements.' },
   { step: 4, title: 'Agent navigates & extracts information', detail: 'Types queries, clicks results, scrolls sections, and captures page text.' },
   { step: 5, title: 'Human approval before sensitive actions', detail: 'Pauses for explicit confirmation before submitting forms or write actions.' },
-  { step: 6, title: 'CLOVER verifies & reports completion', detail: 'Validates the extracted output and delivers a clean summary.' },
+  { step: 6, title: 'AUTOMATEN verifies & reports completion', detail: 'Validates the extracted output and delivers a clean summary.' },
 ]
 
 export default function LandingAutomation() {
@@ -23,7 +23,7 @@ export default function LandingAutomation() {
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1F1A14]">
-              Tell CLOVER what to do. Watch it get done.
+              Tell AUTOMATEN what to do. Watch it get done.
             </h2>
             <p className="mt-4 text-[#5E5448] text-base leading-relaxed">
               Every autonomous run follows a transparent multi-step plan with pause, cancel, and approval

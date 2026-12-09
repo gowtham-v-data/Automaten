@@ -17,7 +17,7 @@ import RoutinesPanel from '@/components/RoutinesPanel'
 import LibraryPanel from '@/components/LibraryPanel'
 
 const PANEL_TITLES: Record<string, string> = {
-  ai: 'Clover AI Assistant',
+  ai: 'Automaten AI Assistant',
   companions: 'AI Companions',
   'multi-agent': 'Multi-Agent Orchestrator',
   rag: 'Knowledge Base (RAG)',
@@ -27,7 +27,7 @@ const PANEL_TITLES: Record<string, string> = {
   research: 'Research & System',
   mcp: 'MCP Servers & Files',
   routines: 'Routines & Automation',
-  library: 'Clover Library',
+  library: 'Automaten Library',
   history: 'History',
   downloads: 'Downloads',
   bookmarks: 'Bookmarks',

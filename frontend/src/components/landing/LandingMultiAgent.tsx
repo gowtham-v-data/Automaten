@@ -20,7 +20,7 @@ export default function LandingMultiAgent() {
               One goal. Multiple intelligent agents.
             </h2>
             <p className="mt-4 text-[#5E5448] text-base leading-relaxed">
-              CLOVER’s LangGraph orchestrator splits complex goals across specialized agents that execute
+              AUTOMATEN’s LangGraph orchestrator splits complex goals across specialized agents that execute
               concurrently, exchange A2A messages, and spawn background subtasks.
             </p>
           </div>

@@ -237,7 +237,7 @@ export function registerIpcHandlers({
         height: 640,
         parent: mainWindow,
         modal: true,
-        title: 'Sign in with Google - Clover',
+        title: 'Sign in with Google - Automaten',
         autoHideMenuBar: true,
         webPreferences: {
           contextIsolation: true,

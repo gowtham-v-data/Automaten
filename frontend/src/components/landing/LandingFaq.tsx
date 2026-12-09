@@ -9,44 +9,44 @@ interface FaqItem {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'What is CLOVER?',
+    question: 'What is AUTOMATEN?',
     answer:
-      'CLOVER is an agentic browser and intelligent workspace built with Electron, React, and FastAPI. It combines multi-tab web browsing with customizable AI companions, autonomous browser automation, a multi-agent orchestration engine, an integrated coding sandbox, and a RAG knowledge base.',
+      'AUTOMATEN is an agentic browser and intelligent workspace built with Electron, React, and FastAPI. It combines multi-tab web browsing with customizable AI companions, autonomous browser automation, a multi-agent orchestration engine, an integrated coding sandbox, and a RAG knowledge base.',
   },
   {
-    question: 'How is CLOVER different from a traditional browser?',
+    question: 'How is AUTOMATEN different from a traditional browser?',
     answer:
-      'Traditional browsers only render web pages and leave every click, summary, and workflow to you. CLOVER embeds AI companions directly alongside your tabs, understands page context, remembers your knowledge base across sessions, and can plan and execute multi-step web tasks with your approval.',
+      'Traditional browsers only render web pages and leave every click, summary, and workflow to you. AUTOMATEN embeds AI companions directly alongside your tabs, understands page context, remembers your knowledge base across sessions, and can plan and execute multi-step web tasks with your approval.',
   },
   {
     question: 'What are AI companions?',
     answer:
-      'AI companions are specialized assistants you can create, customize, and manage inside CLOVER—such as a Research Assistant, Coding Assistant, Data Analyst, or Email Assistant. Each companion has its own instructions, visual identity, memory, dedicated files, skills, and scheduled routines.',
+      'AI companions are specialized assistants you can create, customize, and manage inside AUTOMATEN—such as a Research Assistant, Coding Assistant, Data Analyst, or Email Assistant. Each companion has its own instructions, visual identity, memory, dedicated files, skills, and scheduled routines.',
   },
   {
-    question: 'Can CLOVER automate websites?',
+    question: 'Can AUTOMATEN automate websites?',
     answer:
-      'Yes. In the CLOVER desktop application, autonomous agents can open websites, navigate pages, extract structured information, fill forms, and complete multi-step workflows. Sensitive or consequential actions pause for explicit human approval before proceeding.',
+      'Yes. In the AUTOMATEN desktop application, autonomous agents can open websites, navigate pages, extract structured information, fill forms, and complete multi-step workflows. Sensitive or consequential actions pause for explicit human approval before proceeding.',
   },
   {
-    question: 'Does CLOVER support multiple AI models?',
+    question: 'Does AUTOMATEN support multiple AI models?',
     answer:
-      'Yes. CLOVER uses a provider-based model architecture supporting OpenAI, Google Gemini, Anthropic Claude, Groq, OpenRouter, and local private models through Ollama—so you can switch models per task or companion.',
+      'Yes. AUTOMATEN uses a provider-based model architecture supporting OpenAI, Google Gemini, Anthropic Claude, Groq, OpenRouter, and local private models through Ollama—so you can switch models per task or companion.',
   },
   {
-    question: 'Does CLOVER support Windows and macOS?',
+    question: 'Does AUTOMATEN support Windows and macOS?',
     answer:
-      'CLOVER currently provides a downloadable Windows desktop installer (Windows 10/11 64-bit) via GitHub Releases. macOS support (Apple Silicon & Intel) is planned and marked Coming Soon with a release waitlist.',
+      'AUTOMATEN currently provides a downloadable Windows desktop installer (Windows 10/11 64-bit) via GitHub Releases. macOS support (Apple Silicon & Intel) is planned and marked Coming Soon with a release waitlist.',
   },
   {
-    question: 'Is CLOVER free?',
+    question: 'Is AUTOMATEN free?',
     answer:
-      'CLOVER is open-source software you can download and run with your own API keys or free local models via Ollama. Usage costs depend only on any third-party cloud LLM APIs you choose to connect.',
+      'AUTOMATEN is open-source software you can download and run with your own API keys or free local models via Ollama. Usage costs depend only on any third-party cloud LLM APIs you choose to connect.',
   },
   {
-    question: 'How does CLOVER protect user data?',
+    question: 'How does AUTOMATEN protect user data?',
     answer:
-      'CLOVER enforces user-controlled permissions, approval gates before consequential actions, isolated browser sessions, encrypted credential storage, audit logs, and per-companion RAG access controls. For maximum privacy, you can run local models with Ollama so prompts stay on your machine.',
+      'AUTOMATEN enforces user-controlled permissions, approval gates before consequential actions, isolated browser sessions, encrypted credential storage, audit logs, and per-companion RAG access controls. For maximum privacy, you can run local models with Ollama so prompts stay on your machine.',
   },
 ]
 
@@ -73,7 +73,7 @@ export default function LandingFaq() {
               Everything you need to know
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#5E5448]">
-              Clear answers about CLOVER&apos;s capabilities, supported platforms, models, and security model.
+              Clear answers about AUTOMATEN&apos;s capabilities, supported platforms, models, and security model.
             </p>
           </div>
         </Reveal>

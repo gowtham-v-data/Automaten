@@ -10,12 +10,12 @@ export interface PlatformDownload {
 }
 
 export const LANDING_CONFIG = {
-  brandName: 'CLOVER',
+  brandName: 'AUTOMATEN',
   tagline: 'Your Browser. Your AI. Your Rules.',
   version: 'v0.1.12',
   githubUrl: 'https://github.com/gowtham-v-data/Clover',
   releasesUrl: 'https://github.com/gowtham-v-data/Clover/releases/latest',
-  contactEmail: 'support@cloverbrowser.app',
+  contactEmail: 'support@automaten.app',
   platforms: [
     {
       id: 'windows',

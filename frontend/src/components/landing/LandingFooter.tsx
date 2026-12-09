@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { X, Github, Mail, ExternalLink } from 'lucide-react'
 import { LANDING_CONFIG } from '@/config/landingConfig'
-import CloverLogo from './CloverLogo'
+import CloverLogo, { AutomatenWordmark } from './CloverLogo'
 
 interface LandingFooterProps {
   onNavigate: (path: string) => void
@@ -21,27 +21,25 @@ export default function LandingFooter({ onNavigate }: LandingFooterProps) {
               onClick={() => onNavigate('/')}
               className="flex items-center gap-2.5 cursor-pointer"
             >
-              <CloverLogo size={32} />
-              <span className="text-lg font-bold tracking-wider text-[#1F1A14]">
-                {LANDING_CONFIG.brandName}
-              </span>
+              <CloverLogo size={30} />
+              <AutomatenWordmark height={18} />
             </button>
             <p className="text-sm text-[#5E5448] leading-relaxed max-w-sm">
-              Your Browser. Your AI. Your Rules. CLOVER is an agentic desktop browser combining real multi-tab browsing, customizable AI companions, autonomous workflows, and local-first knowledge bases.
+              Your Browser. Your AI. Your Rules. AUTOMATEN is an agentic desktop browser combining real multi-tab browsing, customizable AI companions, autonomous workflows, and local-first knowledge bases.
             </p>
             <div className="flex items-center gap-3 pt-1">
               <a
                 href={LANDING_CONFIG.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="CLOVER on GitHub"
+                aria-label="AUTOMATEN on GitHub"
                 className="p-2.5 rounded-xl bg-white border border-[#E8DDD0] text-[#5E5448] hover:text-[#1F1A14] hover:border-[#C49B6C] transition-colors"
               >
                 <Github className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${LANDING_CONFIG.contactEmail}`}
-                aria-label="Contact CLOVER"
+                aria-label="Contact AUTOMATEN"
                 className="p-2.5 rounded-xl bg-white border border-[#E8DDD0] text-[#5E5448] hover:text-[#1F1A14] hover:border-[#C49B6C] transition-colors"
               >
                 <Mail className="w-4 h-4" />
@@ -159,7 +157,7 @@ export default function LandingFooter({ onNavigate }: LandingFooterProps) {
         </div>
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#85796B]">
-          <p>&copy; {new Date().getFullYear()} CLOVER Agentic Browser. Open-source software.</p>
+          <p>&copy; {new Date().getFullYear()} AUTOMATEN Agentic Browser. Open-source software.</p>
           <p>Current Desktop Release: {LANDING_CONFIG.version}</p>
         </div>
       </div>
@@ -190,7 +188,7 @@ export default function LandingFooter({ onNavigate }: LandingFooterProps) {
               {legalModal === 'privacy' ? (
                 <>
                   <p>
-                    CLOVER stores companions, knowledge base collections, browser profiles, and credentials in your configured local or backend workspace.
+                    AUTOMATEN stores companions, knowledge base collections, browser profiles, and credentials in your configured local or backend workspace.
                   </p>
                   <p>
                     When you connect external AI providers (such as OpenAI, Google Gemini, Anthropic Claude, or Groq) or third-party integrations (such as Gmail or Google Drive), requests are sent directly using the API keys or OAuth credentials you authorize.
@@ -202,7 +200,7 @@ export default function LandingFooter({ onNavigate }: LandingFooterProps) {
               ) : (
                 <>
                   <p>
-                    CLOVER is provided as open-source software &ldquo;as is&rdquo; without warranties of any kind.
+                    AUTOMATEN is provided as open-source software &ldquo;as is&rdquo; without warranties of any kind.
                   </p>
                   <p>
                     You are responsible for the actions you approve, the websites you automate, and compliance with the terms of any third-party AI model providers or connected services you configure.

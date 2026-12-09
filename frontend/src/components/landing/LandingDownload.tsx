@@ -47,9 +47,9 @@ export default function LandingDownload() {
     }
     setWaitlistError('')
     try {
-      const existing = JSON.parse(localStorage.getItem('clover_macos_waitlist') || '[]')
+      const existing = JSON.parse(localStorage.getItem('AUTOMATEN_macos_waitlist') || '[]')
       if (Array.isArray(existing) && !existing.includes(trimmed)) {
-        localStorage.setItem('clover_macos_waitlist', JSON.stringify([...existing, trimmed]))
+        localStorage.setItem('AUTOMATEN_macos_waitlist', JSON.stringify([...existing, trimmed]))
       }
     } catch {
       // ignore storage errors
@@ -70,13 +70,13 @@ export default function LandingDownload() {
           <div className="max-w-3xl mx-auto text-center">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF5EC] border border-[#E3D4BF] text-xs font-medium text-[#7A5934]">
               <Sparkles className="w-3.5 h-3.5 text-[#9C7448]" />
-              Get Started with CLOVER
+              Get Started with AUTOMATEN
             </span>
             <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-[#1F1A14]">
               Ready to browse beyond limits?
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#5E5448] leading-relaxed">
-              Get CLOVER and experience a smarter way to work on the web.
+              Get AUTOMATEN and experience a smarter way to work on the web.
             </p>
           </div>
         </Reveal>
@@ -156,7 +156,7 @@ export default function LandingDownload() {
                           <Download className={`w-5 h-5 ${isDownloading ? 'animate-bounce' : ''}`} />
                           {isDownloading
                             ? `Starting ${platform.fileName || 'download'}...`
-                            : `Download CLOVER for ${platform.name}`}
+                            : `Download AUTOMATEN for ${platform.name}`}
                         </button>
 
                         {isDone && (

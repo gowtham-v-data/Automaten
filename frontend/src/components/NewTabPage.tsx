@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import { Search, Globe, Github, Mail, BookOpen, MessageCircle, Download } from 'lucide-react'
 import { useTabStore } from '@/stores/tabStore'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
+import CloverLogo, { AutomatenWordmark } from './landing/CloverLogo'
 
 const SHORTCUTS = [
   { name: 'Google', url: 'https://www.google.com', icon: Search, color: 'bg-blue-500' },
@@ -46,10 +47,11 @@ export default function NewTabPage() {
     <div className="absolute inset-0 flex flex-col items-center justify-center bg-white p-4 sm:p-8 overflow-y-auto">
       {/* Logo */}
       <div className="mb-6 sm:mb-10 text-center">
-        <h1 className="text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-emerald-700 text-center">
-          🍀 Clover
-        </h1>
-        <p className="text-xs sm:text-sm text-chrome-text-secondary text-center mt-1">
+        <div className="inline-flex items-center justify-center gap-3">
+          <CloverLogo size={40} />
+          <AutomatenWordmark height={26} />
+        </div>
+        <p className="text-xs sm:text-sm text-chrome-text-secondary text-center mt-2">
           AI-Powered Browser
         </p>
         {isWebFallbackMode() && (
@@ -58,10 +60,10 @@ export default function NewTabPage() {
               href="https://github.com/gowtham-v-data/Clover/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-xs font-medium transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FAF5EC] border border-[#E3D4BF] text-[#7A5934] hover:bg-[#F2E7D8] text-xs font-medium transition-colors shadow-sm"
             >
               <Download size={13} />
-              Download Clover Desktop (.exe)
+              Download Automaten Desktop (.exe)
             </a>
           </div>
         )}
@@ -109,7 +111,7 @@ export default function NewTabPage() {
 
       {/* Footer */}
       <div className="mt-8 sm:absolute sm:bottom-4">
-        <span className="text-xs text-slate-400">Clover v0.1.5</span>
+        <span className="text-xs text-slate-400">Automaten v0.1.5</span>
       </div>
     </div>
   )

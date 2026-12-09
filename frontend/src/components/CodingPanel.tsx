@@ -292,7 +292,7 @@ export default function CodingPanel() {
           </button>
           <button
             onClick={handlePreviewInBrowser}
-            title="Open preview in a new Clover browser tab"
+            title="Open preview in a new Automaten browser tab"
             className="flex items-center gap-1 px-2 py-1 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-xs text-chrome-text"
           >
             <ExternalLink size={12} className="text-orbit-600" />

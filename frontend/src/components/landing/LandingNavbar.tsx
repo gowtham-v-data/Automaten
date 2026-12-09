@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Menu, X, Download, LogIn, LogOut, BookOpen } from 'lucide-react'
 import type { AuthUser } from '@/components/AuthModal'
-import CloverLogo from './CloverLogo'
+import CloverLogo, { AutomatenWordmark } from './CloverLogo'
 
 interface LandingNavbarProps {
   currentPath: string
@@ -59,10 +59,8 @@ export default function LandingNavbar({
           onClick={() => go('/')}
           className="flex items-center gap-2.5 shrink-0 group cursor-pointer"
         >
-          <CloverLogo size={32} />
-          <span className="text-lg font-bold tracking-wider text-[#1F1A14] group-hover:text-[#9C7448] transition-colors duration-300">
-            CLOVER
-          </span>
+          <CloverLogo size={30} />
+          <AutomatenWordmark height={18} />
         </button>
 
         {/* Center: Desktop Multi-Page Navigation */}
@@ -120,7 +118,7 @@ export default function LandingNavbar({
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-[#9C7448] hover:bg-[#856038] text-white shadow-sm shadow-[#9C7448]/25 transition-all duration-300 cursor-pointer"
           >
             <Download size={15} />
-            Download CLOVER
+            Download AUTOMATEN
           </button>
         </div>
 
@@ -190,7 +188,7 @@ export default function LandingNavbar({
               onClick={() => go('/download')}
               className="w-full px-3 py-2 rounded-xl text-sm font-semibold text-white bg-[#9C7448]"
             >
-              Download CLOVER
+              Download AUTOMATEN
             </button>
           </div>
         </div>

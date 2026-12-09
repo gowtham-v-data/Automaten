@@ -31,7 +31,7 @@ interface DocSection {
 }
 
 const DOC_SECTIONS: DocSection[] = [
-  { id: 'getting-started', title: 'Getting Started', icon: Rocket, summary: 'Install CLOVER Desktop on Windows or run from source.' },
+  { id: 'getting-started', title: 'Getting Started', icon: Rocket, summary: 'Install AUTOMATEN Desktop on Windows or run from source.' },
   { id: 'browser', title: 'AI Browser & Voice', icon: Globe, summary: 'Tabs, profiles, extensions, bookmarks, and voice navigation.' },
   { id: 'companions', title: 'AI Companions', icon: Bot, summary: 'Instructions, persistent memory, files, and role skills.' },
   { id: 'automation', title: 'Automation & Multi-Agent', icon: Workflow, summary: 'DOM tagging, safety approvals, LangGraph, and self-healing.' },
@@ -95,10 +95,10 @@ export default function LandingDocsPage({ onNavigate }: LandingDocsPageProps) {
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#E3D4BF] text-xs font-medium text-[#7A5934]">
                 <BookOpen size={13} className="text-[#9C7448]" />
-                CLOVER Documentation • {LANDING_CONFIG.version}
+                AUTOMATEN Documentation • {LANDING_CONFIG.version}
               </div>
               <h1 className="mt-4 text-3xl sm:text-5xl font-extrabold tracking-tight text-[#1F1A14]">
-                Everything you need to build and work with CLOVER.
+                Everything you need to build and work with AUTOMATEN.
               </h1>
               <p className="mt-3 text-base text-[#5E5448] leading-relaxed">
                 Complete guides for installing the desktop browser, configuring AI companions, running autonomous multi-agent workflows, indexing knowledge bases, and connecting MCP servers.
@@ -177,11 +177,11 @@ export default function LandingDocsPage({ onNavigate }: LandingDocsPageProps) {
             <article id="doc-getting-started" className="scroll-mt-24 space-y-5 pb-10 border-b border-[#E8DDD0]">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#1F1A14]">1. Getting Started</h2>
               <p className="text-sm sm:text-base text-[#5E5448] leading-relaxed">
-                CLOVER combines an Electron-based Chromium desktop browser, a React workspace UI, and a Python FastAPI agent backend. You can use CLOVER in two ways:
+                AUTOMATEN combines an Electron-based Chromium desktop browser, a React workspace UI, and a Python FastAPI agent backend. You can use AUTOMATEN in two ways:
               </p>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="p-5 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] space-y-2">
-                  <div className="text-sm font-bold text-[#1F1A14]">CLOVER Desktop (Windows)</div>
+                  <div className="text-sm font-bold text-[#1F1A14]">AUTOMATEN Desktop (Windows)</div>
                   <p className="text-xs text-[#5E5448] leading-relaxed">
                     Full multi-tab Chromium browser, live DOM automation, saved passwords, extensions, local coding sandbox, and local Python backend.
                   </p>
@@ -211,7 +211,7 @@ export default function LandingDocsPage({ onNavigate }: LandingDocsPageProps) {
               <CopyBlock
                 label="Quick local development setup (optional)"
                 code={`git clone ${LANDING_CONFIG.githubUrl}.git
-cd Clover
+cd AUTOMATEN
 npm install
 pip install -r backend/requirements.txt
 npm run dev`}
@@ -222,7 +222,7 @@ npm run dev`}
             <article id="doc-browser" className="scroll-mt-24 space-y-4 pb-10 border-b border-[#E8DDD0]">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#1F1A14]">2. AI Browser &amp; Voice Navigation</h2>
               <p className="text-sm sm:text-base text-[#5E5448] leading-relaxed">
-                CLOVER Desktop renders real websites inside isolated Chromium webviews while keeping your AI companion sidebar synced with the active tab.
+                AUTOMATEN Desktop renders real websites inside isolated Chromium webviews while keeping your AI companion sidebar synced with the active tab.
               </p>
               <ul className="grid sm:grid-cols-2 gap-3 text-sm text-[#5E5448]">
                 {[
@@ -261,13 +261,13 @@ npm run dev`}
             <article id="doc-automation" className="scroll-mt-24 space-y-4 pb-10 border-b border-[#E8DDD0]">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#1F1A14]">4. Autonomous Browser &amp; Multi-Agent Runs</h2>
               <p className="text-sm sm:text-base text-[#5E5448] leading-relaxed">
-                When you delegate a task, CLOVER inspects up to 50 interactive DOM elements on the active tab, creates an inspectable execution plan, and executes actions step by step.
+                When you delegate a task, AUTOMATEN inspects up to 50 interactive DOM elements on the active tab, creates an inspectable execution plan, and executes actions step by step.
               </p>
               <div className="grid sm:grid-cols-2 gap-4 text-sm">
                 <div className="p-5 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] space-y-2">
                   <div className="font-semibold text-[#1F1A14]">Human-in-the-Loop Safety Gates</div>
                   <p className="text-xs text-[#5E5448] leading-relaxed">
-                    Before submitting forms, sending emails, or executing write actions, CLOVER pauses the run and prompts you to Approve or Cancel.
+                    Before submitting forms, sending emails, or executing write actions, AUTOMATEN pauses the run and prompts you to Approve or Cancel.
                   </p>
                 </div>
                 <div className="p-5 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] space-y-2">
@@ -294,7 +294,7 @@ npm run dev`}
             <article id="doc-coding" className="scroll-mt-24 space-y-4 pb-10 border-b border-[#E8DDD0]">
               <h2 className="text-2xl sm:text-3xl font-bold text-[#1F1A14]">6. Coding Workspace</h2>
               <p className="text-sm sm:text-base text-[#5E5448] leading-relaxed">
-                Open the integrated Coding Sandbox directly inside CLOVER to write and run Python code, extract code blocks from the current documentation webpage with one click, preview HTML output in a browser tab, and ask the AI coding companion for debugging or line-by-line explanations.
+                Open the integrated Coding Sandbox directly inside AUTOMATEN to write and run Python code, extract code blocks from the current documentation webpage with one click, preview HTML output in a browser tab, and ask the AI coding companion for debugging or line-by-line explanations.
               </p>
             </article>
 
@@ -357,7 +357,7 @@ npm run dev`}
                 <div className="p-4 rounded-xl bg-[#FAF5EC] border border-[#E8DDD0]">
                   <div className="font-semibold text-[#1F1A14]">Using local models with Ollama</div>
                   <p className="mt-1 text-xs">
-                    Start Ollama locally on port <code className="text-[#9C7448]">11434</code>, open Settings → Models in CLOVER, and select your installed Ollama model (e.g., <code className="text-[#9C7448]">llama3.2</code>) for 100% local inference.
+                    Start Ollama locally on port <code className="text-[#9C7448]">11434</code>, open Settings → Models in AUTOMATEN, and select your installed Ollama model (e.g., <code className="text-[#9C7448]">llama3.2</code>) for 100% local inference.
                   </p>
                 </div>
                 <div className="p-4 rounded-xl bg-[#FAF5EC] border border-[#E8DDD0]">

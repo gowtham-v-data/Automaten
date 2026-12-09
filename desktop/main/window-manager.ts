@@ -10,7 +10,7 @@ export function createMainWindow(): BrowserWindow {
     minWidth: 800,
     minHeight: 600,
     center: true,
-    title: 'Clover',
+    title: 'Automaten',
     icon: join(__dirname, '../../build/icon.png'),
     frame: false,
     show: true,
