@@ -325,25 +325,29 @@ export default function RoamingToyBuddy() {
               }) ${action === 'worm_fail' ? 'rotate(180deg)' : action === 'gasp_faint' ? 'rotate(-75deg)' : ''}`,
             }}
           >
-            <svg viewBox="0 0 140 150" className="w-full h-full drop-shadow-md">
+            <svg viewBox="0 0 150 155" className="w-full h-full drop-shadow-md">
               <defs>
-                <radialGradient id="roam2Head" cx="40%" cy="35%" r="65%">
-                  <stop offset="0%" stopColor="#b7daf4" />
-                  <stop offset="55%" stopColor="#83b4da" />
-                  <stop offset="100%" stopColor="#5d8eb6" />
+                <radialGradient id="roamEleHead" cx="42%" cy="35%" r="65%">
+                  <stop offset="0%" stopColor="#c3d7ea" />
+                  <stop offset="60%" stopColor="#9ab5cf" />
+                  <stop offset="100%" stopColor="#7795b3" />
                 </radialGradient>
-                <linearGradient id="roam2Body" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#9cc7e8" />
-                  <stop offset="100%" stopColor="#5f91b8" />
+                <linearGradient id="roamEleBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#b5cce2" />
+                  <stop offset="100%" stopColor="#7b99b7" />
                 </linearGradient>
+                <radialGradient id="roamEleBelly" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stopColor="#d7e5f2" />
+                  <stop offset="100%" stopColor="#adc3d9" />
+                </radialGradient>
               </defs>
 
               {/* Floating Bubble Nap */}
               {action === 'bubble_nap' && (
                 <circle
-                  cx="70"
-                  cy="76"
-                  r="64"
+                  cx="75"
+                  cy="78"
+                  r="66"
                   fill="rgba(186, 230, 253, 0.28)"
                   stroke="#38bdf8"
                   strokeWidth="2.5"
@@ -354,63 +358,124 @@ export default function RoamingToyBuddy() {
               {/* Melting Puddle State */}
               {action === 'melting_puddle' ? (
                 <g>
-                  <ellipse cx="70" cy="126" rx="52" ry="16" fill="url(#roam2Head)" />
+                  <ellipse cx="75" cy="128" rx="54" ry="16" fill="url(#roamEleHead)" />
                   <g className="animate-clover-blink">
-                    <ellipse cx="55" cy="122" rx="8" ry="7" fill="#ffffff" />
-                    <ellipse cx="85" cy="122" rx="8" ry="7" fill="#ffffff" />
-                    <circle cx="55" cy="123" r="4.2" fill="#0f172a" />
-                    <circle cx="85" cy="123" r="4.2" fill="#0f172a" />
+                    <ellipse cx="59" cy="124" rx="7.5" ry="7" fill="#ffffff" />
+                    <ellipse cx="91" cy="124" rx="7.5" ry="7" fill="#ffffff" />
+                    <circle cx="59" cy="125" r="4.2" fill="#0f172a" />
+                    <circle cx="91" cy="125" r="4.2" fill="#0f172a" />
                   </g>
                 </g>
               ) : action === 'faceplant' ? (
-                <g transform="translate(0, 38) rotate(82 70 85)">
-                  <ellipse cx="70" cy="130" rx="28" ry="6" fill="#94a3b8" opacity="0.4" />
-                  <rect x="48" y="80" width="44" height="40" rx="18" fill="url(#roam2Body)" />
-                  <path
-                    d="M70 10 C86 10 118 52 118 70 C118 84 96 86 70 86 C44 86 22 84 22 70 C22 52 54 10 70 10 Z"
-                    fill="url(#roam2Head)"
-                  />
-                  <ellipse cx="88" cy="56" rx="9" ry="8" fill="#ffffff" />
-                  <circle cx="89" cy="57" r="4.5" fill="#0f172a" />
+                <g transform="translate(0, 38) rotate(82 75 85)">
+                  <ellipse cx="75" cy="132" rx="28" ry="6" fill="#94a3b8" opacity="0.4" />
+                  <rect x="52" y="82" width="46" height="40" rx="20" fill="url(#roamEleBody)" />
+                  <ellipse cx="36" cy="52" rx="20" ry="22" fill="url(#roamEleHead)" />
+                  <ellipse cx="114" cy="52" rx="20" ry="22" fill="url(#roamEleHead)" />
+                  <ellipse cx="75" cy="54" rx="34" ry="32" fill="url(#roamEleHead)" />
+                  <ellipse cx="91" cy="50" rx="7.5" ry="8" fill="#ffffff" />
+                  <circle cx="92" cy="51" r="4.5" fill="#0f172a" />
                 </g>
               ) : (
                 <>
-                  <ellipse cx="70" cy="141" rx="28" ry="5" fill="#94a3b8" opacity="0.45" />
+                  <ellipse cx="75" cy="144" rx="30" ry="5" fill="#94a3b8" opacity="0.45" />
+
+                  {/* Cute Tail */}
+                  {!isBack && (
+                    <>
+                      <path
+                        d={isSide ? 'M48 110 Q32 108 30 98' : 'M51 114 Q36 112 34 103'}
+                        stroke="#7795b3"
+                        strokeWidth="3.5"
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+                      <ellipse
+                        cx={isSide ? 29 : 33}
+                        cy={isSide ? 97 : 102}
+                        rx="3.5"
+                        ry="2.5"
+                        fill="#5b7896"
+                        transform={`rotate(-25 ${isSide ? 29 : 33} ${isSide ? 97 : 102})`}
+                      />
+                    </>
+                  )}
 
                   {/* Legs */}
                   {action === 'bubble_nap' || action === 'snore_flutter' || action === 'dramatic_sulk' ? (
                     <g>
-                      <rect x="44" y="114" width="16" height="22" rx="8" fill="url(#roam2Body)" transform="rotate(-22 52 118)" />
-                      <rect x="80" y="114" width="16" height="22" rx="8" fill="url(#roam2Body)" transform="rotate(22 88 118)" />
+                      <rect x="46" y="114" width="18" height="24" rx="9" fill="url(#roamEleBody)" stroke="#5b7896" strokeWidth="1.1" transform="rotate(-22 54 122)" />
+                      <rect x="86" y="114" width="18" height="24" rx="9" fill="url(#roamEleBody)" stroke="#5b7896" strokeWidth="1.1" transform="rotate(22 96 122)" />
                     </g>
                   ) : (
                     <>
                       <g className={isMoving || action === 'tickle_panic' ? 'animate-clover-leg-l' : ''}>
-                        <rect x={isSide ? 60 : 52} y="112" width="14" height="26" rx="7" fill="url(#roam2Body)" />
+                        <rect x={isSide ? 64 : 54} y="113" width="16" height="27" rx="8" fill="url(#roamEleBody)" stroke="#5b7896" strokeWidth="1.1" />
                       </g>
                       <g className={isMoving || action === 'tickle_panic' ? 'animate-clover-leg-r' : ''}>
-                        <rect x={isSide ? 66 : 74} y="112" width="14" height="26" rx="7" fill="url(#roam2Body)" />
+                        <rect x={isSide ? 71 : 80} y="113" width="16" height="27" rx="8" fill="url(#roamEleBody)" stroke="#5b7896" strokeWidth="1.1" />
                       </g>
                     </>
                   )}
 
-                  {/* Giant Snack Round Belly */}
+                  {/* Giant Snack Round Belly or Chubby Torso */}
                   {action === 'giant_snack' ? (
-                    <circle cx="70" cy="98" r="32" fill="url(#roam2Body)" />
+                    <circle cx="75" cy="100" r="33" fill="url(#roamEleBody)" stroke="#5b7896" strokeWidth="1.2" />
                   ) : (
-                    <rect x={isSide ? 53 : 48} y="80" width={isSide ? 34 : 44} height="40" rx="17" fill="url(#roam2Body)" />
+                    <>
+                      <rect
+                        x={isSide ? 56 : 52}
+                        y="82"
+                        width={isSide ? 36 : 46}
+                        height="40"
+                        rx="19"
+                        fill="url(#roamEleBody)"
+                        stroke="#5b7896"
+                        strokeWidth="1.2"
+                      />
+                      {!isBack && !isSide && (
+                        <ellipse cx="75" cy="105" rx="14" ry="13" fill="url(#roamEleBelly)" />
+                      )}
+                    </>
                   )}
 
-                  {/* Backpack */}
+                  {/* Yellow Backpack */}
                   {(isSide || isBack || action === 'backpack_rummage') && (
-                    <rect
-                      x={isBack ? 52 : 40}
-                      y="83"
-                      width={isBack ? 36 : 16}
-                      height="28"
-                      rx="8"
-                      fill="#4b7ca3"
-                    />
+                    <g>
+                      <rect
+                        x={isBack ? 55 : 42}
+                        y="83"
+                        width={isBack ? 40 : 18}
+                        height="30"
+                        rx="9"
+                        fill="#f5c451"
+                        stroke="#c98e23"
+                        strokeWidth="1.2"
+                      />
+                      {isBack && (
+                        <>
+                          <path d="M56 85 L52 108" stroke="#e5a93b" strokeWidth="4.5" strokeLinecap="round" />
+                          <path d="M94 85 L98 108" stroke="#e5a93b" strokeWidth="4.5" strokeLinecap="round" />
+                          <polygon
+                            points="75,92 77,97 82,97 78,100 79,105 75,102 71,105 72,100 68,97 73,97"
+                            fill="#fff4d9"
+                          />
+                        </>
+                      )}
+                    </g>
+                  )}
+
+                  {/* Yellow Backpack Straps on Front */}
+                  {!isBack && !isSide && (
+                    <>
+                      <path d="M57 84 Q55 96 58 106" stroke="#f5c451" strokeWidth="4" strokeLinecap="round" fill="none" />
+                      <path d="M93 84 Q95 96 92 106" stroke="#f5c451" strokeWidth="4" strokeLinecap="round" fill="none" />
+                    </>
+                  )}
+
+                  {/* Back Tail */}
+                  {isBack && (
+                    <path d="M75 114 Q79 124 75 129" stroke="#5b7896" strokeWidth="3.5" strokeLinecap="round" fill="none" />
                   )}
 
                   {/* Arms */}
@@ -418,14 +483,14 @@ export default function RoamingToyBuddy() {
                     <path
                       d={
                         action === 'gasp_faint'
-                          ? 'M49 88 Q36 66 48 60'
+                          ? 'M53 90 Q40 68 52 62'
                           : action === 'backpack_rummage'
-                            ? 'M49 90 Q46 104 60 103'
+                            ? 'M53 92 Q50 105 64 104'
                             : action === 'ninja'
-                              ? 'M49 88 Q26 76 34 62'
-                              : 'M49 88 Q34 102 38 115'
+                              ? 'M53 90 Q30 78 38 64'
+                              : 'M53 90 Q38 104 42 117'
                       }
-                      stroke="url(#roam2Body)"
+                      stroke="url(#roamEleBody)"
                       strokeWidth="12"
                       strokeLinecap="round"
                       fill="none"
@@ -434,18 +499,18 @@ export default function RoamingToyBuddy() {
                   <path
                     d={
                       action === 'moonwalk' || action === 'high_five'
-                        ? 'M91 88 Q112 68 108 52'
+                        ? 'M97 90 Q118 70 114 54'
                         : action === 'gasp_faint'
-                          ? 'M91 88 Q104 66 92 60'
+                          ? 'M97 90 Q110 68 98 62'
                           : action === 'backpack_rummage'
-                            ? 'M91 90 Q94 104 80 103'
+                            ? 'M97 92 Q100 105 86 104'
                             : action === 'ninja'
-                              ? 'M91 88 Q116 74 104 60'
+                              ? 'M97 90 Q122 76 110 62'
                               : isSide
-                                ? 'M72 88 Q82 102 78 114'
-                                : 'M91 88 Q106 102 102 115'
+                                ? 'M76 90 Q86 104 82 116'
+                                : 'M97 90 Q112 104 108 117'
                     }
-                    stroke="url(#roam2Body)"
+                    stroke="url(#roamEleBody)"
                     strokeWidth="12"
                     strokeLinecap="round"
                     fill="none"
@@ -455,112 +520,178 @@ export default function RoamingToyBuddy() {
                   {/* Props */}
                   {action === 'backpack_rummage' && (
                     <polygon
-                      points="70,89 74,98 83,98 76,104 78,113 70,108 62,113 64,104 57,98 66,98"
+                      points="75,90 79,99 88,99 81,105 83,114 75,109 67,114 69,105 62,99 71,99"
                       fill="#fbbf24"
                     />
                   )}
                   {action === 'giant_snack' && (
-                    <g transform="translate(88, 92)">
+                    <g transform="translate(94, 94)">
                       <circle cx="0" cy="0" r="14" fill="#f59e0b" />
                       <circle cx="0" cy="0" r="5" fill="#ffffff" />
                     </g>
                   )}
                   {action === 'backpack_rummage' && (
-                    <g transform="translate(106, 70)">
+                    <g transform="translate(114, 72)">
                       <circle cx="0" cy="0" r="9" fill="#fde047" />
                       <polygon points="8,-2 14,0 8,2" fill="#f97316" />
                     </g>
                   )}
                   {action === 'hide_shell' && (
-                    <g transform="translate(70, 88)">
+                    <g transform="translate(75, 90)">
                       <ellipse cx="0" cy="0" rx="22" ry="16" fill="#10b981" />
                       <line x1="0" y1="-16" x2="0" y2="20" stroke="#047857" strokeWidth="2.5" />
                     </g>
                   )}
                   {action === 'confetti_cannon' && (
                     <>
-                      <rect x="64" y="6" width="12" height="6" rx="2" fill="#ec4899" />
-                      <circle cx="28" cy="24" r="3.5" fill="#fbbf24" />
-                      <circle cx="112" cy="28" r="3.5" fill="#10b981" />
+                      <rect x="69" y="6" width="12" height="6" rx="2" fill="#ec4899" />
+                      <circle cx="30" cy="24" r="3.5" fill="#fbbf24" />
+                      <circle cx="120" cy="28" r="3.5" fill="#10b981" />
                     </>
+                  )}
+
+                  {/* Elephant Ears */}
+                  {isSide ? (
+                    <g>
+                      <ellipse cx="52" cy="52" rx="18" ry="24" fill="url(#roamEleHead)" stroke="#5b7896" strokeWidth="1.2" transform="rotate(-10 52 52)" />
+                      <ellipse cx="54" cy="53" rx="11" ry="16" fill="#f7c4cf" transform="rotate(-10 54 53)" />
+                    </g>
+                  ) : (
+                    <g>
+                      <ellipse cx="32" cy="52" rx="22" ry="25" fill="url(#roamEleHead)" stroke="#5b7896" strokeWidth="1.2" transform="rotate(-14 32 52)" />
+                      {!isBack && <ellipse cx="33" cy="53" rx="14" ry="17" fill="#f7c4cf" transform="rotate(-14 33 53)" />}
+                      <ellipse cx="118" cy="52" rx="22" ry="25" fill="url(#roamEleHead)" stroke="#5b7896" strokeWidth="1.2" transform="rotate(14 118 52)" />
+                      {!isBack && <ellipse cx="117" cy="53" rx="14" ry="17" fill="#f7c4cf" transform="rotate(14 117 53)" />}
+                    </g>
                   )}
 
                   {/* Head */}
                   {isSide ? (
-                    <path
-                      d="M66 10 C84 12 108 50 108 68 C108 82 90 86 70 86 C50 86 42 80 42 66 C42 46 52 10 66 10 Z"
-                      fill="url(#roam2Head)"
-                    />
+                    <ellipse cx="78" cy="53" rx="29" ry="30" fill="url(#roamEleHead)" stroke="#5b7896" strokeWidth="1.2" />
                   ) : (
-                    <path
-                      d="M70 10 C86 10 118 52 118 70 C118 84 96 86 70 86 C44 86 22 84 22 70 C22 52 54 10 70 10 Z"
-                      fill="url(#roam2Head)"
-                    />
+                    <ellipse cx="75" cy="54" rx="34" ry="32" fill="url(#roamEleHead)" stroke="#5b7896" strokeWidth="1.2" />
                   )}
 
                   {/* Ninja Headband */}
-                  {action === 'ninja' && <rect x="34" y="34" width="72" height="8" rx="3" fill="#ef4444" />}
+                  {action === 'ninja' && <rect x="42" y="34" width="66" height="8" rx="3" fill="#ef4444" />}
 
-                  {/* Face */}
+                  {/* Face (Front & Side) */}
                   {!isBack && action !== 'dramatic_sulk' && (
                     <>
+                      {/* Cheeks */}
+                      {!isSide && (
+                        <>
+                          <ellipse cx="52" cy="62" rx="5.5" ry="3.2" fill="#f497a9" opacity="0.55" />
+                          <ellipse cx="98" cy="62" rx="5.5" ry="3.2" fill="#f497a9" opacity="0.55" />
+                        </>
+                      )}
+
                       {action === 'bubble_nap' || action === 'snore_flutter' ? (
                         <>
-                          <path d="M44 58 Q52 63 60 58" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" fill="none" />
-                          <path d="M80 58 Q88 63 96 58" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" fill="none" />
-                          <text x="106" y="34" fontSize="15" fontWeight="bold" fill="#64748b" className="animate-clover-zzz">
+                          <path d="M52 52 Q59 57 66 52" stroke="#1e293b" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+                          <path d="M84 52 Q91 57 98 52" stroke="#1e293b" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+                          <text x="112" y="28" fontSize="15" fontWeight="bold" fill="#64748b" className="animate-clover-zzz">
                             Z
                           </text>
                         </>
                       ) : action === 'dizzy_wobble' || action === 'spin_dizzy' ? (
                         <>
-                          <text x="44" y="61" fontSize="16" fontWeight="bold" fill="#0f172a">@</text>
-                          <text x="80" y="61" fontSize="16" fontWeight="bold" fill="#0f172a">@</text>
+                          <text x="51" y="56" fontSize="15" fontWeight="bold" fill="#0f172a">@</text>
+                          <text x="85" y="56" fontSize="15" fontWeight="bold" fill="#0f172a">@</text>
                         </>
                       ) : action === 'champion_strut' ? (
                         <g>
-                          <rect x="38" y="47" width="26" height="14" rx="4" fill="#0f172a" />
-                          <rect x="76" y="47" width="26" height="14" rx="4" fill="#0f172a" />
-                          <line x1="64" y1="53" x2="76" y2="53" stroke="#0f172a" strokeWidth="3" />
+                          <rect x="46" y="43" width="24" height="13" rx="4" fill="#0f172a" />
+                          <rect x="80" y="43" width="24" height="13" rx="4" fill="#0f172a" />
+                          <line x1="70" y1="49" x2="80" y2="49" stroke="#0f172a" strokeWidth="3" />
                         </g>
                       ) : isSide ? (
                         <g className="animate-clover-blink">
-                          <ellipse cx="90" cy="55" rx="8" ry="8.5" fill="#ffffff" />
-                          <circle cx="92" cy="56" r="4.8" fill="#0f172a" />
-                          <circle cx="90" cy="53.5" r="1.8" fill="#ffffff" />
+                          <ellipse cx="92" cy="49" rx="7" ry="7.5" fill="#ffffff" />
+                          <circle cx="94" cy="50" r="4.3" fill="#0f172a" />
+                          <circle cx="92.5" cy="47.8" r="1.7" fill="#ffffff" />
                         </g>
                       ) : (
                         <g className="animate-clover-blink">
-                          <ellipse cx="52" cy="56" rx="10" ry="9" fill="#ffffff" />
-                          <ellipse cx="88" cy="56" rx={action === 'magnifying_glass' ? 14 : 10} ry={action === 'magnifying_glass' ? 13 : 9} fill="#ffffff" />
-                          <circle cx="53" cy="57" r="5.5" fill="#0f172a" />
-                          <circle cx="89" cy="57" r={action === 'magnifying_glass' ? 8 : 5.5} fill="#0f172a" />
-                          <circle cx="51" cy="54.5" r="2" fill="#ffffff" />
-                          <circle cx="87" cy="54.5" r="2" fill="#ffffff" />
+                          <ellipse cx="59" cy="50" rx="7.5" ry="8" fill="#ffffff" />
+                          <ellipse
+                            cx="91"
+                            cy="50"
+                            rx={action === 'magnifying_glass' ? 12 : 7.5}
+                            ry={action === 'magnifying_glass' ? 12 : 8}
+                            fill="#ffffff"
+                          />
+                          <circle cx="60" cy="51" r="4.8" fill="#0f172a" />
+                          <circle cx="92" cy="51" r={action === 'magnifying_glass' ? 7 : 4.8} fill="#0f172a" />
+                          <circle cx="58.5" cy="48.5" r="1.8" fill="#ffffff" />
+                          <circle cx="90.5" cy="48.5" r="1.8" fill="#ffffff" />
                         </g>
                       )}
 
                       {/* Magnifying Glass rim */}
                       {action === 'magnifying_glass' && (
                         <g>
-                          <circle cx="88" cy="56" r="17" fill="none" stroke="#475569" strokeWidth="3.5" />
-                          <line x1="100" y1="68" x2="114" y2="82" stroke="#475569" strokeWidth="4.5" strokeLinecap="round" />
+                          <circle cx="91" cy="50" r="16" fill="none" stroke="#475569" strokeWidth="3.5" />
+                          <line x1="103" y1="62" x2="116" y2="76" stroke="#475569" strokeWidth="4.5" strokeLinecap="round" />
                         </g>
                       )}
 
                       {/* Bubblegum bubble */}
                       {action === 'bubblegum' && (
-                        <circle cx="72" cy="70" r="16" fill="rgba(244, 114, 182, 0.75)" stroke="#db2777" strokeWidth="2" />
+                        <circle cx="76" cy="70" r="15" fill="rgba(244, 114, 182, 0.75)" stroke="#db2777" strokeWidth="2" />
+                      )}
+
+                      {/* Tusks */}
+                      {isSide ? (
+                        <path d="M97 65 Q106 64 109 59 Q104 59 99 61 Z" fill="#fff4d9" stroke="#d4c39c" strokeWidth="0.9" />
+                      ) : (
+                        <>
+                          <path d="M63 66 Q58 72 60 76 Q65 73 67 68 Z" fill="#fff4d9" stroke="#d4c39c" strokeWidth="0.9" />
+                          <path d="M87 66 Q92 72 90 76 Q85 73 83 68 Z" fill="#fff4d9" stroke="#d4c39c" strokeWidth="0.9" />
+                        </>
                       )}
 
                       {/* Mouth */}
                       {!isSide && action !== 'bubble_nap' && action !== 'snore_flutter' && action !== 'bubblegum' && (
                         action === 'gasp_faint' ? (
-                          <ellipse cx="70" cy="72" rx="6" ry="7" fill="#1e293b" />
+                          <ellipse cx="75" cy="72" rx="5.5" ry="6.5" fill="#1e293b" />
                         ) : (
-                          <path d="M58 70 Q70 76 82 69" stroke="#1e293b" strokeWidth="3" strokeLinecap="round" fill="none" />
+                          <path d="M66 71 Q75 77 84 71" stroke="#334155" strokeWidth="2.4" strokeLinecap="round" fill="none" />
                         )
                       )}
+
+                      {/* Elephant Trunk */}
+                      <path
+                        d={
+                          isSide
+                            ? 'M102 54 Q116 62 110 76 Q104 82 99 77'
+                            : action === 'high_five' || action === 'champion_strut'
+                              ? 'M71 58 Q73 72 86 67 Q94 64 90 57'
+                              : action === 'bubble_nap' || action === 'snore_flutter'
+                                ? 'M71 58 Q68 74 58 74'
+                                : 'M71 57 Q71 76 81 79 Q87 79 86 73'
+                        }
+                        stroke="url(#roamEleHead)"
+                        strokeWidth="10"
+                        strokeLinecap="round"
+                        fill="none"
+                      />
+                      <path
+                        d={
+                          isSide
+                            ? 'M102 54 Q116 62 110 76 Q104 82 99 77'
+                            : action === 'high_five' || action === 'champion_strut'
+                              ? 'M71 58 Q73 72 86 67 Q94 64 90 57'
+                              : action === 'bubble_nap' || action === 'snore_flutter'
+                                ? 'M71 58 Q68 74 58 74'
+                                : 'M71 57 Q71 76 81 79 Q87 79 86 73'
+                        }
+                        stroke="#5b7896"
+                        strokeWidth="1.1"
+                        strokeLinecap="round"
+                        fill="none"
+                        opacity="0.45"
+                      />
                     </>
                   )}
                 </>
