@@ -28,12 +28,18 @@ export default function LandingDownload({ onOpenWebApp }: LandingDownloadProps) 
     setDownloadingId(platform.id)
     setDownloadedId(null)
 
-    window.open(platform.downloadUrl, '_blank', 'noopener,noreferrer')
+    const link = document.createElement('a')
+    link.href = platform.downloadUrl
+    if (platform.fileName) link.download = platform.fileName
+    link.rel = 'noopener noreferrer'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
 
     window.setTimeout(() => {
       setDownloadingId(null)
       setDownloadedId(platform.id)
-    }, 1200)
+    }, 1000)
   }
 
   const handleWaitlistSubmit = (e: React.FormEvent) => {
@@ -153,7 +159,7 @@ export default function LandingDownload({ onOpenWebApp }: LandingDownloadProps) 
                         >
                           <Download className={`w-5 h-5 ${isDownloading ? 'animate-bounce' : ''}`} />
                           {isDownloading
-                            ? 'Opening GitHub Release...'
+                            ? `Starting ${platform.fileName || 'download'}...`
                             : `Download CLOVER for ${platform.name}`}
                         </button>
 
@@ -161,15 +167,15 @@ export default function LandingDownload({ onOpenWebApp }: LandingDownloadProps) 
                           <div className="rounded-xl bg-[#16A36A]/15 border border-[#16A36A]/40 px-4 py-2.5 text-xs text-[#F0FDF4] flex items-center justify-between gap-2">
                             <span className="flex items-center gap-2">
                               <CheckCircle2 className="w-4 h-4 text-[#A3E635] shrink-0" />
-                              Release page opened. Download <strong className="text-[#A3E635]">{platform.fileName}</strong> from GitHub Releases.
+                              Downloading <strong className="text-[#A3E635]">{platform.fileName}</strong> from GitHub Releases.
                             </span>
                             <a
                               href={platform.downloadUrl}
-                              target="_blank"
+                              download={platform.fileName}
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-[#A3E635] hover:underline shrink-0"
                             >
-                              Retry <ArrowUpRight className="w-3.5 h-3.5" />
+                              Direct Link <ArrowUpRight className="w-3.5 h-3.5" />
                             </a>
                           </div>
                         )}

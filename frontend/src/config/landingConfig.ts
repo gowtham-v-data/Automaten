@@ -23,7 +23,7 @@ export const LANDING_CONFIG = {
       available: true,
       version: 'v0.1.12 (0.1.5)',
       requirements: 'Windows 10 / 11 (64-bit) • 4 GB RAM • 300 MB free space',
-      downloadUrl: 'https://github.com/gowtham-v-data/Clover/releases/latest',
+      downloadUrl: 'https://github.com/gowtham-v-data/Clover/releases/download/v0.1.12/Clover.Setup.0.1.5.exe',
       fileName: 'Clover.Setup.0.1.5.exe',
       note: 'Includes full Chromium tabs, local coding sandbox, and desktop automation.',
     },
