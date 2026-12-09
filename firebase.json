@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "automaten-browser",
     "public": "dist-web",
     "ignore": [
       "firebase.json",
