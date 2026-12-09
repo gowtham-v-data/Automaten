@@ -296,7 +296,7 @@ export function ensureOrbitWebBridge(): void {
     profiles: {
       getAll: async () =>
         readJson<BrowserProfile[]>('profiles', [
-          { id: 'default', name: 'Default', avatar: '🍀', isDefault: true, isIncognito: false, createdAt: Date.now() },
+          { id: 'default', name: 'Default', avatar: 'A', isDefault: true, isIncognito: false, createdAt: Date.now() },
         ]),
       create: async (p) => {
         const list = await api.profiles.getAll()
