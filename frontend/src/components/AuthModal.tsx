@@ -21,9 +21,13 @@ interface AuthModalProps {
 
 const DEFAULT_GOOGLE_CLIENT_ID =
   '645488293921-0biqtq3eib5ov27lo8s1o2lbb1299nbi.apps.googleusercontent.com'
-const GOOGLE_CLIENT_ID =
-  import.meta.env.VITE_GOOGLE_CLIENT_ID ||
-  (isWebFallbackMode() ? DEFAULT_GOOGLE_CLIENT_ID : '')
+
+function getGoogleClientId(): string {
+  return (
+    import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+    (isWebFallbackMode() ? DEFAULT_GOOGLE_CLIENT_ID : '')
+  )
+}
 
 export default function AuthModal({ open, onClose, onAuthenticated, variant = 'default' }: AuthModalProps) {
   const isSandal = variant === 'sandal'
@@ -49,9 +53,10 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
   }, [open])
 
   const isDesktopApp = !isWebFallbackMode()
+  const googleClientId = getGoogleClientId()
 
   useEffect(() => {
-    if (!open || !GOOGLE_CLIENT_ID || isDesktopApp) return
+    if (!open || !googleClientId || isDesktopApp) return
 
     let cancelled = false
     const renderGoogleButton = () => {
@@ -60,7 +65,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
       if (!g?.accounts?.id) return false
       try {
         g.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
+          client_id: googleClientId,
           ux_mode: 'popup',
           callback: async (response: { credential?: string }) => {
             if (!response.credential) return
@@ -108,7 +113,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
     return () => {
       cancelled = true
     }
-  }, [open, mode])
+  }, [open, mode, googleClientId, isDesktopApp])
 
   if (!open) return null
 
@@ -261,7 +266,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
           <div className={`flex-grow border-t ${isSandal ? 'border-[#E8DDD0]' : 'border-slate-200'}`} />
         </div>
 
-        {GOOGLE_CLIENT_ID && !isDesktopApp ? (
+        {googleClientId && !isDesktopApp ? (
           <div ref={googleBtnRef} className="flex justify-center" />
         ) : (
           <button

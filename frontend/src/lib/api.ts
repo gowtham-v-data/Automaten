@@ -2,7 +2,7 @@ import { isWebFallbackMode } from './webOrbitFallback'
 
 const isDeployedWeb =
   typeof window !== 'undefined' &&
-  isWebFallbackMode() &&
+  (isWebFallbackMode() || typeof (window as unknown as { orbit?: unknown }).orbit === 'undefined') &&
   window.location.hostname !== 'localhost' &&
   window.location.hostname !== '127.0.0.1'
 
