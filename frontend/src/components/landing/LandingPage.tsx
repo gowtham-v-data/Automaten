@@ -57,12 +57,11 @@ export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
         currentPath={currentPath}
         onNavigate={handleNavigate}
         onOpenAuth={() => setAuthOpen(true)}
-        onOpenWebApp={onOpenWebApp}
       />
 
       <main>
         {currentPath === '/docs' && (
-          <LandingDocsPage onNavigate={handleNavigate} onOpenWebApp={onOpenWebApp} />
+          <LandingDocsPage onNavigate={handleNavigate} />
         )}
 
         {currentPath === '/features' && (
@@ -86,14 +85,14 @@ export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
 
         {currentPath === '/download' && (
           <>
-            <LandingDownload onOpenWebApp={onOpenWebApp} />
+            <LandingDownload />
             <LandingFaq />
           </>
         )}
 
         {currentPath === '/' && (
           <>
-            <LandingHero onOpenWebApp={onOpenWebApp} />
+            <LandingHero />
             <LandingProductIntro />
             <LandingCompanions />
             <LandingAutomation />
@@ -101,13 +100,13 @@ export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
             <LandingRag />
             <LandingShowcase />
             <LandingSecurity />
-            <LandingDownload onOpenWebApp={onOpenWebApp} />
+            <LandingDownload />
             <LandingFaq />
           </>
         )}
       </main>
 
-      <LandingFooter onNavigate={handleNavigate} onOpenWebApp={onOpenWebApp} />
+      <LandingFooter onNavigate={handleNavigate} />
 
       <AuthModal
         open={authOpen}

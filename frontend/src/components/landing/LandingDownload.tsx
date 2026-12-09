@@ -12,11 +12,7 @@ import {
 import { LANDING_CONFIG, PlatformDownload } from '@/config/landingConfig'
 import Reveal from './Reveal'
 
-interface LandingDownloadProps {
-  onOpenWebApp: () => void
-}
-
-export default function LandingDownload({ onOpenWebApp }: LandingDownloadProps) {
+export default function LandingDownload() {
   const [downloadingId, setDownloadingId] = useState<string | null>(null)
   const [downloadedId, setDownloadedId] = useState<string | null>(null)
   const [waitlistEmail, setWaitlistEmail] = useState('')
@@ -80,7 +76,7 @@ export default function LandingDownload({ onOpenWebApp }: LandingDownloadProps) 
               Ready to browse beyond limits?
             </h2>
             <p className="mt-4 text-base sm:text-lg text-[#5E5448] leading-relaxed">
-              Get CLOVER and experience a smarter way to work on the web. Download the desktop installer or launch the web workspace right in your browser.
+              Get CLOVER and experience a smarter way to work on the web.
             </p>
           </div>
         </Reveal>
@@ -222,27 +218,6 @@ export default function LandingDownload({ onOpenWebApp }: LandingDownloadProps) 
             )
           })}
         </div>
-
-        <Reveal>
-          <div className="mt-10 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <h4 className="text-base font-semibold text-[#1F1A14]">
-                Want to explore CLOVER right now without installing?
-              </h4>
-              <p className="text-sm text-[#5E5448] mt-0.5">
-                Open the live CLOVER Web Workspace to test AI companions, RAG knowledge bases, coding sandbox, and MCP tools.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={onOpenWebApp}
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#F2E7D8] border border-[#E3D4BF] text-sm font-semibold text-[#1F1A14] transition-colors cursor-pointer"
-            >
-              Launch Web Workspace
-              <ArrowUpRight className="w-4 h-4 text-[#9C7448]" />
-            </button>
-          </div>
-        </Reveal>
       </div>
     </section>
   )

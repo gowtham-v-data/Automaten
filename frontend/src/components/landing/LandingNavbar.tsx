@@ -6,7 +6,6 @@ interface LandingNavbarProps {
   currentPath: string
   onNavigate: (path: string) => void
   onOpenAuth: () => void
-  onOpenWebApp: () => void
 }
 
 const NAV_LINKS = [
@@ -21,7 +20,6 @@ export default function LandingNavbar({
   currentPath,
   onNavigate,
   onOpenAuth,
-  onOpenWebApp,
 }: LandingNavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -85,7 +83,7 @@ export default function LandingNavbar({
           })}
         </div>
 
-        {/* Right: Sign In + Web App + Download */}
+        {/* Right: Sign In + Download */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
           <button
             type="button"
@@ -94,13 +92,6 @@ export default function LandingNavbar({
           >
             <LogIn size={15} />
             Sign In
-          </button>
-          <button
-            type="button"
-            onClick={onOpenWebApp}
-            className="px-3.5 py-2 rounded-xl text-sm font-medium border border-[#E3D4BF] bg-[#FAF5EC] hover:bg-[#F2E7D8] text-[#1F1A14] transition-all duration-300 cursor-pointer"
-          >
-            Open Web App
           </button>
           <button
             type="button"
@@ -159,16 +150,6 @@ export default function LandingNavbar({
               className="w-full px-3 py-2 rounded-xl text-sm font-medium text-[#1F1A14] bg-white border border-[#E8DDD0]"
             >
               Sign In
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                onOpenWebApp()
-              }}
-              className="w-full px-3 py-2 rounded-xl text-sm font-medium text-[#1F1A14] bg-[#F2E7D8] border border-[#E3D4BF]"
-            >
-              Open Web App
             </button>
             <button
               type="button"

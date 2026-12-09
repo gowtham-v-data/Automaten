@@ -16,11 +16,7 @@ import {
 } from 'lucide-react'
 import { LANDING_CONFIG } from '@/config/landingConfig'
 
-interface LandingHeroProps {
-  onOpenWebApp: () => void
-}
-
-export default function LandingHero({ onOpenWebApp }: LandingHeroProps) {
+export default function LandingHero() {
   const [activeMockTab, setActiveMockTab] = useState<'research' | 'github'>('research')
   const windowsPlatform = LANDING_CONFIG.platforms.find((p) => p.id === 'windows')
 
@@ -70,13 +66,6 @@ export default function LandingHero({ onOpenWebApp }: LandingHeroProps) {
           >
             Explore Features
             <ArrowRight size={16} />
-          </button>
-          <button
-            type="button"
-            onClick={onOpenWebApp}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl text-sm font-medium text-[#7A5934] hover:bg-[#FAF5EC] transition-all duration-300 cursor-pointer"
-          >
-            Try Web Workspace →
           </button>
         </div>
 

@@ -36,7 +36,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Does CLOVER support Windows and macOS?',
     answer:
-      'CLOVER currently provides a downloadable Windows desktop installer (Windows 10/11 64-bit) via GitHub Releases, plus a live Web Workspace. macOS support (Apple Silicon & Intel) is planned and marked Coming Soon with a release waitlist.',
+      'CLOVER currently provides a downloadable Windows desktop installer (Windows 10/11 64-bit) via GitHub Releases. macOS support (Apple Silicon & Intel) is planned and marked Coming Soon with a release waitlist.',
   },
   {
     question: 'Is CLOVER free?',

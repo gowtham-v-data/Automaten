@@ -21,7 +21,6 @@ import { LANDING_CONFIG, IMPLEMENTED_INTEGRATIONS, MODEL_PROVIDERS } from '@/con
 
 interface LandingDocsPageProps {
   onNavigate: (path: string) => void
-  onOpenWebApp: () => void
 }
 
 interface DocSection {
@@ -32,7 +31,7 @@ interface DocSection {
 }
 
 const DOC_SECTIONS: DocSection[] = [
-  { id: 'getting-started', title: 'Getting Started', icon: Rocket, summary: 'Install CLOVER on Windows or launch the Web Workspace.' },
+  { id: 'getting-started', title: 'Getting Started', icon: Rocket, summary: 'Install CLOVER Desktop on Windows or run from source.' },
   { id: 'browser', title: 'AI Browser & Voice', icon: Globe, summary: 'Tabs, profiles, extensions, bookmarks, and voice navigation.' },
   { id: 'companions', title: 'AI Companions', icon: Bot, summary: 'Instructions, persistent memory, files, and role skills.' },
   { id: 'automation', title: 'Automation & Multi-Agent', icon: Workflow, summary: 'DOM tagging, safety approvals, LangGraph, and self-healing.' },
@@ -72,7 +71,7 @@ function CopyBlock({ code, label }: { code: string; label?: string }) {
   )
 }
 
-export default function LandingDocsPage({ onNavigate, onOpenWebApp }: LandingDocsPageProps) {
+export default function LandingDocsPage({ onNavigate }: LandingDocsPageProps) {
   const [query, setQuery] = useState('')
   const [activeId, setActiveId] = useState('getting-started')
 
@@ -115,14 +114,15 @@ export default function LandingDocsPage({ onNavigate, onOpenWebApp }: LandingDoc
                 <Download size={15} />
                 Download Desktop
               </button>
-              <button
-                type="button"
-                onClick={onOpenWebApp}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF5EC] border border-[#E3D4BF] text-[#1F1A14] text-sm font-medium transition-colors cursor-pointer"
+              <a
+                href={LANDING_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF5EC] border border-[#E3D4BF] text-[#1F1A14] text-sm font-medium transition-colors"
               >
-                Open Web Workspace
+                GitHub Repository
                 <ArrowRight size={15} className="text-[#9C7448]" />
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -194,17 +194,18 @@ export default function LandingDocsPage({ onNavigate, onOpenWebApp }: LandingDoc
                   </a>
                 </div>
                 <div className="p-5 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] space-y-2">
-                  <div className="text-sm font-bold text-[#1F1A14]">CLOVER Web Workspace</div>
+                  <div className="text-sm font-bold text-[#1F1A14]">Source &amp; Local Development</div>
                   <p className="text-xs text-[#5E5448] leading-relaxed">
-                    Instant browser-based workspace connected to the cloud backend for AI companions, RAG knowledge bases, coding sandbox, and MCP tools.
+                    Clone the open-source repository to run the Electron desktop app, React UI, and FastAPI backend locally.
                   </p>
-                  <button
-                    type="button"
-                    onClick={onOpenWebApp}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9C7448] hover:underline pt-1 cursor-pointer"
+                  <a
+                    href={LANDING_CONFIG.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9C7448] hover:underline pt-1"
                   >
-                    Launch Web Workspace →
-                  </button>
+                    View on GitHub →
+                  </a>
                 </div>
               </div>
               <CopyBlock

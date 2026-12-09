@@ -5,10 +5,9 @@ import CloverLogo from './CloverLogo'
 
 interface LandingFooterProps {
   onNavigate: (path: string) => void
-  onOpenWebApp: () => void
 }
 
-export default function LandingFooter({ onNavigate, onOpenWebApp }: LandingFooterProps) {
+export default function LandingFooter({ onNavigate }: LandingFooterProps) {
   const [legalModal, setLegalModal] = useState<'privacy' | 'terms' | null>(null)
 
   return (
@@ -81,15 +80,6 @@ export default function LandingFooter({ onNavigate, onOpenWebApp }: LandingFoote
                   className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Download
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={onOpenWebApp}
-                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
-                >
-                  Web Workspace
                 </button>
               </li>
             </ul>
