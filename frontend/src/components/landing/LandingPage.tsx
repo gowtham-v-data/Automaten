@@ -111,6 +111,7 @@ export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
       <AuthModal
         open={authOpen}
         onClose={() => setAuthOpen(false)}
+        variant="sandal"
         onAuthenticated={() => {
           setAuthOpen(false)
           onOpenWebApp()
