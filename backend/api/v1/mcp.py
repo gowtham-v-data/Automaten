@@ -431,7 +431,9 @@ async def ask_mcp_tools(req: AskMCPRequest):
         f"User Request: {req.instruction}\n"
         f"Executed MCP Tool: {tool_name}\n"
         f"Raw Tool Result:\n{json.dumps(result)[:4500]}\n\n"
-        "Summarize the tool result clearly in Markdown headings and bullet points."
+        "Summarize the tool result cleanly using ### headings and bullet points (- **Key:** Value). "
+        "Do NOT use Markdown pipe tables (|...|), because this renders in a narrow sidebar. "
+        "Use compact [Name](url) links for URLs."
     )
     try:
         answer = await generate_completion(

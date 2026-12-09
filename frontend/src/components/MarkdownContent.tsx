@@ -19,7 +19,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
           return (
             <pre
               key={idx}
-              className="bg-chrome-bg border border-chrome-border rounded p-2 overflow-x-auto text-[11px] font-mono text-orbit-200"
+              className="bg-slate-900 border border-slate-800 rounded-lg p-2.5 overflow-x-auto text-[11px] font-mono text-slate-100"
             >
               <code>{block.content}</code>
             </pre>
@@ -29,7 +29,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
         if (block.type === 'heading') {
           const Tag = block.level === 1 ? 'h3' : block.level === 2 ? 'h4' : 'h5'
           return (
-            <Tag key={idx} className="font-semibold text-orbit-300 pt-1">
+            <Tag key={idx} className="font-semibold text-emerald-700 pt-1">
               {renderInline(block.text)}
             </Tag>
           )
@@ -37,14 +37,14 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
 
         if (block.type === 'table') {
           return (
-            <div key={idx} className="overflow-x-auto rounded border border-chrome-border">
+            <div key={idx} className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
               <table className="w-full text-left border-collapse text-[11px]">
-                <thead className="bg-chrome-bg/80">
+                <thead className="bg-slate-50">
                   <tr>
                     {block.headers.map((h, hIdx) => (
                       <th
                         key={hIdx}
-                        className="px-2 py-1.5 font-semibold text-orbit-300 border-b border-chrome-border"
+                        className="px-2.5 py-1.5 font-semibold text-emerald-800 border-b border-slate-200 whitespace-nowrap"
                       >
                         {renderInline(h)}
                       </th>
@@ -53,9 +53,9 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
                 </thead>
                 <tbody>
                   {block.rows.map((row, rIdx) => (
-                    <tr key={rIdx} className="border-b border-chrome-border/50 last:border-0">
+                    <tr key={rIdx} className="border-b border-slate-100 last:border-0">
                       {row.map((cell, cIdx) => (
-                        <td key={cIdx} className="px-2 py-1.5 align-top text-chrome-text">
+                        <td key={cIdx} className="px-2.5 py-1.5 align-top text-slate-800 min-w-[90px]">
                           {renderInline(cell)}
                         </td>
                       ))}
@@ -223,7 +223,7 @@ function renderInline(text: string): React.ReactNode[] {
     const token = match[0]
     if (token.startsWith('**') && token.endsWith('**')) {
       parts.push(
-        <strong key={match.index} className="font-semibold text-white">
+        <strong key={match.index} className="font-semibold text-slate-900">
           {token.slice(2, -2)}
         </strong>
       )
@@ -231,7 +231,7 @@ function renderInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={match.index}
-          className="px-1 py-0.5 rounded bg-chrome-bg text-orbit-300 font-mono text-[11px]"
+          className="px-1.5 py-0.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 font-mono text-[11px]"
         >
           {token.slice(1, -1)}
         </code>
@@ -245,7 +245,7 @@ function renderInline(text: string): React.ReactNode[] {
           key={match.index}
           type="button"
           onClick={() => openUrl(targetUrl)}
-          className="text-orbit-400 hover:text-orbit-300 underline text-left"
+          className="text-emerald-600 hover:text-emerald-700 underline text-left"
           title={targetUrl}
         >
           {match[2]}
@@ -258,7 +258,7 @@ function renderInline(text: string): React.ReactNode[] {
           key={match.index}
           type="button"
           onClick={() => openUrl(targetUrl)}
-          className="text-orbit-400 hover:text-orbit-300 underline text-left break-all"
+          className="text-emerald-600 hover:text-emerald-700 underline text-left break-all"
           title={targetUrl}
         >
           {targetUrl}
