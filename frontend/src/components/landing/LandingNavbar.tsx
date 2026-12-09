@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Download, LogIn, BookOpen } from 'lucide-react'
+import { Menu, X, Download, LogIn, LogOut, BookOpen } from 'lucide-react'
+import type { AuthUser } from '@/components/AuthModal'
 import CloverLogo from './CloverLogo'
 
 interface LandingNavbarProps {
   currentPath: string
   onNavigate: (path: string) => void
   onOpenAuth: () => void
+  authUser: AuthUser | null
+  onSignOut: () => void
 }
 
 const NAV_LINKS = [
@@ -20,6 +23,8 @@ export default function LandingNavbar({
   currentPath,
   onNavigate,
   onOpenAuth,
+  authUser,
+  onSignOut,
 }: LandingNavbarProps) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -83,16 +88,32 @@ export default function LandingNavbar({
           })}
         </div>
 
-        {/* Right: Sign In + Download */}
+        {/* Right: Sign In / User + Download */}
         <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenAuth}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-[#5E5448] hover:text-[#1F1A14] hover:bg-[#FAF5EC] transition-all duration-300 cursor-pointer"
-          >
-            <LogIn size={15} />
-            Sign In
-          </button>
+          {authUser ? (
+            <div className="inline-flex items-center gap-2 pl-3 pr-2 py-1.5 rounded-xl bg-[#FAF5EC] border border-[#E3D4BF] text-sm">
+              <span className="font-medium text-[#1F1A14] max-w-[140px] truncate">
+                {authUser.name || authUser.email}
+              </span>
+              <button
+                type="button"
+                onClick={onSignOut}
+                title="Sign out"
+                className="p-1 rounded-lg text-[#5E5448] hover:text-[#1F1A14] hover:bg-white transition-colors cursor-pointer"
+              >
+                <LogOut size={14} />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenAuth}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-[#5E5448] hover:text-[#1F1A14] hover:bg-[#FAF5EC] transition-all duration-300 cursor-pointer"
+            >
+              <LogIn size={15} />
+              Sign In
+            </button>
+          )}
           <button
             type="button"
             onClick={() => go('/download')}
@@ -141,16 +162,29 @@ export default function LandingNavbar({
             </button>
           ))}
           <div className="pt-2 border-t border-[#E8DDD0] flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false)
-                onOpenAuth()
-              }}
-              className="w-full px-3 py-2 rounded-xl text-sm font-medium text-[#1F1A14] bg-white border border-[#E8DDD0]"
-            >
-              Sign In
-            </button>
+            {authUser ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false)
+                  onSignOut()
+                }}
+                className="w-full px-3 py-2 rounded-xl text-sm font-medium text-[#1F1A14] bg-white border border-[#E8DDD0]"
+              >
+                Sign Out ({authUser.name || authUser.email})
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false)
+                  onOpenAuth()
+                }}
+                className="w-full px-3 py-2 rounded-xl text-sm font-medium text-[#1F1A14] bg-white border border-[#E8DDD0]"
+              >
+                Sign In
+              </button>
+            )}
             <button
               type="button"
               onClick={() => go('/download')}

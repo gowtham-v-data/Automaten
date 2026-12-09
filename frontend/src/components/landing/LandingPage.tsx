@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import AuthModal from '@/components/AuthModal'
+import AuthModal, { AuthUser } from '@/components/AuthModal'
 import LandingNavbar from './LandingNavbar'
 import LandingHero from './LandingHero'
 import LandingProductIntro from './LandingProductIntro'
@@ -25,10 +25,30 @@ function getNormalizedPath(): string {
   return VALID_PATHS.has(raw) ? raw : '/'
 }
 
-export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
+function getStoredUser(): AuthUser | null {
+  try {
+    const raw = localStorage.getItem('clover_auth_user')
+    return raw ? (JSON.parse(raw) as AuthUser) : null
+  } catch {
+    return null
+  }
+}
+
+export default function LandingPage({ onOpenWebApp: _onOpenWebApp }: LandingPageProps) {
   const [authOpen, setAuthOpen] = useState(false)
+  const [authUser, setAuthUser] = useState<AuthUser | null>(getStoredUser)
   const [currentPath, setCurrentPath] = useState<string>(getNormalizedPath)
   const scrollRef = useRef<HTMLDivElement>(null)
+
+  const handleSignOut = () => {
+    try {
+      localStorage.removeItem('clover_auth_token')
+      localStorage.removeItem('clover_auth_user')
+    } catch {
+      // ignore storage errors
+    }
+    setAuthUser(null)
+  }
 
   useEffect(() => {
     const onPopState = () => {
@@ -57,6 +77,8 @@ export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
         currentPath={currentPath}
         onNavigate={handleNavigate}
         onOpenAuth={() => setAuthOpen(true)}
+        authUser={authUser}
+        onSignOut={handleSignOut}
       />
 
       <main>
@@ -112,9 +134,15 @@ export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
         open={authOpen}
         onClose={() => setAuthOpen(false)}
         variant="sandal"
-        onAuthenticated={() => {
+        onAuthenticated={(user, token) => {
+          try {
+            localStorage.setItem('clover_auth_token', token)
+            localStorage.setItem('clover_auth_user', JSON.stringify(user))
+          } catch {
+            // ignore storage errors
+          }
+          setAuthUser(user)
           setAuthOpen(false)
-          onOpenWebApp()
         }}
       />
     </div>

@@ -19,7 +19,11 @@ interface AuthModalProps {
   variant?: 'default' | 'sandal'
 }
 
-const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
+const DEFAULT_GOOGLE_CLIENT_ID =
+  '645488293921-0biqtq3eib5ov27lo8s1o2lbb1299nbi.apps.googleusercontent.com'
+const GOOGLE_CLIENT_ID =
+  import.meta.env.VITE_GOOGLE_CLIENT_ID ||
+  (isWebFallbackMode() ? DEFAULT_GOOGLE_CLIENT_ID : '')
 
 export default function AuthModal({ open, onClose, onAuthenticated, variant = 'default' }: AuthModalProps) {
   const isSandal = variant === 'sandal'
