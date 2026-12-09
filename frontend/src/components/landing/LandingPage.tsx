@@ -21,7 +21,7 @@ export default function LandingPage({ onOpenWebApp }: LandingPageProps) {
   const [authOpen, setAuthOpen] = useState(false)
 
   return (
-    <div className="h-screen w-full overflow-y-auto overflow-x-hidden bg-[#071B16] text-[#F0FDF4] scroll-smooth select-text antialiased">
+    <div className="h-screen w-full overflow-y-auto overflow-x-hidden bg-white text-[#1F1A14] scroll-smooth select-text antialiased">
       <LandingNavbar
         onOpenAuth={() => setAuthOpen(true)}
         onOpenWebApp={onOpenWebApp}

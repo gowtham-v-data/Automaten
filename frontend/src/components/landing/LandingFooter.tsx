@@ -16,18 +16,18 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
   }
 
   return (
-    <footer className="border-t border-[#254638] bg-[#071B16] pt-16 pb-10">
+    <footer className="border-t border-[#E8DDD0] bg-[#FAF5EC] pt-16 pb-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#254638]/70">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E8DDD0]">
           {/* Brand column */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-2.5">
               <CloverLogo size={32} />
-              <span className="text-lg font-bold tracking-wider text-[#F0FDF4]">
+              <span className="text-lg font-bold tracking-wider text-[#1F1A14]">
                 {LANDING_CONFIG.brandName}
               </span>
             </div>
-            <p className="text-sm text-[#A7C4B6] leading-relaxed max-w-sm">
+            <p className="text-sm text-[#5E5448] leading-relaxed max-w-sm">
               Your Browser. Your AI. Your Rules. CLOVER is an agentic desktop browser combining real multi-tab browsing, customizable AI companions, autonomous workflows, and local-first knowledge bases.
             </p>
             <div className="flex items-center gap-3 pt-1">
@@ -36,14 +36,14 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="CLOVER on GitHub"
-                className="p-2.5 rounded-xl bg-[#102A21] border border-[#254638] text-[#A7C4B6] hover:text-[#F0FDF4] hover:border-[#16A36A] transition-colors"
+                className="p-2.5 rounded-xl bg-white border border-[#E8DDD0] text-[#5E5448] hover:text-[#1F1A14] hover:border-[#C49B6C] transition-colors"
               >
                 <Github className="w-4 h-4" />
               </a>
               <a
                 href={`mailto:${LANDING_CONFIG.contactEmail}`}
                 aria-label="Contact CLOVER"
-                className="p-2.5 rounded-xl bg-[#102A21] border border-[#254638] text-[#A7C4B6] hover:text-[#F0FDF4] hover:border-[#16A36A] transition-colors"
+                className="p-2.5 rounded-xl bg-white border border-[#E8DDD0] text-[#5E5448] hover:text-[#1F1A14] hover:border-[#C49B6C] transition-colors"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -52,15 +52,15 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
 
           {/* Product links */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F0FDF4]">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1F1A14]">
               Product
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#A7C4B6]">
+            <ul className="space-y-2.5 text-sm text-[#5E5448]">
               <li>
                 <button
                   type="button"
                   onClick={() => scrollTo('#features')}
-                  className="hover:text-[#A3E635] transition-colors cursor-pointer"
+                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Features
                 </button>
@@ -69,7 +69,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
                 <button
                   type="button"
                   onClick={() => scrollTo('#companions')}
-                  className="hover:text-[#A3E635] transition-colors cursor-pointer"
+                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   AI Companions
                 </button>
@@ -78,7 +78,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
                 <button
                   type="button"
                   onClick={() => scrollTo('#download')}
-                  className="hover:text-[#A3E635] transition-colors cursor-pointer"
+                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Download
                 </button>
@@ -87,7 +87,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
                 <button
                   type="button"
                   onClick={onOpenWebApp}
-                  className="hover:text-[#A3E635] transition-colors cursor-pointer"
+                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Web Workspace
                 </button>
@@ -97,16 +97,16 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
 
           {/* Resources */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F0FDF4]">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1F1A14]">
               Resources
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#A7C4B6]">
+            <ul className="space-y-2.5 text-sm text-[#5E5448]">
               <li>
                 <a
                   href={`${LANDING_CONFIG.githubUrl}#readme`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#A3E635] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#9C7448] transition-colors"
                 >
                   Documentation <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -116,7 +116,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
                   href={LANDING_CONFIG.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-[#A3E635] transition-colors"
+                  className="inline-flex items-center gap-1.5 hover:text-[#9C7448] transition-colors"
                 >
                   GitHub Repository <ExternalLink className="w-3.5 h-3.5" />
                 </a>
@@ -124,7 +124,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
               <li>
                 <a
                   href={`mailto:${LANDING_CONFIG.contactEmail}`}
-                  className="hover:text-[#A3E635] transition-colors"
+                  className="hover:text-[#9C7448] transition-colors"
                 >
                   Contact ({LANDING_CONFIG.contactEmail})
                 </a>
@@ -134,15 +134,15 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
 
           {/* Legal */}
           <div className="md:col-span-2 space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#F0FDF4]">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-[#1F1A14]">
               Legal
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#A7C4B6]">
+            <ul className="space-y-2.5 text-sm text-[#5E5448]">
               <li>
                 <button
                   type="button"
                   onClick={() => setLegalModal('privacy')}
-                  className="hover:text-[#A3E635] transition-colors cursor-pointer"
+                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Privacy Policy
                 </button>
@@ -151,7 +151,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
                 <button
                   type="button"
                   onClick={() => setLegalModal('terms')}
-                  className="hover:text-[#A3E635] transition-colors cursor-pointer"
+                  className="hover:text-[#9C7448] transition-colors cursor-pointer"
                 >
                   Terms of Service
                 </button>
@@ -160,7 +160,7 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A7C4B6]">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#85796B]">
           <p>&copy; {new Date().getFullYear()} CLOVER Agentic Browser. Open-source software.</p>
           <p>Current Desktop Release: {LANDING_CONFIG.version}</p>
         </div>
@@ -169,26 +169,26 @@ export default function LandingFooter({ onOpenWebApp }: LandingFooterProps) {
       {/* Legal Modal */}
       {legalModal && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1A14]/45 backdrop-blur-sm p-4"
           role="dialog"
           aria-modal="true"
           aria-label={legalModal === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
         >
-          <div className="w-full max-w-lg rounded-2xl bg-[#102A21] border border-[#254638] p-6 shadow-2xl">
-            <div className="flex items-center justify-between pb-4 border-b border-[#254638]">
-              <h3 className="text-lg font-bold text-[#F0FDF4]">
+          <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E8DDD0] p-6 shadow-2xl">
+            <div className="flex items-center justify-between pb-4 border-b border-[#E8DDD0]">
+              <h3 className="text-lg font-bold text-[#1F1A14]">
                 {legalModal === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
               </h3>
               <button
                 type="button"
                 onClick={() => setLegalModal(null)}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-[#A7C4B6] hover:text-[#F0FDF4] hover:bg-[#193B2E] cursor-pointer"
+                className="p-1.5 rounded-lg text-[#5E5448] hover:text-[#1F1A14] hover:bg-[#FAF5EC] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="mt-4 space-y-3 text-sm text-[#A7C4B6] leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+            <div className="mt-4 space-y-3 text-sm text-[#5E5448] leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
               {legalModal === 'privacy' ? (
                 <>
                   <p>

@@ -42,14 +42,14 @@ const COMPANIONS = [
 
 export default function LandingCompanions() {
   return (
-    <section id="companions" className="py-20">
+    <section id="companions" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#F0FDF4]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1F1A14]">
               Meet your AI companions.
             </h2>
-            <p className="mt-4 text-[#A7C4B6] text-base">
+            <p className="mt-4 text-[#5E5448] text-base leading-relaxed">
               Create, configure, duplicate, and manage specialized companions — each with custom instructions,
               persistent memory, attached files, and dedicated skills.
             </p>
@@ -61,15 +61,15 @@ export default function LandingCompanions() {
             const Icon = c.icon
             return (
               <Reveal key={c.name}>
-                <div className="h-full p-6 rounded-2xl bg-[#102A21] border border-[#254638] hover:border-[#A3E635]/60 transition-all flex flex-col justify-between gap-4">
+                <div className="h-full p-6 rounded-2xl bg-white border border-[#E8DDD0] hover:border-[#C49B6C] hover:-translate-y-0.5 hover:shadow-[0_14px_36px_-14px_rgba(156,116,72,0.2)] transition-all duration-500 ease-out flex flex-col justify-between gap-4">
                   <div>
-                    <div className="w-10 h-10 rounded-xl bg-[#193B2E] border border-[#254638] flex items-center justify-center text-[#16A36A] mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF5EC] border border-[#E3D4BF] flex items-center justify-center text-[#9C7448] mb-4">
                       <Icon size={20} />
                     </div>
-                    <h3 className="text-base font-semibold text-[#F0FDF4]">{c.name}</h3>
-                    <p className="mt-2 text-sm text-[#A7C4B6] leading-relaxed">{c.desc}</p>
+                    <h3 className="text-base font-semibold text-[#1F1A14]">{c.name}</h3>
+                    <p className="mt-2 text-sm text-[#5E5448] leading-relaxed">{c.desc}</p>
                   </div>
-                  <div className="p-3 rounded-xl bg-[#071B16] border border-[#254638] text-xs text-[#A3E635]">
+                  <div className="p-3 rounded-xl bg-[#FAF5EC] border border-[#E8DDD0] text-xs font-medium text-[#7A5934]">
                     {c.task}
                   </div>
                 </div>

@@ -12,14 +12,14 @@ const AGENTS = [
 
 export default function LandingMultiAgent() {
   return (
-    <section className="py-20">
+    <section className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#F0FDF4]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#1F1A14]">
               One goal. Multiple intelligent agents.
             </h2>
-            <p className="mt-4 text-[#A7C4B6] text-base">
+            <p className="mt-4 text-[#5E5448] text-base leading-relaxed">
               CLOVER’s LangGraph orchestrator splits complex goals across specialized agents that execute
               concurrently, exchange A2A messages, and spawn background subtasks.
             </p>
@@ -28,21 +28,21 @@ export default function LandingMultiAgent() {
 
         {/* Visual Collaboration Diagram */}
         <Reveal className="mt-12">
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#0B241B] border border-[#254638] space-y-6">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] space-y-6">
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs">
-              <span className="px-3.5 py-2 rounded-xl bg-[#193B2E] border border-[#16A36A] text-[#F0FDF4] font-semibold">
+              <span className="px-3.5 py-2 rounded-xl bg-white border border-[#C49B6C] text-[#1F1A14] font-semibold">
                 1. Goal Input
               </span>
-              <ArrowRight size={15} className="text-[#A3E635]" />
-              <span className="px-3.5 py-2 rounded-xl bg-[#102A21] border border-[#254638] text-[#A3E635] font-semibold">
+              <ArrowRight size={15} className="text-[#9C7448]" />
+              <span className="px-3.5 py-2 rounded-xl bg-white border border-[#E8DDD0] text-[#7A5934] font-semibold">
                 2. Planner DAG
               </span>
-              <ArrowRight size={15} className="text-[#A3E635]" />
-              <span className="px-3.5 py-2 rounded-xl bg-[#102A21] border border-[#254638] text-[#F0FDF4] font-semibold">
+              <ArrowRight size={15} className="text-[#9C7448]" />
+              <span className="px-3.5 py-2 rounded-xl bg-white border border-[#E8DDD0] text-[#1F1A14] font-semibold">
                 3. Concurrent Execution &amp; A2A
               </span>
-              <ArrowRight size={15} className="text-[#A3E635]" />
-              <span className="px-3.5 py-2 rounded-xl bg-[#16A36A] text-[#F0FDF4] font-semibold">
+              <ArrowRight size={15} className="text-[#9C7448]" />
+              <span className="px-3.5 py-2 rounded-xl bg-[#9C7448] text-white font-semibold">
                 4. Verified Report
               </span>
             </div>
@@ -53,14 +53,14 @@ export default function LandingMultiAgent() {
                 return (
                   <div
                     key={a.name}
-                    className="p-4 rounded-xl bg-[#102A21] border border-[#254638] hover:border-[#A3E635]/50 transition-all flex items-start gap-3"
+                    className="p-4 rounded-xl bg-white border border-[#E8DDD0] hover:border-[#C49B6C] hover:shadow-sm transition-all duration-300 flex items-start gap-3"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-[#193B2E] flex items-center justify-center text-[#A3E635] shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-[#FAF5EC] border border-[#E3D4BF] flex items-center justify-center text-[#9C7448] shrink-0">
                       <Icon size={18} />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-[#F0FDF4]">{a.name}</div>
-                      <div className="text-xs text-[#A7C4B6] mt-0.5">{a.role}</div>
+                      <div className="text-sm font-semibold text-[#1F1A14]">{a.name}</div>
+                      <div className="text-xs text-[#5E5448] mt-0.5">{a.role}</div>
                     </div>
                   </div>
                 )

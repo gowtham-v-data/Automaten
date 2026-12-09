@@ -58,18 +58,21 @@ export default function LandingFaq() {
   }
 
   return (
-    <section id="faq" className="relative py-24 sm:py-32 border-t border-[#254638]/60 bg-[#0B241B]/45">
+    <section
+      id="faq"
+      className="relative py-24 sm:py-32 border-t border-[#E8DDD0] bg-gradient-to-b from-white via-[#FAF5EC] to-white"
+    >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="text-center">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102A21] border border-[#254638] text-xs font-medium text-[#A3E635]">
-              <HelpCircle className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF5EC] border border-[#E3D4BF] text-xs font-medium text-[#7A5934]">
+              <HelpCircle className="w-3.5 h-3.5 text-[#9C7448]" />
               Frequently Asked Questions
             </span>
-            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-[#F0FDF4]">
+            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-[#1F1A14]">
               Everything you need to know
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#A7C4B6]">
+            <p className="mt-4 text-base sm:text-lg text-[#5E5448]">
               Clear answers about CLOVER&apos;s capabilities, supported platforms, models, and security model.
             </p>
           </div>
@@ -83,10 +86,10 @@ export default function LandingFaq() {
             return (
               <Reveal key={item.question}>
                 <div
-                  className={`rounded-2xl border transition-colors ${
+                  className={`rounded-2xl border transition-all duration-300 ${
                     isOpen
-                      ? 'bg-[#102A21] border-[#16A36A]/60'
-                      : 'bg-[#102A21]/70 border-[#254638] hover:border-[#16A36A]/40'
+                      ? 'bg-white border-[#C49B6C] shadow-sm'
+                      : 'bg-white/80 border-[#E8DDD0] hover:border-[#C49B6C]/70'
                   }`}
                 >
                   <h3>
@@ -96,13 +99,13 @@ export default function LandingFaq() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => toggle(idx)}
-                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A3E635] rounded-2xl"
+                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#9C7448] rounded-2xl"
                     >
-                      <span className="text-base sm:text-lg font-semibold text-[#F0FDF4]">
+                      <span className="text-base sm:text-lg font-semibold text-[#1F1A14]">
                         {item.question}
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#A3E635] shrink-0 transition-transform duration-200 ${
+                        className={`w-5 h-5 text-[#9C7448] shrink-0 transition-transform duration-300 ${
                           isOpen ? 'rotate-180' : ''
                         }`}
                       />
@@ -113,7 +116,7 @@ export default function LandingFaq() {
                     role="region"
                     aria-labelledby={buttonId}
                     hidden={!isOpen}
-                    className="px-6 pb-5 text-sm sm:text-base text-[#A7C4B6] leading-relaxed"
+                    className="px-6 pb-5 text-sm sm:text-base text-[#5E5448] leading-relaxed"
                   >
                     {item.answer}
                   </div>

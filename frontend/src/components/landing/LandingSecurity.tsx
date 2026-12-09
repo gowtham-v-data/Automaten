@@ -49,18 +49,21 @@ const SECURITY_CONTROLS = [
 
 export default function LandingSecurity() {
   return (
-    <section id="security" className="relative py-24 sm:py-32 border-t border-[#254638]/60 bg-[#0B241B]/45">
+    <section
+      id="security"
+      className="relative py-24 sm:py-32 border-t border-[#E8DDD0] bg-gradient-to-b from-white via-[#FAF5EC] to-white"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-3xl mx-auto text-center">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#102A21] border border-[#254638] text-xs font-medium text-[#A3E635]">
-              <ShieldCheck className="w-3.5 h-3.5" />
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FAF5EC] border border-[#E3D4BF] text-xs font-medium text-[#7A5934]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#9C7448]" />
               Security &amp; Privacy Architecture
             </span>
-            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-[#F0FDF4]">
+            <h2 className="mt-4 text-3xl sm:text-5xl font-bold tracking-tight text-[#1F1A14]">
               Powerful AI. You stay in control.
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-[#A7C4B6] leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-[#5E5448] leading-relaxed">
               CLOVER is built around explicit user consent, transparent execution traces, and strict separation between browsing, credentials, and AI actions.
             </p>
           </div>
@@ -76,16 +79,16 @@ export default function LandingSecurity() {
                 className={isLast ? 'sm:col-span-2 lg:col-span-3' : ''}
               >
                 <div
-                  className={`h-full p-6 rounded-2xl bg-[#102A21]/90 border border-[#254638] hover:border-[#16A36A]/70 transition-all duration-300 ${
+                  className={`h-full p-6 rounded-2xl bg-white border border-[#E8DDD0] hover:border-[#C49B6C] hover:shadow-[0_14px_36px_-14px_rgba(156,116,72,0.18)] transition-all duration-500 ${
                     isLast ? 'lg:flex lg:items-center lg:gap-6' : ''
                   }`}
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#193B2E] border border-[#254638] flex items-center justify-center text-[#A3E635] shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[#FAF5EC] border border-[#E3D4BF] flex items-center justify-center text-[#9C7448] shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className={isLast ? 'mt-4 lg:mt-0' : 'mt-4'}>
-                    <h3 className="text-lg font-semibold text-[#F0FDF4]">{item.title}</h3>
-                    <p className="mt-2 text-sm text-[#A7C4B6] leading-relaxed">{item.desc}</p>
+                    <h3 className="text-lg font-semibold text-[#1F1A14]">{item.title}</h3>
+                    <p className="mt-2 text-sm text-[#5E5448] leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               </Reveal>
@@ -94,9 +97,9 @@ export default function LandingSecurity() {
         </div>
 
         <Reveal>
-          <div className="mt-10 rounded-2xl bg-[#071B16] border border-[#254638] px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#A7C4B6]">
+          <div className="mt-10 rounded-2xl bg-[#FAF5EC] border border-[#E8DDD0] px-6 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#5E5448]">
             <span>
-              <strong className="text-[#F0FDF4]">Honest architecture note:</strong> When using cloud LLM providers (OpenAI, Gemini, Claude, Groq), prompts and retrieved context are sent to the provider you configure. For fully local inference, pair CLOVER with <strong className="text-[#A3E635]">Ollama</strong>.
+              <strong className="text-[#1F1A14]">Honest architecture note:</strong> When using cloud LLM providers (OpenAI, Gemini, Claude, Groq), prompts and retrieved context are sent to the provider you configure. For fully local inference, pair CLOVER with <strong className="text-[#9C7448]">Ollama</strong>.
             </span>
           </div>
         </Reveal>
