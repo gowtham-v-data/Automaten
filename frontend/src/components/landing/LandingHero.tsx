@@ -40,14 +40,6 @@ export default function LandingHero({ onOpenWebApp }: LandingHeroProps) {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Badge */}
-        <div className="flex justify-center mb-6">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#FAF5EC] border border-[#E3D4BF] text-[#7A5934] shadow-sm">
-            <Sparkles size={13} className="text-[#9C7448]" />
-            Agentic Browser Workspace • {LANDING_CONFIG.version}
-          </span>
-        </div>
-
         {/* Headline */}
         <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-center text-[#1F1A14] max-w-4xl mx-auto leading-[1.08]">
           Your Browser. Your AI.{' '}
