@@ -266,7 +266,7 @@ export default function SettingsPage() {
             Choose Bookmarks File...
           </button>
         </div>
-        {importMsg && <div className="text-xs text-emerald-400 mt-1.5">{importMsg}</div>}
+        {importMsg && <div className="text-xs text-orbit-400 mt-1.5">{importMsg}</div>}
       </SettingsSection>
     </div>
   )

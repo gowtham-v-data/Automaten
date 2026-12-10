@@ -266,7 +266,7 @@ export default function LibraryPanel() {
                     onClick={() => toggleTask(p.id, t)}
                     className="w-full flex items-center gap-1.5 text-left hover:bg-chrome-hover p-1 rounded"
                   >
-                    {t.status === 'done' ? <CheckSquare size={12} className="text-emerald-400" /> : <Square size={12} />}
+                    {t.status === 'done' ? <CheckSquare size={12} className="text-orbit-400" /> : <Square size={12} />}
                     <span className={t.status === 'done' ? 'line-through text-chrome-text-secondary' : ''}>{t.title}</span>
                   </button>
                 ))}

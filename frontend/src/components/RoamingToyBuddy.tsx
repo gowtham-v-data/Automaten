@@ -200,7 +200,7 @@ export default function RoamingToyBuddy() {
       <button
         type="button"
         onClick={() => setHidden(false)}
-        className="fixed bottom-3 right-3 z-30 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-md text-xs text-emerald-700 hover:bg-emerald-50 font-medium"
+        className="fixed bottom-3 right-3 z-30 px-3 py-1 rounded-full bg-white/95 border border-slate-200 shadow-md text-xs text-orbit-700 hover:bg-orbit-100 font-medium"
       >
         Wake Toy Buddy
       </button>

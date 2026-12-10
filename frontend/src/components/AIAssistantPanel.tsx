@@ -93,7 +93,7 @@ export default function AIAssistantPanel() {
       </div>
 
       {/* Interactive Clover Buddy Toy */}
-      <div className="px-3 py-2 border-b border-chrome-border bg-gradient-to-r from-emerald-50/70 via-white to-sky-50/60 transition-all duration-300">
+      <div className="px-3 py-2 border-b border-chrome-border bg-gradient-to-r from-orbit-100/70 via-white to-sky-50/60 transition-all duration-300">
         <CloverBuddy mood={buddyMood} size={44} />
       </div>
 

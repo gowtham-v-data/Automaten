@@ -88,7 +88,7 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
       {/* Top Bar */}
       <div className="h-9 px-2 sm:px-3 flex items-center justify-between bg-chrome-surface border-b border-chrome-border text-xs gap-2 shrink-0">
         <div className="flex items-center gap-1.5 min-w-0">
-          <Globe size={13} className="text-emerald-600 shrink-0" />
+          <Globe size={13} className="text-orbit-600 shrink-0" />
           <span className="truncate text-chrome-text-secondary">{data?.title || url}</span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
@@ -142,7 +142,7 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
         <div className="flex-1 overflow-y-auto p-6 max-w-4xl mx-auto w-full space-y-5">
           {loading ? (
             <div className="flex items-center gap-2 text-sm text-chrome-text-secondary py-12 justify-center">
-              <Loader2 size={16} className="animate-spin text-emerald-400" />
+              <Loader2 size={16} className="animate-spin text-orbit-400" />
               Loading {url}...
             </div>
           ) : error ? (
@@ -156,7 +156,7 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
             <>
               <div className="space-y-1 border-b border-chrome-border pb-3">
                 <h1 className="text-xl font-semibold text-chrome-text">{data.title}</h1>
-                <div className="text-xs text-emerald-400 break-all">{data.final_url}</div>
+                <div className="text-xs text-orbit-400 break-all">{data.final_url}</div>
                 {data.meta_description && (
                   <p className="text-xs text-chrome-text-secondary pt-1">{data.meta_description}</p>
                 )}
@@ -212,7 +212,7 @@ export default function WebReaderView({ url, title }: { url: string; title: stri
                       <button
                         key={i}
                         onClick={() => openLink(l.url)}
-                        className="text-left p-2.5 rounded border border-chrome-border bg-chrome-surface hover:border-emerald-500/50 hover:bg-chrome-hover transition-colors"
+                        className="text-left p-2.5 rounded border border-chrome-border bg-chrome-surface hover:border-orbit-500/50 hover:bg-chrome-hover transition-colors"
                       >
                         <div className="text-xs font-medium text-orbit-300 truncate">{l.title}</div>
                         <div className="text-[10px] text-chrome-text-secondary truncate">{l.url}</div>

@@ -18,8 +18,8 @@ export default function TitleBar() {
     <div className="h-8 flex items-center bg-chrome-bg drag-region select-none shrink-0">
       {/* App logo */}
       <div className="flex items-center gap-2 px-3 no-drag">
-        <CloverLogo size={18} />
-        <AutomatenWordmark height={12} />
+        <CloverLogo size={18} variant="calm" />
+        <AutomatenWordmark height={12} variant="calm" />
       </div>
 
       {/* Spacer */}

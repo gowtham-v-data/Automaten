@@ -115,7 +115,7 @@ export default function CompanionsPanel() {
             <div
               key={c.id}
               className={clsx(
-                'bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-200',
+                'bg-white border border-slate-200 rounded-xl p-3 space-y-2 shadow-sm hover:shadow-md hover:border-orbit-300 transition-all duration-200',
                 c.is_archived && 'opacity-60'
               )}
             >
@@ -132,7 +132,7 @@ export default function CompanionsPanel() {
               <div className="flex items-center justify-between pt-1.5 border-t border-slate-100">
                 <button
                   onClick={() => openChat(c)}
-                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium shadow-sm transition-all duration-200"
+                  className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orbit-600 hover:bg-orbit-700 text-white text-xs font-medium shadow-sm transition-all duration-200"
                 >
                   <MessageSquare size={12} /> Chat
                 </button>

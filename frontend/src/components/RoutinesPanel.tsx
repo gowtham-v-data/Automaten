@@ -257,7 +257,7 @@ export default function RoutinesPanel() {
           placeholder="Optional email subject filter (e.g. invoice)"
           className="w-full px-2 py-1 rounded bg-chrome-bg border border-chrome-border text-[11px] outline-none"
         />
-        {triggerMsg && <div className="text-[11px] text-emerald-400">{triggerMsg}</div>}
+        {triggerMsg && <div className="text-[11px] text-orbit-400">{triggerMsg}</div>}
       </div>
 
       {/* Routines List */}
@@ -275,7 +275,7 @@ export default function RoutinesPanel() {
                 <button
                   onClick={() => toggleEnabled(r)}
                   className={`px-1.5 py-0.5 rounded text-[10px] ${
-                    r.enabled ? 'bg-emerald-600/30 text-emerald-300' : 'bg-zinc-700 text-zinc-400'
+                    r.enabled ? 'bg-orbit-600/30 text-orbit-300' : 'bg-zinc-700 text-zinc-400'
                   }`}
                 >
                   {r.enabled ? 'ON' : 'OFF'}
@@ -304,7 +304,7 @@ export default function RoutinesPanel() {
               {r.last_status && (
                 <span className="flex items-center gap-1">
                   {r.last_status === 'completed' ? (
-                    <CheckCircle2 size={11} className="text-emerald-400" />
+                    <CheckCircle2 size={11} className="text-orbit-400" />
                   ) : (
                     <XCircle size={11} className="text-red-400" />
                   )}
