@@ -57,7 +57,7 @@ export default function NewTabPage() {
         {isWebFallbackMode() && (
           <div className="mt-3 flex justify-center">
             <a
-              href="https://github.com/gowtham-v-data/Clover/releases/latest"
+              href="https://github.com/gowtham-v-data/Automaten/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#B7D9C1]/40 border border-[#D6D3C8] text-[#0F5132] hover:bg-[#B7D9C1]/70 text-xs font-medium transition-colors shadow-sm"

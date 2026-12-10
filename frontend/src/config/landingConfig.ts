@@ -13,8 +13,8 @@ export const LANDING_CONFIG = {
   brandName: 'AUTOMATEN',
   tagline: 'Your Browser. Your AI. Your Rules.',
   version: 'v0.1.14',
-  githubUrl: 'https://github.com/gowtham-v-data/Clover',
-  releasesUrl: 'https://github.com/gowtham-v-data/Clover/releases/latest',
+  githubUrl: 'https://github.com/gowtham-v-data/Automaten',
+  releasesUrl: 'https://github.com/gowtham-v-data/Automaten/releases/latest',
   contactEmail: 'support@automaten.app',
   platforms: [
     {
@@ -23,7 +23,7 @@ export const LANDING_CONFIG = {
       available: true,
       version: 'v0.1.14 (0.1.5)',
       requirements: 'Windows 10 / 11 (64-bit) • 4 GB RAM • 300 MB free space',
-      downloadUrl: 'https://github.com/gowtham-v-data/Clover/releases/download/v0.1.14/Automaten.Setup.0.1.5.exe',
+      downloadUrl: 'https://github.com/gowtham-v-data/Automaten/releases/download/v0.1.14/Automaten.Setup.0.1.5.exe',
       fileName: 'Automaten.Setup.0.1.5.exe',
       note: 'Includes full Chromium tabs, local coding sandbox, and desktop automation.',
     },
