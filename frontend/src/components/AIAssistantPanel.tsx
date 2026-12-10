@@ -395,7 +395,7 @@ function TasksTab() {
           <div className="flex gap-2">
             <button
               onClick={() => approvePendingAction(true)}
-              className="px-3 py-1 rounded bg-green-600 hover:bg-green-700 text-white text-xs"
+              className="px-3 py-1 rounded bg-orbit-600 hover:bg-orbit-700 text-white text-xs"
             >
               Approve
             </button>
@@ -457,7 +457,7 @@ function TasksTab() {
             )}
 
             {activeTask.summary && (
-              <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-3 space-y-1">
+              <div className="bg-orbit-500/10 border border-orbit-500/30 rounded-lg p-3 space-y-1">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-green-300">
                   <CheckCircle2 size={14} />
                   Result
@@ -523,7 +523,7 @@ function HealingTab() {
                   className={clsx(
                     'text-[10px] px-1.5 py-0.5 rounded capitalize',
                     ev.recovery_status === 'succeeded'
-                      ? 'bg-green-500/20 text-green-300'
+                      ? 'bg-orbit-500/20 text-green-300'
                       : 'bg-red-500/20 text-red-300'
                   )}
                 >

@@ -44,15 +44,15 @@ export default function NewTabPage() {
   )
 
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#FAF9F4] p-4 sm:p-8 overflow-y-auto font-sans">
+    <div className="absolute inset-0 flex flex-col items-center justify-center bg-white p-4 sm:p-8 overflow-y-auto font-sans">
       {/* Logo */}
       <div className="mb-6 sm:mb-10 text-center">
         <div className="inline-flex items-center justify-center gap-3">
-          <CloverLogo size={40} variant="calm" />
-          <AutomatenWordmark height={26} variant="calm" />
+          <CloverLogo size={40} />
+          <AutomatenWordmark height={26} />
         </div>
-        <p className="text-xs sm:text-sm text-[#5A6760] text-center mt-2">
-          A Softer, Intelligent Browser Space
+        <p className="text-xs sm:text-sm text-[#6B5E50] text-center mt-2">
+          AI-Powered Agentic Browser
         </p>
         {isWebFallbackMode() && (
           <div className="mt-3 flex justify-center">
@@ -60,7 +60,7 @@ export default function NewTabPage() {
               href="https://github.com/gowtham-v-data/Automaten/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#B7D9C1]/40 border border-[#D6D3C8] text-[#0F5132] hover:bg-[#B7D9C1]/70 text-xs font-medium transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF5EC] border border-[#E5DACB] text-[#856038] hover:bg-[#F2EAE0] text-xs font-medium transition-colors shadow-sm"
             >
               <Download size={13} />
               Download Automaten Desktop (.exe)
@@ -71,14 +71,14 @@ export default function NewTabPage() {
 
       {/* Search bar */}
       <form onSubmit={handleSearch} className="w-full max-w-[580px] mb-8 sm:mb-10">
-        <div className="flex items-center h-11 bg-white rounded-full px-4 gap-3 border border-[#D6D3C8] hover:border-[#0F5132]/60 focus-within:border-[#0F5132] focus-within:ring-2 focus-within:ring-[#B7D9C1]/60 transition-all shadow-sm">
-          <Search size={18} className="text-[#5A6760] shrink-0" />
+        <div className="flex items-center h-11 bg-white rounded-full px-4 gap-3 border border-[#E5DACB] hover:border-[#C49B6C] focus-within:border-[#9C7448] focus-within:ring-2 focus-within:ring-[#EFE3D0] transition-all shadow-sm">
+          <Search size={18} className="text-[#6B5E50] shrink-0" />
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search the web or enter a URL"
-            className="flex-1 bg-transparent text-sm text-[#0F241A] outline-none placeholder:text-[#5A6760]/70 min-w-0"
+            className="flex-1 bg-transparent text-sm text-[#1F1A14] outline-none placeholder:text-[#6B5E50]/70 min-w-0"
             autoFocus
             spellCheck={false}
           />
@@ -111,7 +111,7 @@ export default function NewTabPage() {
 
       {/* Footer */}
       <div className="mt-8 sm:absolute sm:bottom-4">
-        <span className="text-xs text-[#5A6760]">Automaten v0.1.5</span>
+        <span className="text-xs text-[#6B5E50]">Automaten v0.1.15</span>
       </div>
     </div>
   )

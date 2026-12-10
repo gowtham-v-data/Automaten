@@ -283,7 +283,7 @@ export default function ResearchPanel() {
             </button>
 
             {backupMsg && (
-              <div className="flex items-start gap-2 bg-green-500/10 border border-green-500/30 rounded p-2.5 text-[11px] text-green-300 break-all">
+              <div className="flex items-start gap-2 bg-orbit-500/10 border border-orbit-500/30 rounded p-2.5 text-[11px] text-green-300 break-all">
                 <CheckCircle2 size={13} className="shrink-0 mt-0.5" />
                 <span>{backupMsg}</span>
               </div>

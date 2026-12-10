@@ -44,7 +44,7 @@ export default function MarkdownContent({ content }: MarkdownContentProps) {
                     {block.headers.map((h, hIdx) => (
                       <th
                         key={hIdx}
-                        className="px-2.5 py-1.5 font-semibold text-emerald-800 border-b border-slate-200 whitespace-nowrap"
+                        className="px-2.5 py-1.5 font-semibold text-orbit-800 border-b border-slate-200 whitespace-nowrap"
                       >
                         {renderInline(h)}
                       </th>
@@ -231,7 +231,7 @@ function renderInline(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={match.index}
-          className="px-1.5 py-0.5 rounded bg-orbit-100 border border-orbit-200 text-emerald-800 font-mono text-[11px]"
+          className="px-1.5 py-0.5 rounded bg-orbit-100 border border-orbit-200 text-orbit-800 font-mono text-[11px]"
         >
           {token.slice(1, -1)}
         </code>

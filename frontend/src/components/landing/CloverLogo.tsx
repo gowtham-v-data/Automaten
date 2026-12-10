@@ -6,8 +6,8 @@ export function AutomatenWordmark({
   variant?: 'sandal' | 'calm'
 }) {
   const width = Math.round(height * 6.4)
-  const primary = variant === 'calm' ? '#0F5132' : '#9C7448'
-  const accent = variant === 'calm' ? '#B7D9C1' : '#5E6E64'
+  const primary = '#9C7448'
+  const accent = '#5E5448'
 
   return (
     <svg
@@ -51,10 +51,10 @@ export default function CloverLogo({
   size?: number
   variant?: 'sandal' | 'calm'
 }) {
-  const bg = variant === 'calm' ? '#FAF9F4' : '#FAF5EC'
-  const border = variant === 'calm' ? '#D6D3C8' : '#C49B6C'
-  const primary = variant === 'calm' ? '#0F5132' : '#9C7448'
-  const accent = variant === 'calm' ? '#B7D9C1' : '#5E6E64'
+  const bg = '#FAF5EC'
+  const border = '#C49B6C'
+  const primary = '#9C7448'
+  const accent = '#5E5448'
 
   return (
     <svg

@@ -268,7 +268,7 @@ export default function CodingPanel() {
           <button
             onClick={() => handleRun('python')}
             disabled={running}
-            className="flex items-center gap-1 px-2.5 py-1 rounded bg-green-600/20 hover:bg-green-600/30 border border-green-500/30 text-green-300 text-xs disabled:opacity-50"
+            className="flex items-center gap-1 px-2.5 py-1 rounded bg-orbit-600/20 hover:bg-orbit-600/30 border border-orbit-500/30 text-green-300 text-xs disabled:opacity-50"
           >
             {running ? <Loader2 size={12} className="animate-spin" /> : <Play size={12} />}
             Run Python
@@ -329,7 +329,7 @@ export default function CodingPanel() {
                 className={clsx(
                   'px-1.5 py-0.5 rounded',
                   runOutput.exit_code === 0
-                    ? 'bg-green-500/20 text-green-300'
+                    ? 'bg-orbit-500/20 text-green-300'
                     : 'bg-red-500/20 text-red-300'
                 )}
               >

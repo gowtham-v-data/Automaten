@@ -417,7 +417,7 @@ export default function KnowledgeBasePanel() {
                         'text-[10px] px-1.5 py-0.5 rounded shrink-0',
                         log.abstained
                           ? 'bg-amber-500/20 text-amber-300'
-                          : 'bg-green-500/20 text-green-300'
+                          : 'bg-orbit-500/20 text-green-300'
                       )}
                     >
                       {log.abstained ? 'abstained' : `score ${log.top_score.toFixed(2)}`}

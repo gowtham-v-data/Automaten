@@ -224,7 +224,7 @@ export default function MarketplaceCollabPanel() {
         )}
 
         {notice && (
-          <div className="flex items-start gap-2 bg-green-500/10 border border-green-500/30 rounded-lg p-2.5 text-xs text-green-300">
+          <div className="flex items-start gap-2 bg-orbit-500/10 border border-orbit-500/30 rounded-lg p-2.5 text-xs text-green-300">
             <CheckCircle2 size={14} className="shrink-0 mt-0.5" />
             <span>{notice}</span>
           </div>
@@ -298,7 +298,7 @@ export default function MarketplaceCollabPanel() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="font-semibold text-chrome-text truncate">{agent.name}</p>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-green-500/15 text-green-300 flex items-center gap-0.5 shrink-0">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-orbit-500/15 text-green-300 flex items-center gap-0.5 shrink-0">
                         <ShieldCheck size={10} /> {agent.security_status}
                       </span>
                     </div>

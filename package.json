@@ -1,6 +1,6 @@
 {
   "name": "automaten-browser",
-  "version": "0.1.5",
+  "version": "0.1.15",
   "author": "Gowtham",
   "description": "Automaten - AI-powered desktop browser with autonomous agent capabilities",
   "main": "./out/main/index.js",

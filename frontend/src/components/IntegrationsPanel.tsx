@@ -220,7 +220,7 @@ export default function IntegrationsPanel() {
                   const conn = connections.find((c) => c.id === pendingApproval.connId)
                   if (conn) runAction(conn, true, pendingApproval.params)
                 }}
-                className="px-3 py-1 rounded bg-green-600 hover:bg-green-700 text-white text-xs"
+                className="px-3 py-1 rounded bg-orbit-600 hover:bg-orbit-700 text-white text-xs"
               >
                 Approve &amp; Execute
               </button>
@@ -235,7 +235,7 @@ export default function IntegrationsPanel() {
         )}
 
         {actionOutput && (
-          <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-2.5 space-y-1">
+          <div className="bg-orbit-500/10 border border-orbit-500/30 rounded-lg p-2.5 space-y-1">
             <div className="flex items-center justify-between text-xs font-medium text-green-300">
               <span className="flex items-center gap-1">
                 <CheckCircle2 size={13} /> Action Result
@@ -408,7 +408,7 @@ export default function IntegrationsPanel() {
                       className={clsx(
                         'text-[10px] px-1.5 py-0.5 rounded',
                         ev.status === 'succeeded'
-                          ? 'bg-green-500/20 text-green-300'
+                          ? 'bg-orbit-500/20 text-green-300'
                           : ev.status === 'awaiting_approval'
                             ? 'bg-amber-500/20 text-amber-300'
                             : 'bg-red-500/20 text-red-300'

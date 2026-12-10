@@ -24,7 +24,24 @@ import RoamingToyBuddy from '@/components/RoamingToyBuddy'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 import { API_BASE } from '@/lib/api'
 
-const CURRENT_APP_VERSION = 'v0.1.5'
+const CURRENT_APP_VERSION = 'v0.1.15'
+
+function isNewerVersion(latestTag: string, currentTag: string): boolean {
+  const parse = (v: string) =>
+    v
+      .replace(/^v/i, '')
+      .split('.')
+      .map((n) => parseInt(n, 10) || 0)
+  const a = parse(latestTag)
+  const b = parse(currentTag)
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    const av = a[i] || 0
+    const bv = b[i] || 0
+    if (av > bv) return true
+    if (av < bv) return false
+  }
+  return false
+}
 
 export default function App() {
   const contentRef = useRef<HTMLDivElement>(null)
@@ -67,10 +84,10 @@ export default function App() {
         })
         .catch(() => {})
     }
-    fetch('https://api.github.com/repos/gowtham-v-data/Clover/releases/latest')
+    fetch('https://api.github.com/repos/gowtham-v-data/Automaten/releases/latest')
       .then((r) => (r.ok ? r.json() : null))
       .then((rel) => {
-        if (rel?.tag_name && rel.tag_name !== CURRENT_APP_VERSION) {
+        if (rel?.tag_name && isNewerVersion(rel.tag_name, CURRENT_APP_VERSION)) {
           setUpdateInfo({ version: rel.tag_name, url: rel.html_url })
         }
       })
@@ -141,11 +158,11 @@ export default function App() {
     <div className="h-screen flex flex-col bg-chrome-bg text-chrome-text overflow-hidden">
       <TitleBar />
       {updateInfo && (
-        <div className="px-3 py-1.5 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between text-xs text-emerald-800 shrink-0">
+        <div className="px-3 py-1.5 bg-[#FAF5EC] border-b border-[#E5DACB] flex items-center justify-between text-xs text-[#6B4C2B] shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <Bell size={13} className="text-emerald-600 shrink-0" />
+            <Bell size={13} className="text-[#9C7448] shrink-0" />
             <span className="truncate">
-              <strong>Clover {updateInfo.version}</strong> is available!
+              <strong>Automaten {updateInfo.version}</strong> is available!
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -153,11 +170,11 @@ export default function App() {
               href={updateInfo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-2 py-0.5 rounded bg-emerald-600 text-white hover:bg-emerald-700 font-medium"
+              className="px-2.5 py-0.5 rounded bg-[#9C7448] text-white hover:bg-[#856038] font-medium transition-colors"
             >
               Update
             </a>
-            <button onClick={() => setUpdateInfo(null)} className="p-0.5 hover:bg-emerald-100 rounded">
+            <button onClick={() => setUpdateInfo(null)} className="p-0.5 hover:bg-[#EFE3D0] rounded">
               <X size={13} />
             </button>
           </div>
@@ -175,12 +192,12 @@ export default function App() {
         <div className="flex items-center gap-1.5 no-drag shrink-0 relative">
           <button
             onClick={() => togglePanel('ai')}
-            title="Clover AI Assistant (Ctrl+Shift+A)"
+            title="Automaten AI Assistant (Ctrl+Shift+A)"
             className={clsx(
               'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'ai'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
+                ? 'bg-[#9C7448] text-white shadow-sm'
+                : 'bg-[#FAF5EC] hover:bg-[#F2EAE0] text-[#856038] border border-[#E5DACB]'
             )}
           >
             <Sparkles size={13} />
@@ -192,8 +209,8 @@ export default function App() {
             className={clsx(
               'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'companions'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'hover:bg-slate-100 text-slate-600'
+                ? 'bg-[#9C7448] text-white shadow-sm'
+                : 'hover:bg-[#FAF5EC] text-[#6B5E50]'
             )}
           >
             <Bot size={13} />
@@ -205,8 +222,8 @@ export default function App() {
             className={clsx(
               'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'routines'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'hover:bg-slate-100 text-slate-600'
+                ? 'bg-[#9C7448] text-white shadow-sm'
+                : 'hover:bg-[#FAF5EC] text-[#6B5E50]'
             )}
           >
             <Clock size={13} />
@@ -218,8 +235,8 @@ export default function App() {
             className={clsx(
               'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200',
               isSidebarOpen && sidebarPanel === 'library'
-                ? 'bg-emerald-600 text-white shadow-sm'
-                : 'hover:bg-slate-100 text-slate-600'
+                ? 'bg-[#9C7448] text-white shadow-sm'
+                : 'hover:bg-[#FAF5EC] text-[#6B5E50]'
             )}
           >
             <Library size={13} />
@@ -265,7 +282,7 @@ export default function App() {
                       }}
                       className={clsx(
                         'w-full flex items-center gap-2.5 px-3 py-2 text-left hover:bg-chrome-hover transition-colors',
-                        isSidebarOpen && sidebarPanel === item.id && 'bg-emerald-50 text-emerald-700 font-medium'
+                        isSidebarOpen && sidebarPanel === item.id && 'bg-[#FAF5EC] text-[#856038] font-medium'
                       )}
                     >
                       <Icon size={14} className="shrink-0" />

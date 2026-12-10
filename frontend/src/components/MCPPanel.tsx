@@ -294,7 +294,7 @@ export default function MCPPanel() {
         )}
 
         {output && (
-          <div className="bg-green-500/10 border border-green-500/30 rounded-lg p-2.5 space-y-1">
+          <div className="bg-orbit-500/10 border border-orbit-500/30 rounded-lg p-2.5 space-y-1">
             <div className="flex items-center justify-between text-green-300 font-medium">
               <span className="flex items-center gap-1">
                 <CheckCircle2 size={13} /> Result
@@ -354,7 +354,7 @@ export default function MCPPanel() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => runAskMcp(true, pendingMcpApproval.planned_call)}
-                    className="px-3 py-1 rounded bg-green-600 hover:bg-green-700 text-white text-xs"
+                    className="px-3 py-1 rounded bg-orbit-600 hover:bg-orbit-700 text-white text-xs"
                   >
                     Approve &amp; Run
                   </button>
@@ -507,7 +507,7 @@ export default function MCPPanel() {
                           className={clsx(
                             'text-[10px] px-1.5 py-0.5 rounded capitalize',
                             srv.status === 'connected'
-                              ? 'bg-green-500/20 text-green-300'
+                              ? 'bg-orbit-500/20 text-green-300'
                               : srv.status === 'error'
                                 ? 'bg-red-500/20 text-red-300'
                                 : 'bg-chrome-bg text-chrome-text-secondary'
@@ -639,7 +639,7 @@ export default function MCPPanel() {
                       className={clsx(
                         'text-[10px] px-1.5 py-0.5 rounded',
                         l.status === 'succeeded'
-                          ? 'bg-green-500/20 text-green-300'
+                          ? 'bg-orbit-500/20 text-green-300'
                           : 'bg-red-500/20 text-red-300'
                       )}
                     >

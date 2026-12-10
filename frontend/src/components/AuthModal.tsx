@@ -156,16 +156,12 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
       onClick={onClose}
     >
       <div
-        className={`w-full max-w-sm rounded-2xl p-6 space-y-4 transition-all duration-300 ${
-          isSandal
-            ? 'bg-white border border-[#E8DDD0] shadow-[0_24px_60px_-15px_rgba(120,90,56,0.28)] text-[#1F1A14]'
-            : 'bg-[#FAF9F4] border border-[#D6D3C8] shadow-2xl text-[#0F241A]'
-        }`}
+        className="w-full max-w-sm rounded-2xl p-6 space-y-4 transition-all duration-300 bg-white border border-[#E5DACB] shadow-[0_24px_60px_-15px_rgba(120,90,56,0.28)] text-[#1F1A14]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <CloverLogo size={24} variant={isSandal ? 'sandal' : 'calm'} />
+            <CloverLogo size={24} />
             <h2 className="text-base font-semibold">
               {mode === 'login' ? 'Sign in to Automaten' : 'Create Automaten Account'}
             </h2>
@@ -184,9 +180,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
           {mode === 'signup' && (
             <div
               className={`flex items-center gap-2 px-3 h-10 rounded-xl border transition-colors ${
-                isSandal
-                  ? 'border-[#E3D4BF] bg-[#FAF5EC] focus-within:border-[#9C7448]'
-                  : 'border-[#D6D3C8] bg-white focus-within:border-[#0F5132]'
+'border-[#E5DACB] bg-[#FAF5EC] focus-within:border-[#9C7448]'
               }`}
             >
               <User size={15} className={isSandal ? 'text-[#85796B]' : 'text-slate-400'} />
@@ -205,7 +199,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
             className={`flex items-center gap-2 px-3 h-10 rounded-xl border transition-colors ${
               isSandal
                 ? 'border-[#E3D4BF] bg-[#FAF5EC] focus-within:border-[#9C7448]'
-                : 'border-slate-200 bg-slate-50 focus-within:border-emerald-500'
+                : 'border-slate-200 bg-slate-50 focus-within:border-orbit-500'
             }`}
           >
             <Mail size={15} className={isSandal ? 'text-[#85796B]' : 'text-slate-400'} />
@@ -223,7 +217,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
             className={`flex items-center gap-2 px-3 h-10 rounded-xl border transition-colors ${
               isSandal
                 ? 'border-[#E3D4BF] bg-[#FAF5EC] focus-within:border-[#9C7448]'
-                : 'border-slate-200 bg-slate-50 focus-within:border-emerald-500'
+                : 'border-slate-200 bg-slate-50 focus-within:border-orbit-500'
             }`}
           >
             <Lock size={15} className={isSandal ? 'text-[#85796B]' : 'text-slate-400'} />
@@ -248,9 +242,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
             type="submit"
             disabled={loading}
             className={`w-full h-10 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50 transition-all duration-300 cursor-pointer ${
-              isSandal
-                ? 'bg-[#9C7448] hover:bg-[#856038] shadow-sm shadow-[#9C7448]/25'
-                : 'bg-[#0F5132] hover:bg-[#0B3F26]'
+'bg-[#9C7448] hover:bg-[#856038] shadow-sm shadow-[#9C7448]/25'
             }`}
           >
             {loading && <Loader2 size={15} className="animate-spin" />}
@@ -293,13 +285,9 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
               }
               setError('Set VITE_GOOGLE_CLIENT_ID in environment variables to enable 1-click Google Sign-In.')
             }}
-            className={`w-full h-10 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer ${
-              isSandal
-                ? 'border-[#E3D4BF] bg-[#FAF5EC] hover:bg-[#F2E7D8] text-[#1F1A14]'
-                : 'border-[#D6D3C8] bg-white hover:bg-[#F2EFE6] text-[#0F241A]'
-            }`}
+            className="w-full h-10 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer border-[#E5DACB] bg-[#FAF5EC] hover:bg-[#F2EAE0] text-[#1F1A14]"
           >
-            <span className={`font-bold ${isSandal ? 'text-[#9C7448]' : 'text-[#0F5132]'}`}>G</span> Continue with Google
+            <span className="font-bold text-[#9C7448]">G</span> Continue with Google
           </button>
         )}
 
@@ -311,7 +299,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
                 type="button"
                 onClick={() => setMode('signup')}
                 className={`font-semibold hover:underline cursor-pointer ${
-                  isSandal ? 'text-[#9C7448]' : 'text-[#0F5132]'
+'text-[#9C7448]'
                 }`}
               >
                 Sign up
@@ -324,7 +312,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
                 type="button"
                 onClick={() => setMode('login')}
                 className={`font-semibold hover:underline cursor-pointer ${
-                  isSandal ? 'text-[#9C7448]' : 'text-[#0F5132]'
+'text-[#9C7448]'
                 }`}
               >
                 Sign in
