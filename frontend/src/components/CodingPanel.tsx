@@ -44,14 +44,13 @@ export default function CodingPanel() {
       if (!ctx || !ctx.url || ctx.url === 'orbit://newtab') {
         throw new Error('Open a webpage (e.g. W3Schools Python) first.')
       }
-      const res = await fetch(`${API_BASE}/coding/ai`, {
+      const res = await fetch(`${API_BASE}/coding/assist`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          task: 'generate',
+          task_type: 'generate',
           prompt: `Extract or write a clean runnable ${activeFile.endsWith('.html') ? 'HTML' : 'Python'} example from this webpage (${ctx.title} - ${ctx.url}):\n\n${(ctx.textContent || '').slice(0, 4000)}`,
-          code,
-          filename: activeFile,
+          file_path: activeFile,
         }),
       })
       const data = await res.json()
