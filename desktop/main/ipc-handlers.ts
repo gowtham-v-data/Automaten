@@ -228,8 +228,38 @@ export function registerIpcHandlers({
     return browserImporter.importFromFile(targetFile, source)
   })
 
-  // === Desktop Google OAuth via Clover Web Bridge ===
+  // === Desktop Google OAuth (Direct accounts.google.com Flow) ===
   ipcMain.handle(IPC.AUTH_GOOGLE_LOGIN, async () => {
+    const GOOGLE_CLIENT_ID =
+      process.env.VITE_GOOGLE_CLIENT_ID ||
+      '645488293921-0biqtq3eib5ov27lo8s1o2lbb1299nbi.apps.googleusercontent.com'
+    const REDIRECT_URI = 'https://automaten-browser.web.app'
+
+    const exchangeAccessToken = async (accessToken: string) => {
+      const endpoints = [
+        'http://127.0.0.1:8000/api/v1/auth/google',
+        'https://clover-37ii.onrender.com/api/v1/auth/google',
+      ]
+      let lastErr = 'Google authentication failed.'
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ access_token: accessToken }),
+          })
+          const data = (await res.json()) as { user?: unknown; token?: string; detail?: string }
+          if (res.ok && data?.user && data?.token) {
+            return { ok: true, user: data.user, token: data.token }
+          }
+          if (data?.detail) lastErr = data.detail
+        } catch (e) {
+          lastErr = e instanceof Error ? e.message : String(e)
+        }
+      }
+      return { ok: false, error: lastErr }
+    }
+
     return new Promise((resolve) => {
       let settled = false
       const authWin = new ElectronBrowserWindow({
@@ -245,23 +275,32 @@ export function registerIpcHandlers({
         },
       })
 
-      const tryExtract = (urlStr: string) => {
-        if (settled || !urlStr.includes('#clover_auth=')) return
-        try {
-          const hashPart = urlStr.split('#clover_auth=')[1]
-          const parsed = JSON.parse(decodeURIComponent(hashPart))
-          if (parsed?.token && parsed?.user) {
+      const tryExtract = async (urlStr: string) => {
+        if (settled) return
+        if (urlStr.startsWith(REDIRECT_URI) && urlStr.includes('access_token=')) {
+          const hash = urlStr.split('#')[1] || ''
+          const params = new URLSearchParams(hash)
+          const accessToken = params.get('access_token')
+          if (accessToken) {
             settled = true
-            resolve({ ok: true, user: parsed.user, token: parsed.token })
             authWin.close()
+            const result = await exchangeAccessToken(accessToken)
+            resolve(result)
+            return
           }
-        } catch {
-          // ignore malformed hash
+        }
+        if (urlStr.startsWith(REDIRECT_URI) && urlStr.includes('error=')) {
+          const queryOrHash = urlStr.split('#')[1] || urlStr.split('?')[1] || ''
+          const err = new URLSearchParams(queryOrHash).get('error') || 'Google sign-in failed.'
+          settled = true
+          authWin.close()
+          resolve({ ok: false, error: err })
         }
       }
 
-      authWin.webContents.on('did-navigate-in-page', (_e, url) => tryExtract(url))
-      authWin.webContents.on('did-navigate', (_e, url) => tryExtract(url))
+      authWin.webContents.on('will-redirect', (_e, url) => void tryExtract(url))
+      authWin.webContents.on('did-navigate-in-page', (_e, url) => void tryExtract(url))
+      authWin.webContents.on('did-navigate', (_e, url) => void tryExtract(url))
       authWin.on('closed', () => {
         if (!settled) {
           settled = true
@@ -269,7 +308,17 @@ export function registerIpcHandlers({
         }
       })
 
-      authWin.loadURL('https://automaten-browser.web.app/?desktopAuth=1').catch((err) => {
+      const googleAuthUrl =
+        'https://accounts.google.com/o/oauth2/v2/auth?' +
+        new URLSearchParams({
+          client_id: GOOGLE_CLIENT_ID,
+          redirect_uri: REDIRECT_URI,
+          response_type: 'token',
+          scope: 'openid email profile',
+          prompt: 'select_account',
+        }).toString()
+
+      authWin.loadURL(googleAuthUrl).catch((err) => {
         if (!settled) {
           settled = true
           resolve({ ok: false, error: err instanceof Error ? err.message : String(err) })
