@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import { Search, Globe, Github, Mail, BookOpen, MessageCircle, Download } from 'lucide-react'
 import { useTabStore } from '@/stores/tabStore'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
+import CloverLogo, { AutomatenWordmark } from './landing/CloverLogo'
 
 const SHORTCUTS = [
   { name: 'Google', url: 'https://www.google.com', icon: Search, color: 'bg-blue-500' },
@@ -47,12 +48,8 @@ export default function NewTabPage() {
       {/* Logo */}
       <div className="mb-6 sm:mb-10 text-center">
         <div className="inline-flex items-center justify-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#635BFF] text-white flex items-center justify-center font-bold text-lg shadow-sm shadow-[#635BFF]/25">
-            A
-          </div>
-          <span className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
-            Automaten
-          </span>
+          <CloverLogo size={40} />
+          <AutomatenWordmark height={26} />
         </div>
         <p className="text-xs sm:text-sm text-[#6B7280] text-center mt-2">
           AI-Powered Agentic Browser

@@ -23,6 +23,7 @@ import AuthModal, { type AuthUser } from '@/components/AuthModal'
 import RoamingToyBuddy from '@/components/RoamingToyBuddy'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 import { API_BASE } from '@/lib/api'
+import CloverLogo, { AutomatenWordmark } from '@/components/landing/CloverLogo'
 
 const CURRENT_APP_VERSION = 'v0.1.16'
 
@@ -181,10 +182,8 @@ export default function App() {
       {/* Workspace Header + Primary + Button */}
       <div className="h-12 px-3 flex items-center justify-between gap-2 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="w-6 h-6 rounded-lg bg-[#635BFF] text-white text-xs font-bold flex items-center justify-center shrink-0">
-            A
-          </div>
-          <span className="text-sm font-semibold tracking-tight truncate">Automaten</span>
+          <CloverLogo size={24} />
+          <AutomatenWordmark height={14} />
         </div>
         <button
           onClick={() => {
