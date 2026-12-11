@@ -74,22 +74,6 @@ export default function AIAssistantPanel() {
             )
           })}
         </div>
-
-        <span
-          className={clsx(
-            'flex items-center gap-1 text-[11px]',
-            backendOnline ? 'text-green-400' : 'text-amber-400'
-          )}
-          title={backendOnline ? 'FastAPI backend connected (:8000)' : 'AI backend offline'}
-        >
-          <span
-            className={clsx(
-              'w-1.5 h-1.5 rounded-full',
-              backendOnline ? 'bg-green-400' : 'bg-amber-400'
-            )}
-          />
-          {backendOnline ? 'Online' : 'Offline'}
-        </span>
       </div>
 
       {/* Interactive Clover Buddy Toy */}
