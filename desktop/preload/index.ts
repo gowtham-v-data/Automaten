@@ -118,6 +118,11 @@ const api: OrbitAPI = {
       ipcRenderer.on(IPC.WINDOW_MAXIMIZED_CHANGED, handler)
       return () => { ipcRenderer.removeListener(IPC.WINDOW_MAXIMIZED_CHANGED, handler) }
     },
+    onShortcut: (callback) => {
+      const handler = (_event: IpcRendererEvent, action: string) => callback(action)
+      ipcRenderer.on(IPC.WINDOW_SHORTCUT, handler)
+      return () => { ipcRenderer.removeListener(IPC.WINDOW_SHORTCUT, handler) }
+    },
     openDevTools: () => ipcRenderer.send(IPC.WINDOW_OPEN_DEVTOOLS),
     newWindow: () => ipcRenderer.invoke(IPC.WINDOW_NEW)
   },

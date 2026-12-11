@@ -330,6 +330,7 @@ export function ensureOrbitWebBridge(): void {
       close: () => {},
       isMaximized: async () => false,
       onMaximizedChanged: () => () => {},
+      onShortcut: () => () => {},
       openDevTools: () => {},
       newWindow: async () => {
         window.open(window.location.href, '_blank')

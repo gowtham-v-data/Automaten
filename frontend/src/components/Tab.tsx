@@ -18,6 +18,7 @@ export default function Tab({ tab }: TabProps) {
   const muteTab = useTabStore((s) => s.muteTab)
   const unmuteTab = useTabStore((s) => s.unmuteTab)
   const duplicateTab = useTabStore((s) => s.duplicateTab)
+  const reorderTabs = useTabStore((s) => s.reorderTabs)
 
   const handleClick = useCallback(() => {
     activateTab(tab.id)
@@ -71,6 +72,24 @@ export default function Tab({ tab }: TabProps) {
   if (tab.isPinned) {
     return (
       <button
+        draggable
+        onDragStart={(e) => {
+          e.dataTransfer.setData('text/automaten-tab-id', tab.id)
+          e.dataTransfer.effectAllowed = 'move'
+        }}
+        onDragOver={(e) => {
+          if (e.dataTransfer.types.includes('text/automaten-tab-id')) {
+            e.preventDefault()
+            e.dataTransfer.dropEffect = 'move'
+          }
+        }}
+        onDrop={(e) => {
+          const sourceId = e.dataTransfer.getData('text/automaten-tab-id')
+          if (sourceId && sourceId !== tab.id) {
+            e.preventDefault()
+            reorderTabs(sourceId, tab.id)
+          }
+        }}
         onClick={handleClick}
         onMouseDown={handleMiddleClick}
         onContextMenu={handleContextMenu}
@@ -91,6 +110,24 @@ export default function Tab({ tab }: TabProps) {
   return (
     <>
       <button
+        draggable
+        onDragStart={(e) => {
+          e.dataTransfer.setData('text/automaten-tab-id', tab.id)
+          e.dataTransfer.effectAllowed = 'move'
+        }}
+        onDragOver={(e) => {
+          if (e.dataTransfer.types.includes('text/automaten-tab-id')) {
+            e.preventDefault()
+            e.dataTransfer.dropEffect = 'move'
+          }
+        }}
+        onDrop={(e) => {
+          const sourceId = e.dataTransfer.getData('text/automaten-tab-id')
+          if (sourceId && sourceId !== tab.id) {
+            e.preventDefault()
+            reorderTabs(sourceId, tab.id)
+          }
+        }}
         onClick={handleClick}
         onMouseDown={handleMiddleClick}
         onMouseEnter={() => setShowClose(true)}

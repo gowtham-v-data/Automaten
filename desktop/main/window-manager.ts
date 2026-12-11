@@ -1,4 +1,4 @@
-import { BrowserWindow } from 'electron'
+import { BrowserWindow, Menu } from 'electron'
 import { join } from 'path'
 import { is } from '@electron-toolkit/utils'
 import { IPC } from '@shared/types'
@@ -41,13 +41,35 @@ export function createMainWindow(): BrowserWindow {
     mainWindow.focus()
   })
 
-  // Grant microphone permission for Voice Control in the browser chrome
+  // Grant microphone & clipboard permissions for Voice Control and Copy/Paste
   mainWindow.webContents.session.setPermissionRequestHandler((_wc, permission, callback) => {
-    if (permission === 'media') {
+    if (permission === 'media' || permission === 'clipboard-read' || permission === 'clipboard-sanitized-write') {
       callback(true)
       return
     }
     callback(false)
+  })
+  mainWindow.webContents.session.setPermissionCheckHandler((_wc, permission) => {
+    return permission === 'media' || permission === 'clipboard-read' || permission === 'clipboard-sanitized-write'
+  })
+
+  // Native right-click context menu (Cut, Copy, Paste, Select All) in main UI
+  mainWindow.webContents.on('context-menu', (_e, params) => {
+    if (!params.isEditable && !params.selectionText) return
+    const items: Electron.MenuItemConstructorOptions[] = []
+    if (params.isEditable) {
+      items.push({ role: 'undo', enabled: params.editFlags.canUndo })
+      items.push({ role: 'redo', enabled: params.editFlags.canRedo })
+      items.push({ type: 'separator' })
+      items.push({ role: 'cut', enabled: params.editFlags.canCut })
+    }
+    items.push({ role: 'copy', enabled: params.editFlags.canCopy || !!params.selectionText })
+    if (params.isEditable) {
+      items.push({ role: 'paste', enabled: params.editFlags.canPaste })
+    }
+    items.push({ type: 'separator' })
+    items.push({ role: 'selectAll', enabled: params.editFlags.canSelectAll })
+    Menu.buildFromTemplate(items).popup({ window: mainWindow })
   })
 
   // Load the React renderer

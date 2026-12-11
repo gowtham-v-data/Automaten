@@ -33,7 +33,7 @@
 | TC-010 | Self-Healing | Human approval gate before sensitive actions | Security Testing | Critical | Implemented | Not Started | — |
 | TC-011 | RAG Knowledge Base | Ingest sample document and query with citations | Functional Testing | Critical | Implemented | Not Started | — |
 | TC-012 | RAG Knowledge Base | Unrelated query abstention & document deletion | Validation Testing | High | Implemented | Not Started | — |
-| TC-013 | Voice Assistant | Voice command execution & microphone permission denial | Functional Testing | Medium | Partially Implemented | Not Started | — |
+| TC-013 | Voice Assistant | Voice command execution & microphone permission denial | Functional Testing | Medium | Implemented | Not Started | — |
 | TC-014 | Coding Workspace | Create, save, and run a Python file in Coding Sandbox | Functional Testing | Critical | Implemented | Not Started | — |
 | TC-015 | Coding Workspace | Run automated tests & Preview HTML in tab | Functional Testing | High | Implemented | Not Started | — |
 | TC-016 | Coding Workspace | Import code From Page & Coding Agent assist | Integration Testing | High | Implemented | Not Started | — |
@@ -288,15 +288,15 @@
 
 ### TC-013: Voice command execution & microphone permission denial
 - **Module:** Voice Assistant
-- **Category:** Functional Testing | **Priority:** Medium | **Status:** Partially Implemented
-- **Objective:** Verify voice command intent routing and graceful handling when microphone access is denied.
+- **Category:** Functional Testing | **Priority:** Medium | **Status:** Implemented
+- **Objective:** Verify voice command intent routing (via Web Speech API or Whisper fallback), `Ctrl+Shift+M` shortcut, and graceful handling when microphone access is denied.
 - **Preconditions:**
   - Browser/OS microphone available (or denied for negative test).
 - **Real-Time Sample Input:** `Open example.com.`
 - **Step-by-Step Instructions:**
-  1. Click the **Microphone (Voice Control)** icon next to the Address Bar.
+  1. Click the **Microphone (Voice Control)** icon next to the Address Bar (or press `Ctrl+Shift+M`).
   2. Grant microphone permission when prompted.
-  3. Speak `"Open example.com."`
+  3. Speak `"Open example.com."` (or type it in the popover input and click **Run**).
   4. Also test denying microphone permission and verify no crash occurs.
 - **Expected Result:** Granted permission routes navigation intent cleanly; denied permission displays a non-crashing fallback.
 - **Actual Result:** _[Enter observations here]_
@@ -489,18 +489,19 @@
 
 ---
 
-### TC-024: Keyboard navigation & Accessibility check
+### TC-024: Keyboard shortcuts, Copy/Paste, Drag & Drop, and Accessibility check
 - **Module:** Browser
-- **Category:** Accessibility Testing | **Priority:** Medium | **Status:** Partially Implemented
-- **Objective:** Verify Tab key focus order, Escape to close modals, and readable button labels.
+- **Category:** Accessibility Testing | **Priority:** Medium | **Status:** Implemented
+- **Objective:** Verify global keyboard shortcuts (even while a webpage is focused), native Copy/Cut/Paste context menus, and drag-and-drop tab reordering / URL drop.
 - **Preconditions:**
   - AUTOMATEN workspace open.
-- **Real-Time Sample Input:** `Press Ctrl+T, Tab, Escape.`
+- **Real-Time Sample Input:** `Press Ctrl+T, Ctrl+C / Ctrl+V, drag a tab, and press Escape.`
 - **Step-by-Step Instructions:**
-  1. Press `Ctrl+T` to open a new tab.
-  2. Open **Sign In** modal and press `Escape` to close it.
-  3. Use `Tab` to navigate across top bar controls.
-- **Expected Result:** Keyboard shortcuts and Escape close handlers work; interactive controls receive visible focus.
+  1. Click inside an open webpage and press `Ctrl+T` (new tab), `Ctrl+L` (focus address bar), `Ctrl+R` (reload), `Alt+Left` (back), and `Ctrl+Shift+M` (voice control).
+  2. Test `Ctrl+C` / `Ctrl+V` and right-click context menu (**Copy**, **Paste**, **Select All**) in both the address bar and inside a webpage.
+  3. Drag a tab horizontally onto another tab in the tab bar to reorder it, and drop a URL onto the workspace to open it.
+  4. Open **Sign In** modal and press `Escape` to close it.
+- **Expected Result:** All shortcuts work whether UI or webpage is focused, Copy/Paste and context menus work natively, and drag-and-drop reorders tabs or opens dropped URLs/files cleanly.
 - **Actual Result:** _[Enter observations here]_
 - **Execution Status:** `[ ] Not Started` `[ ] In Progress` `[ ] Pass` `[ ] Fail` `[ ] Blocked`
 - **Bug Reference:** _[None]_

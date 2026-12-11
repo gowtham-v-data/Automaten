@@ -19,6 +19,7 @@ interface TabState {
   muteTab: (tabId: string) => Promise<void>
   unmuteTab: (tabId: string) => Promise<void>
   duplicateTab: (tabId: string) => Promise<void>
+  reorderTabs: (sourceId: string, targetId: string) => void
   getActiveTab: () => TabInfo | undefined
 }
 
@@ -120,6 +121,19 @@ export const useTabStore = create<TabState>((set, get) => ({
   },
   duplicateTab: async (tabId) => {
     try { await window.orbit.tabs.duplicate(tabId) } catch (err) { console.error(err) }
+  },
+  reorderTabs: (sourceId, targetId) => {
+    if (!sourceId || !targetId || sourceId === targetId) return
+    set((state) => {
+      const sorted = [...state.tabs].sort((a, b) => a.order - b.order)
+      const fromIdx = sorted.findIndex((t) => t.id === sourceId)
+      const toIdx = sorted.findIndex((t) => t.id === targetId)
+      if (fromIdx === -1 || toIdx === -1) return state
+      const [moved] = sorted.splice(fromIdx, 1)
+      sorted.splice(toIdx, 0, moved)
+      const reindexed = sorted.map((t, idx) => ({ ...t, order: idx }))
+      return { tabs: reindexed }
+    })
   },
 
   getActiveTab: () => {

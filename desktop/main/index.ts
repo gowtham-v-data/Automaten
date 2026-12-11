@@ -1,4 +1,4 @@
-import { app, BrowserWindow } from 'electron'
+import { app, BrowserWindow, Menu } from 'electron'
 import { electronApp, optimizer } from '@electron-toolkit/utils'
 import { createMainWindow } from './window-manager'
 import { initDatabase, getDb } from './database'
@@ -33,6 +33,23 @@ let backendManager: BackendManager | null = null
 app.whenReady().then(() => {
   // Set app user model ID for Windows
   electronApp.setAppUserModelId('com.project-orbit.browser')
+
+  // Register Edit menu so native Copy/Cut/Paste/SelectAll shortcuts work across frameless window & WebContentsViews
+  const appMenu = Menu.buildFromTemplate([
+    {
+      label: 'Edit',
+      submenu: [
+        { role: 'undo' },
+        { role: 'redo' },
+        { type: 'separator' },
+        { role: 'cut' },
+        { role: 'copy' },
+        { role: 'paste' },
+        { role: 'selectAll' },
+      ],
+    },
+  ])
+  Menu.setApplicationMenu(appMenu)
 
   // Enable dev tools shortcuts in development
   app.on('browser-window-created', (_, window) => {

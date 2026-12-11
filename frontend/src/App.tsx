@@ -350,7 +350,35 @@ export default function App() {
   )
 
   return (
-    <div className="h-screen flex flex-col bg-[#F4F4F6] text-[#111827] overflow-hidden">
+    <div
+      className="h-screen flex flex-col bg-[#F4F4F6] text-[#111827] overflow-hidden"
+      onDragOver={(e) => {
+        if (
+          e.dataTransfer.types.includes('Files') ||
+          e.dataTransfer.types.includes('text/uri-list') ||
+          e.dataTransfer.types.includes('text/plain')
+        ) {
+          e.preventDefault()
+        }
+      }}
+      onDrop={(e) => {
+        if (e.dataTransfer.types.includes('text/automaten-tab-id')) return
+        const files = e.dataTransfer.files
+        if (files && files.length > 0) {
+          const f = files[0] as File & { path?: string }
+          if (f.path) {
+            e.preventDefault()
+            createTab(`file://${f.path.replace(/\\/g, '/')}`)
+            return
+          }
+        }
+        const uri = e.dataTransfer.getData('text/uri-list') || e.dataTransfer.getData('text/plain')
+        if (uri && /^https?:\/\//i.test(uri.trim())) {
+          e.preventDefault()
+          createTab(uri.trim())
+        }
+      }}
+    >
       <TitleBar />
       {updateInfo && (
         <div className="px-3 py-1.5 bg-[#EEECFF] border-b border-[#DCD8FF] flex items-center justify-between text-xs text-[#312E81] shrink-0">

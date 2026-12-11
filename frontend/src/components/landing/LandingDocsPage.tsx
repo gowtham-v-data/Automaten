@@ -226,12 +226,12 @@ npm run dev`}
               </p>
               <ul className="grid sm:grid-cols-2 gap-3 text-sm text-[#5E5448]">
                 {[
-                  'Multiple tabs, isolated browser profiles, and window management',
-                  'Bookmarks bar, browsing history, and download manager',
-                  'Encrypted saved passwords and Chrome/Edge bookmark/history import',
-                  'Load unpacked extensions and customize default search engines',
-                  'Microphone voice commands directly from the address bar',
-                  '1-click “Summarize to Knowledge Base” on any active webpage',
+                  'Multiple tabs (with drag-and-drop reordering), isolated profiles, and window management',
+                  'Native Copy, Cut, Paste, Select All & right-click context menus across UI and webpages',
+                  'Global keyboard shortcuts (Ctrl+T/W/L/R/F/H/J, Ctrl+Shift+M for Voice, Alt+Left/Right)',
+                  'Drag & drop URLs or local files onto the browser to open them in a new tab',
+                  'Microphone voice commands (Web Speech live recognition + Whisper fallback) from the address bar',
+                  'Bookmarks bar, browsing history, downloads & 1-click “Summarize to Knowledge Base”',
                 ].map((item) => (
                   <li key={item} className="p-3.5 rounded-xl bg-[#FAF5EC] border border-[#E8DDD0]">
                     {item}

@@ -1,4 +1,4 @@
-import { BrowserWindow, WebContentsView } from 'electron'
+import { BrowserWindow, WebContentsView, Menu, clipboard } from 'electron'
 import type { TabInfo, ContentBounds } from '@shared/types'
 import { IPC, SEARCH_ENGINES } from '@shared/types'
 import type { HistoryStore } from './history-store'
@@ -76,6 +76,66 @@ export class TabManager {
 
     // Set up webContents event listeners
     const wc = view.webContents
+
+    // Native right-click context menu on webpages (Back, Forward, Reload, Copy, Paste, Copy Link)
+    wc.on('context-menu', (_e, params) => {
+      const items: Electron.MenuItemConstructorOptions[] = [
+        { label: 'Back', enabled: wc.navigationHistory.canGoBack(), click: () => wc.navigationHistory.goBack() },
+        { label: 'Forward', enabled: wc.navigationHistory.canGoForward(), click: () => wc.navigationHistory.goForward() },
+        { label: 'Reload', click: () => wc.reload() },
+        { type: 'separator' },
+      ]
+      if (params.linkURL) {
+        items.push({
+          label: 'Copy Link Address',
+          click: () => clipboard.writeText(params.linkURL),
+        })
+        items.push({ type: 'separator' })
+      }
+      if (params.isEditable) {
+        items.push({ role: 'cut', enabled: params.editFlags.canCut })
+      }
+      items.push({ role: 'copy', enabled: params.editFlags.canCopy || !!params.selectionText })
+      if (params.isEditable) {
+        items.push({ role: 'paste', enabled: params.editFlags.canPaste })
+      }
+      items.push({ role: 'selectAll' })
+      Menu.buildFromTemplate(items).popup({ window: this.mainWindow })
+    })
+
+    // Forward browser shortcuts from focused WebContentsView to mainWindow renderer
+    wc.on('before-input-event', (event, input) => {
+      if (input.type !== 'keyDown') return
+      const ctrl = input.control || input.meta
+      const shift = input.shift
+      const alt = input.alt
+      const key = input.key.toLowerCase()
+
+      let action: string | null = null
+      if (ctrl && !shift && key === 't') action = 'new-tab'
+      else if (ctrl && !shift && key === 'w') action = 'close-tab'
+      else if (ctrl && !shift && key === 'n') action = 'new-window'
+      else if (ctrl && !shift && key === 'tab') action = 'next-tab'
+      else if (ctrl && shift && key === 'tab') action = 'prev-tab'
+      else if (ctrl && !shift && key === 'l') action = 'focus-address'
+      else if (ctrl && !shift && key === 'd') action = 'bookmark'
+      else if (ctrl && shift && key === 'a') action = 'toggle-ai'
+      else if (ctrl && !shift && key === 'h') action = 'toggle-history'
+      else if (ctrl && !shift && key === 'j') action = 'toggle-downloads'
+      else if (ctrl && shift && key === 'b') action = 'toggle-bookmarks-bar'
+      else if (ctrl && !shift && key === 'f') action = 'toggle-find'
+      else if (key === 'f5' || (ctrl && !shift && key === 'r')) action = 'reload'
+      else if (key === 'f12') action = 'devtools'
+      else if (alt && key === 'arrowleft') action = 'back'
+      else if (alt && key === 'arrowright') action = 'forward'
+
+      if (action) {
+        event.preventDefault()
+        if (!this.mainWindow.isDestroyed()) {
+          this.mainWindow.webContents.send(IPC.WINDOW_SHORTCUT, action)
+        }
+      }
+    })
 
     wc.on('did-start-loading', () => {
       info.isLoading = true

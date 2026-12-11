@@ -229,6 +229,7 @@ export const IPC = {
   WINDOW_CLOSE: 'window:close',
   WINDOW_IS_MAXIMIZED: 'window:isMaximized',
   WINDOW_MAXIMIZED_CHANGED: 'window:maximizedChanged',
+  WINDOW_SHORTCUT: 'window:shortcut',
   WINDOW_OPEN_DEVTOOLS: 'window:openDevTools',
   WINDOW_NEW: 'window:new',
 
@@ -408,6 +409,7 @@ export interface OrbitAPI {
     close(): void
     isMaximized(): Promise<boolean>
     onMaximizedChanged(callback: (isMaximized: boolean) => void): () => void
+    onShortcut(callback: (action: string) => void): () => void
     openDevTools(): void
     newWindow(): Promise<{ ok: boolean }>
   }

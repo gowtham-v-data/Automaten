@@ -10,145 +10,111 @@ export function useKeyboardShortcuts(): void {
   const settingsStore = useSettingsStore
 
   useEffect(() => {
+    const runShortcutAction = (action: string): void => {
+      switch (action) {
+        case 'new-tab':
+          tabStore.getState().createTab()
+          break
+        case 'new-window':
+          window.orbit.window.newWindow()
+          break
+        case 'close-tab': {
+          const activeId = tabStore.getState().activeTabId
+          if (activeId) tabStore.getState().closeTab(activeId)
+          break
+        }
+        case 'next-tab': {
+          const { tabs, activeTabId } = tabStore.getState()
+          if (tabs.length <= 1) return
+          const sorted = [...tabs].sort((a, b) => a.order - b.order)
+          const idx = sorted.findIndex((t) => t.id === activeTabId)
+          tabStore.getState().activateTab(sorted[(idx + 1) % sorted.length].id)
+          break
+        }
+        case 'prev-tab': {
+          const { tabs, activeTabId } = tabStore.getState()
+          if (tabs.length <= 1) return
+          const sorted = [...tabs].sort((a, b) => a.order - b.order)
+          const idx = sorted.findIndex((t) => t.id === activeTabId)
+          tabStore.getState().activateTab(sorted[(idx - 1 + sorted.length) % sorted.length].id)
+          break
+        }
+        case 'focus-address':
+          uiStore.getState().setAddressBarFocused(true)
+          break
+        case 'bookmark': {
+          const activeTab = tabStore.getState().getActiveTab()
+          if (activeTab && activeTab.url) {
+            const { isUrlBookmarked, createBookmark } = useBookmarkStore.getState()
+            if (!isUrlBookmarked(activeTab.url)) {
+              createBookmark({ title: activeTab.title, url: activeTab.url })
+            }
+          }
+          break
+        }
+        case 'toggle-ai':
+          uiStore.getState().togglePanel('ai')
+          break
+        case 'toggle-history':
+          uiStore.getState().togglePanel('history')
+          break
+        case 'toggle-downloads':
+          uiStore.getState().togglePanel('downloads')
+          break
+        case 'toggle-bookmarks-bar': {
+          const current = settingsStore.getState().settings.showBookmarksBar
+          settingsStore.getState().updateSetting('showBookmarksBar', !current)
+          break
+        }
+        case 'toggle-find':
+          uiStore.getState().toggleFindBar()
+          break
+        case 'toggle-voice':
+          window.dispatchEvent(new CustomEvent('automaten:toggle-voice'))
+          break
+        case 'reload': {
+          const activeId = tabStore.getState().activeTabId
+          if (activeId) tabStore.getState().reload(activeId)
+          break
+        }
+        case 'devtools':
+          window.orbit.window.openDevTools()
+          break
+        case 'back': {
+          const activeId = tabStore.getState().activeTabId
+          if (activeId) tabStore.getState().goBack(activeId)
+          break
+        }
+        case 'forward': {
+          const activeId = tabStore.getState().activeTabId
+          if (activeId) tabStore.getState().goForward(activeId)
+          break
+        }
+      }
+    }
+
     const handleKeyDown = (e: KeyboardEvent): void => {
       const ctrl = e.ctrlKey || e.metaKey
       const shift = e.shiftKey
       const key = e.key.toLowerCase()
 
-      // Ctrl+T: New tab
-      if (ctrl && !shift && key === 't') {
-        e.preventDefault()
-        tabStore.getState().createTab()
-        return
-      }
-
-      // Ctrl+N: New window
-      if (ctrl && !shift && key === 'n') {
-        e.preventDefault()
-        window.orbit.window.newWindow()
-        return
-      }
-
-      // Ctrl+W: Close active tab
-      if (ctrl && !shift && key === 'w') {
-        e.preventDefault()
-        const activeId = tabStore.getState().activeTabId
-        if (activeId) tabStore.getState().closeTab(activeId)
-        return
-      }
-
-      // Ctrl+Tab: Next tab
-      if (ctrl && !shift && key === 'tab') {
-        e.preventDefault()
-        const { tabs, activeTabId } = tabStore.getState()
-        if (tabs.length <= 1) return
-        const sorted = [...tabs].sort((a, b) => a.order - b.order)
-        const idx = sorted.findIndex((t) => t.id === activeTabId)
-        const nextIdx = (idx + 1) % sorted.length
-        tabStore.getState().activateTab(sorted[nextIdx].id)
-        return
-      }
-
-      // Ctrl+Shift+Tab: Previous tab
-      if (ctrl && shift && key === 'tab') {
-        e.preventDefault()
-        const { tabs, activeTabId } = tabStore.getState()
-        if (tabs.length <= 1) return
-        const sorted = [...tabs].sort((a, b) => a.order - b.order)
-        const idx = sorted.findIndex((t) => t.id === activeTabId)
-        const prevIdx = (idx - 1 + sorted.length) % sorted.length
-        tabStore.getState().activateTab(sorted[prevIdx].id)
-        return
-      }
-
-      // Ctrl+L: Focus address bar
-      if (ctrl && !shift && key === 'l') {
-        e.preventDefault()
-        uiStore.getState().setAddressBarFocused(true)
-        return
-      }
-
-      // Ctrl+D: Bookmark current page
-      if (ctrl && !shift && key === 'd') {
-        e.preventDefault()
-        const activeTab = tabStore.getState().getActiveTab()
-        if (activeTab && activeTab.url) {
-          const { isUrlBookmarked, createBookmark, deleteBookmark } = useBookmarkStore.getState()
-          if (isUrlBookmarked(activeTab.url)) {
-            // For simplicity, we won't remove here—just log
-          } else {
-            createBookmark({ title: activeTab.title, url: activeTab.url })
-          }
-        }
-        return
-      }
-
-      // Ctrl+Shift+A: Toggle AI Assistant
-      if (ctrl && shift && key === 'a') {
-        e.preventDefault()
-        uiStore.getState().togglePanel('ai')
-        return
-      }
-
-      // Ctrl+H: Toggle history
-      if (ctrl && !shift && key === 'h') {
-        e.preventDefault()
-        uiStore.getState().togglePanel('history')
-        return
-      }
-
-      // Ctrl+J: Toggle downloads
-      if (ctrl && !shift && key === 'j') {
-        e.preventDefault()
-        uiStore.getState().togglePanel('downloads')
-        return
-      }
-
-      // Ctrl+Shift+B: Toggle bookmarks bar
-      if (ctrl && shift && key === 'b') {
-        e.preventDefault()
-        const current = settingsStore.getState().settings.showBookmarksBar
-        settingsStore.getState().updateSetting('showBookmarksBar', !current)
-        return
-      }
-
-      // Ctrl+F: Toggle find bar
-      if (ctrl && !shift && key === 'f') {
-        e.preventDefault()
-        uiStore.getState().toggleFindBar()
-        return
-      }
-
-      // F5 or Ctrl+R: Reload
-      if (key === 'f5' || (ctrl && !shift && key === 'r')) {
-        e.preventDefault()
-        const activeId = tabStore.getState().activeTabId
-        if (activeId) tabStore.getState().reload(activeId)
-        return
-      }
-
-      // F12: Dev tools
-      if (key === 'f12') {
-        e.preventDefault()
-        window.orbit.window.openDevTools()
-        return
-      }
-
-      // Alt+Left: Back
-      if (e.altKey && key === 'arrowleft') {
-        e.preventDefault()
-        const activeId = tabStore.getState().activeTabId
-        if (activeId) tabStore.getState().goBack(activeId)
-        return
-      }
-
-      // Alt+Right: Forward
-      if (e.altKey && key === 'arrowright') {
-        e.preventDefault()
-        const activeId = tabStore.getState().activeTabId
-        if (activeId) tabStore.getState().goForward(activeId)
-        return
-      }
+      if (ctrl && !shift && key === 't') { e.preventDefault(); runShortcutAction('new-tab'); return }
+      if (ctrl && !shift && key === 'n') { e.preventDefault(); runShortcutAction('new-window'); return }
+      if (ctrl && !shift && key === 'w') { e.preventDefault(); runShortcutAction('close-tab'); return }
+      if (ctrl && !shift && key === 'tab') { e.preventDefault(); runShortcutAction('next-tab'); return }
+      if (ctrl && shift && key === 'tab') { e.preventDefault(); runShortcutAction('prev-tab'); return }
+      if (ctrl && !shift && key === 'l') { e.preventDefault(); runShortcutAction('focus-address'); return }
+      if (ctrl && !shift && key === 'd') { e.preventDefault(); runShortcutAction('bookmark'); return }
+      if (ctrl && shift && key === 'a') { e.preventDefault(); runShortcutAction('toggle-ai'); return }
+      if (ctrl && shift && key === 'm') { e.preventDefault(); runShortcutAction('toggle-voice'); return }
+      if (ctrl && !shift && key === 'h') { e.preventDefault(); runShortcutAction('toggle-history'); return }
+      if (ctrl && !shift && key === 'j') { e.preventDefault(); runShortcutAction('toggle-downloads'); return }
+      if (ctrl && shift && key === 'b') { e.preventDefault(); runShortcutAction('toggle-bookmarks-bar'); return }
+      if (ctrl && !shift && key === 'f') { e.preventDefault(); runShortcutAction('toggle-find'); return }
+      if (key === 'f5' || (ctrl && !shift && key === 'r')) { e.preventDefault(); runShortcutAction('reload'); return }
+      if (key === 'f12') { e.preventDefault(); runShortcutAction('devtools'); return }
+      if (e.altKey && key === 'arrowleft') { e.preventDefault(); runShortcutAction('back'); return }
+      if (e.altKey && key === 'arrowright') { e.preventDefault(); runShortcutAction('forward'); return }
 
       // Escape: Close panels
       if (key === 'escape') {
@@ -163,6 +129,10 @@ export function useKeyboardShortcuts(): void {
     }
 
     window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
+    const unsubIpc = window.orbit?.window?.onShortcut ? window.orbit.window.onShortcut(runShortcutAction) : () => {}
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+      unsubIpc()
+    }
   }, [])
 }
