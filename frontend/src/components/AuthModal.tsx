@@ -165,7 +165,13 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <CloverLogo size={24} />
+            {isSandal ? (
+              <CloverLogo size={24} />
+            ) : (
+              <div className="w-6 h-6 rounded-lg bg-[#635BFF] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                A
+              </div>
+            )}
             <h2 className="text-base font-semibold">
               {mode === 'login' ? 'Sign in to Automaten' : 'Create Automaten Account'}
             </h2>
