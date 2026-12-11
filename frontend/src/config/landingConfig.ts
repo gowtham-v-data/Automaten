@@ -12,7 +12,7 @@ export interface PlatformDownload {
 export const LANDING_CONFIG = {
   brandName: 'AUTOMATEN',
   tagline: 'Your Browser. Your AI. Your Rules.',
-  version: 'v0.1.22',
+  version: 'v0.1.23',
   githubUrl: 'https://github.com/gowtham-v-data/Automaten',
   releasesUrl: 'https://github.com/gowtham-v-data/Automaten/releases/latest',
   contactEmail: 'support@automaten.app',
@@ -21,10 +21,10 @@ export const LANDING_CONFIG = {
       id: 'windows',
       name: 'Windows',
       available: true,
-      version: 'v0.1.22',
+      version: 'v0.1.23',
       requirements: 'Windows 10 / 11 (64-bit) • 4 GB RAM • 300 MB free space',
-      downloadUrl: 'https://github.com/gowtham-v-data/Automaten/releases/download/v0.1.22/Automaten.Setup.0.1.22.exe',
-      fileName: 'Automaten.Setup.0.1.22.exe',
+      downloadUrl: 'https://github.com/gowtham-v-data/Automaten/releases/download/v0.1.23/Automaten.Setup.0.1.23.exe',
+      fileName: 'Automaten.Setup.0.1.23.exe',
       note: 'Includes full Chromium tabs, local coding sandbox, and desktop automation.',
     },
     {
