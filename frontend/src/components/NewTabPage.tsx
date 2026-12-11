@@ -114,7 +114,7 @@ export default function NewTabPage() {
 
       {/* Footer */}
       <div className="mt-8 sm:absolute sm:bottom-4">
-        <span className="text-xs text-[#6B7280]">Automaten v0.1.20</span>
+        <span className="text-xs text-[#6B7280]">Automaten v0.1.21</span>
       </div>
     </div>
   )

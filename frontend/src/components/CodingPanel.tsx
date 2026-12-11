@@ -208,14 +208,14 @@ export default function CodingPanel() {
   }
 
   return (
-    <div className="flex flex-col h-full">
-      {/* File bar */}
-      <div className="p-2.5 border-b border-chrome-border space-y-2">
+    <div className="flex flex-col h-full bg-white text-[#111827]">
+      {/* File bar + Action grid */}
+      <div className="p-3 border-b border-[#E4E4EA] bg-[#F4F4F6]/60 space-y-2.5">
         <div className="flex items-center gap-1.5">
           <select
             value={activeFile}
             onChange={(e) => openFile(e.target.value)}
-            className="flex-1 h-7 px-2 bg-chrome-surface border border-chrome-border rounded text-xs text-chrome-text outline-none"
+            className="flex-1 h-8 px-2.5 bg-white border border-[#E4E4EA] rounded-lg text-xs font-medium text-[#111827] outline-none focus:border-[#635BFF]"
           >
             {files.map((f) => (
               <option key={f.path} value={f.path}>
@@ -225,24 +225,24 @@ export default function CodingPanel() {
           </select>
           <button
             onClick={() => setShowNewFile(!showNewFile)}
-            className="p-1.5 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-chrome-text-secondary"
+            className="h-8 w-8 flex items-center justify-center rounded-lg bg-white hover:bg-[#ECECF1] border border-[#E4E4EA] text-[#4B5563] transition-colors cursor-pointer"
             title="New file"
           >
-            <Plus size={12} />
+            <Plus size={14} />
           </button>
           <button
             onClick={handleSave}
-            className="p-1.5 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-orbit-400"
+            className="h-8 w-8 flex items-center justify-center rounded-lg bg-white hover:bg-[#EEECFF] border border-[#E4E4EA] text-[#635BFF] transition-colors cursor-pointer"
             title="Save file"
           >
-            <Save size={12} />
+            <Save size={14} />
           </button>
           <button
             onClick={handleDeleteFile}
-            className="p-1.5 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-red-400"
+            className="h-8 w-8 flex items-center justify-center rounded-lg bg-white hover:bg-rose-50 border border-[#E4E4EA] text-rose-600 transition-colors cursor-pointer"
             title="Delete file"
           >
-            <Trash2 size={12} />
+            <Trash2 size={14} />
           </button>
         </div>
 
@@ -253,95 +253,103 @@ export default function CodingPanel() {
               value={newFileName}
               onChange={(e) => setNewFileName(e.target.value)}
               placeholder="e.g., test_main.py"
-              className="flex-1 h-7 px-2 bg-chrome-surface border border-chrome-border rounded text-xs text-chrome-text outline-none focus:border-orbit-500"
+              className="flex-1 h-8 px-2.5 bg-white border border-[#E4E4EA] rounded-lg text-xs text-[#111827] outline-none focus:border-[#635BFF]"
               autoFocus
             />
-            <button type="submit" className="px-2.5 py-1 rounded bg-orbit-600 text-white text-xs">
+            <button
+              type="submit"
+              className="px-3 h-8 rounded-lg bg-[#635BFF] hover:bg-[#5249F5] text-white text-xs font-medium cursor-pointer"
+            >
               Create
             </button>
           </form>
         )}
 
-        {/* Run controls */}
-        <div className="flex items-center gap-1.5">
+        {/* Clean 2x2 Action Grid */}
+        <div className="grid grid-cols-2 gap-1.5">
           <button
             onClick={() => handleRun('python')}
             disabled={running}
-            className="flex items-center gap-1 px-2.5 py-1 rounded bg-orbit-600/20 hover:bg-orbit-600/30 border border-orbit-500/30 text-green-300 text-xs disabled:opacity-50"
+            className="h-8 px-2.5 rounded-lg bg-[#635BFF] hover:bg-[#5249F5] text-white text-xs font-medium flex items-center justify-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
           >
-            {running ? <Loader2 size={12} className="animate-spin" /> : <Play size={12} />}
-            Run Python
+            {running ? <Loader2 size={13} className="animate-spin" /> : <Play size={13} />}
+            <span>Run Python</span>
           </button>
           <button
             onClick={() => handleRun('pytest')}
             disabled={running}
-            className="flex items-center gap-1 px-2.5 py-1 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-xs text-chrome-text disabled:opacity-50"
+            className="h-8 px-2.5 rounded-lg bg-white hover:bg-[#ECECF1] border border-[#E4E4EA] text-xs font-medium text-[#111827] flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
           >
-            <FlaskConical size={12} className="text-orbit-400" />
-            Run Tests
+            <FlaskConical size={13} className="text-[#635BFF]" />
+            <span>Run Tests</span>
           </button>
           <button
             onClick={handleImportFromPage}
             disabled={aiLoading}
             title="Import code example from current browser tab"
-            className="flex items-center gap-1 px-2 py-1 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-xs text-chrome-text disabled:opacity-50"
+            className="h-8 px-2.5 rounded-lg bg-white hover:bg-[#ECECF1] border border-[#E4E4EA] text-xs font-medium text-[#111827] flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
           >
-            <Globe size={12} className="text-orbit-600" />
-            From Page
+            <Globe size={13} className="text-[#635BFF]" />
+            <span>From Page</span>
           </button>
           <button
             onClick={handlePreviewInBrowser}
             title="Open preview in a new Automaten browser tab"
-            className="flex items-center gap-1 px-2 py-1 rounded bg-chrome-surface hover:bg-chrome-hover border border-chrome-border text-xs text-chrome-text"
+            className="h-8 px-2.5 rounded-lg bg-white hover:bg-[#ECECF1] border border-[#E4E4EA] text-xs font-medium text-[#111827] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
           >
-            <ExternalLink size={12} className="text-orbit-600" />
-            Tab
+            <ExternalLink size={13} className="text-[#635BFF]" />
+            <span>Preview Tab</span>
           </button>
-          <span className="ml-auto text-[10px] text-chrome-text-secondary flex items-center gap-1">
-            <Code2 size={11} /> Sandboxed
-          </span>
         </div>
       </div>
 
       {/* Editor + Output + AI Assist */}
-      <div className="flex-1 overflow-y-auto p-2.5 space-y-2.5">
+      <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {error && (
-          <div className="flex items-start gap-2 bg-red-500/10 border border-red-500/30 rounded p-2 text-xs text-red-300">
-            <AlertTriangle size={13} className="shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2 bg-rose-50 border border-rose-200 rounded-lg p-2.5 text-xs text-rose-700">
+            <AlertTriangle size={14} className="shrink-0 mt-0.5 text-rose-600" />
             <span>{error}</span>
           </div>
         )}
 
-        <textarea
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          rows={10}
-          spellCheck={false}
-          className="w-full p-2.5 bg-[#16171a] border border-chrome-border focus:border-orbit-500 rounded-lg font-mono text-[11px] leading-relaxed text-orbit-100 outline-none resize-y"
-        />
+        <div className="rounded-xl overflow-hidden border border-[#E4E4EA] shadow-xs">
+          <div className="px-3 py-1.5 bg-[#F4F4F6] border-b border-[#E4E4EA] flex items-center justify-between text-[11px] text-[#6B7280]">
+            <span className="font-mono font-medium text-[#111827]">{activeFile}</span>
+            <span className="inline-flex items-center gap-1">
+              <Code2 size={11} className="text-[#635BFF]" /> Sandboxed
+            </span>
+          </div>
+          <textarea
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            rows={10}
+            spellCheck={false}
+            className="w-full p-3 bg-[#18181B] font-mono text-xs leading-relaxed text-[#F4F4F6] outline-none resize-y block"
+          />
+        </div>
 
         {runOutput && (
-          <div className="bg-chrome-surface border border-chrome-border rounded-lg p-2.5 space-y-1">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-semibold text-chrome-text">Sandbox Output</span>
+          <div className="bg-[#F4F4F6] border border-[#E4E4EA] rounded-xl p-3 space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-semibold text-[#111827]">Sandbox Output</span>
               <span
                 className={clsx(
-                  'px-1.5 py-0.5 rounded',
+                  'px-2 py-0.5 rounded-md text-[11px] font-semibold',
                   runOutput.exit_code === 0
-                    ? 'bg-orbit-500/20 text-green-300'
-                    : 'bg-red-500/20 text-red-300'
+                    ? 'bg-[#EEECFF] text-[#4338CA]'
+                    : 'bg-rose-100 text-rose-700'
                 )}
               >
                 exit {runOutput.exit_code}
               </span>
             </div>
             {runOutput.stdout && (
-              <pre className="text-[11px] font-mono text-chrome-text whitespace-pre-wrap break-words">
+              <pre className="text-xs font-mono text-[#111827] bg-white border border-[#E4E4EA] rounded-lg p-2.5 whitespace-pre-wrap break-words">
                 {runOutput.stdout}
               </pre>
             )}
             {runOutput.stderr && (
-              <pre className="text-[11px] font-mono text-red-300 whitespace-pre-wrap break-words">
+              <pre className="text-xs font-mono text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2.5 whitespace-pre-wrap break-words">
                 {runOutput.stderr}
               </pre>
             )}
@@ -349,15 +357,15 @@ export default function CodingPanel() {
         )}
 
         {/* AI Coding Assist */}
-        <form onSubmit={handleAiAssist} className="bg-chrome-surface border border-chrome-border rounded-lg p-2.5 space-y-2">
+        <form onSubmit={handleAiAssist} className="bg-[#F4F4F6] border border-[#E4E4EA] rounded-xl p-3 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="flex items-center gap-1 text-xs font-medium text-orbit-300">
-              <Sparkles size={12} /> Coding Agent
+            <span className="flex items-center gap-1.5 text-xs font-semibold text-[#111827]">
+              <Sparkles size={13} className="text-[#635BFF]" /> Coding Agent
             </span>
             <select
               value={aiTask}
               onChange={(e) => setAiTask(e.target.value as typeof aiTask)}
-              className="h-6 px-1.5 bg-chrome-bg border border-chrome-border rounded text-[11px] text-chrome-text outline-none"
+              className="h-7 px-2 bg-white border border-[#E4E4EA] rounded-lg text-[11px] font-medium text-[#111827] outline-none focus:border-[#635BFF]"
             >
               <option value="generate">Generate</option>
               <option value="explain">Explain</option>
@@ -371,26 +379,26 @@ export default function CodingPanel() {
               value={aiPrompt}
               onChange={(e) => setAiPrompt(e.target.value)}
               placeholder="Ask coding agent..."
-              className="flex-1 h-7 px-2 bg-chrome-bg border border-chrome-border rounded text-xs text-chrome-text outline-none focus:border-orbit-500"
+              className="flex-1 h-8 px-2.5 bg-white border border-[#E4E4EA] rounded-lg text-xs text-[#111827] placeholder-[#6B7280] outline-none focus:border-[#635BFF]"
             />
             <button
               type="submit"
               disabled={!aiPrompt.trim() || aiLoading}
-              className="px-2.5 py-1 rounded bg-orbit-600 hover:bg-orbit-700 text-white text-xs disabled:opacity-40"
+              className="px-3 h-8 rounded-lg bg-[#635BFF] hover:bg-[#5249F5] text-white text-xs font-medium disabled:opacity-50 transition-colors cursor-pointer"
             >
-              {aiLoading ? <Loader2 size={12} className="animate-spin" /> : 'Ask'}
+              {aiLoading ? <Loader2 size={13} className="animate-spin" /> : 'Ask'}
             </button>
           </div>
         </form>
 
         {aiReply && (
-          <div className="bg-chrome-surface border border-chrome-border rounded-lg p-2.5 space-y-2">
+          <div className="bg-white border border-[#E4E4EA] rounded-xl p-3 space-y-2 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-medium text-chrome-text-secondary">Agent Response</span>
+              <span className="text-xs font-semibold text-[#111827]">Agent Response</span>
               {aiReply.includes('```') && (
                 <button
                   onClick={applyFirstCodeBlock}
-                  className="text-[11px] text-orbit-400 hover:underline"
+                  className="text-xs font-medium text-[#635BFF] hover:underline cursor-pointer"
                 >
                   Apply code to editor
                 </button>

@@ -67,7 +67,11 @@ def delete_sandbox_file(rel_path: str) -> None:
 def run_in_sandbox(mode: str, entry_file: str = "main.py") -> Dict[str, Any]:
     root = ensure_sandbox()
     if mode == "pytest":
-        cmd = [sys.executable, "-m", "pytest", "-q"]
+        import importlib.util
+        if importlib.util.find_spec("pytest") is not None:
+            cmd = [sys.executable, "-m", "pytest", "-q"]
+        else:
+            cmd = [sys.executable, "-m", "unittest", "discover", "-s", ".", "-p", "test_*.py"]
     else:
         target = resolve_sandbox_path(entry_file)
         if not target.is_file():

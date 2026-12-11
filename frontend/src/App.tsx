@@ -24,7 +24,7 @@ import RoamingToyBuddy from '@/components/RoamingToyBuddy'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 import { API_BASE } from '@/lib/api'
 
-const CURRENT_APP_VERSION = 'v0.1.20'
+const CURRENT_APP_VERSION = 'v0.1.21'
 
 function isNewerVersion(latestTag: string, currentTag: string): boolean {
   const parse = (v: string) =>
