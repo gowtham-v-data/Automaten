@@ -25,7 +25,7 @@ import { isWebFallbackMode } from '@/lib/webOrbitFallback'
 import { API_BASE } from '@/lib/api'
 import CloverLogo, { AutomatenWordmark } from '@/components/landing/CloverLogo'
 
-const CURRENT_APP_VERSION = 'v0.1.16'
+const CURRENT_APP_VERSION = 'v0.1.17'
 
 function isNewerVersion(latestTag: string, currentTag: string): boolean {
   const parse = (v: string) =>
