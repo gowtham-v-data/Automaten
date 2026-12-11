@@ -156,7 +156,11 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
       onClick={onClose}
     >
       <div
-        className="w-full max-w-sm rounded-2xl p-6 space-y-4 transition-all duration-300 bg-white border border-[#E5DACB] shadow-[0_24px_60px_-15px_rgba(120,90,56,0.28)] text-[#1F1A14]"
+        className={`w-full max-w-sm rounded-2xl p-6 space-y-4 transition-all duration-300 ${
+          isSandal
+            ? 'bg-white border border-[#E8DDD0] shadow-[0_24px_60px_-15px_rgba(120,90,56,0.28)] text-[#1F1A14]'
+            : 'bg-white border border-[#E4E4EA] shadow-2xl text-[#111827]'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
@@ -180,7 +184,9 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
           {mode === 'signup' && (
             <div
               className={`flex items-center gap-2 px-3 h-10 rounded-xl border transition-colors ${
-'border-[#E5DACB] bg-[#FAF5EC] focus-within:border-[#9C7448]'
+                isSandal
+                  ? 'border-[#E3D4BF] bg-[#FAF5EC] focus-within:border-[#9C7448]'
+                  : 'border-[#E4E4EA] bg-[#F4F4F6] focus-within:border-[#635BFF]'
               }`}
             >
               <User size={15} className={isSandal ? 'text-[#85796B]' : 'text-slate-400'} />
@@ -242,7 +248,9 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
             type="submit"
             disabled={loading}
             className={`w-full h-10 rounded-xl text-white text-sm font-semibold flex items-center justify-center gap-2 disabled:opacity-50 transition-all duration-300 cursor-pointer ${
-'bg-[#9C7448] hover:bg-[#856038] shadow-sm shadow-[#9C7448]/25'
+                isSandal
+                  ? 'bg-[#9C7448] hover:bg-[#856038] shadow-sm shadow-[#9C7448]/25'
+                  : 'bg-[#635BFF] hover:bg-[#5249F5] shadow-sm shadow-[#635BFF]/25'
             }`}
           >
             {loading && <Loader2 size={15} className="animate-spin" />}
@@ -285,9 +293,13 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
               }
               setError('Set VITE_GOOGLE_CLIENT_ID in environment variables to enable 1-click Google Sign-In.')
             }}
-            className="w-full h-10 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer border-[#E5DACB] bg-[#FAF5EC] hover:bg-[#F2EAE0] text-[#1F1A14]"
+            className={`w-full h-10 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer ${
+              isSandal
+                ? 'border-[#E3D4BF] bg-[#FAF5EC] hover:bg-[#F2E7D8] text-[#1F1A14]'
+                : 'border-[#E4E4EA] bg-[#F4F4F6] hover:bg-[#ECECF1] text-[#111827]'
+            }`}
           >
-            <span className="font-bold text-[#9C7448]">G</span> Continue with Google
+            <span className={`font-bold ${isSandal ? 'text-[#9C7448]' : 'text-[#635BFF]'}`}>G</span> Continue with Google
           </button>
         )}
 
@@ -299,7 +311,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
                 type="button"
                 onClick={() => setMode('signup')}
                 className={`font-semibold hover:underline cursor-pointer ${
-'text-[#9C7448]'
+                isSandal ? 'text-[#9C7448]' : 'text-[#635BFF]'
                 }`}
               >
                 Sign up
@@ -312,7 +324,7 @@ export default function AuthModal({ open, onClose, onAuthenticated, variant = 'd
                 type="button"
                 onClick={() => setMode('login')}
                 className={`font-semibold hover:underline cursor-pointer ${
-'text-[#9C7448]'
+                isSandal ? 'text-[#9C7448]' : 'text-[#635BFF]'
                 }`}
               >
                 Sign in

@@ -2,7 +2,6 @@ import { useState, useCallback } from 'react'
 import { Search, Globe, Github, Mail, BookOpen, MessageCircle, Download } from 'lucide-react'
 import { useTabStore } from '@/stores/tabStore'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
-import CloverLogo, { AutomatenWordmark } from './landing/CloverLogo'
 
 const SHORTCUTS = [
   { name: 'Google', url: 'https://www.google.com', icon: Search, color: 'bg-blue-500' },
@@ -48,10 +47,14 @@ export default function NewTabPage() {
       {/* Logo */}
       <div className="mb-6 sm:mb-10 text-center">
         <div className="inline-flex items-center justify-center gap-3">
-          <CloverLogo size={40} />
-          <AutomatenWordmark height={26} />
+          <div className="w-10 h-10 rounded-xl bg-[#635BFF] text-white flex items-center justify-center font-bold text-lg shadow-sm shadow-[#635BFF]/25">
+            A
+          </div>
+          <span className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111827]">
+            Automaten
+          </span>
         </div>
-        <p className="text-xs sm:text-sm text-[#6B5E50] text-center mt-2">
+        <p className="text-xs sm:text-sm text-[#6B7280] text-center mt-2">
           AI-Powered Agentic Browser
         </p>
         {isWebFallbackMode() && (
@@ -60,7 +63,7 @@ export default function NewTabPage() {
               href="https://github.com/gowtham-v-data/Automaten/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FAF5EC] border border-[#E5DACB] text-[#856038] hover:bg-[#F2EAE0] text-xs font-medium transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EEECFF] border border-[#DCD8FF] text-[#4338CA] hover:bg-[#E0DCFF] text-xs font-medium transition-colors shadow-xs"
             >
               <Download size={13} />
               Download Automaten Desktop (.exe)
@@ -71,14 +74,14 @@ export default function NewTabPage() {
 
       {/* Search bar */}
       <form onSubmit={handleSearch} className="w-full max-w-[580px] mb-8 sm:mb-10">
-        <div className="flex items-center h-11 bg-white rounded-full px-4 gap-3 border border-[#E5DACB] hover:border-[#C49B6C] focus-within:border-[#9C7448] focus-within:ring-2 focus-within:ring-[#EFE3D0] transition-all shadow-sm">
-          <Search size={18} className="text-[#6B5E50] shrink-0" />
+        <div className="flex items-center h-11 bg-[#F4F4F6] rounded-full px-4 gap-3 border border-[#E4E4EA] hover:border-[#635BFF]/50 focus-within:bg-white focus-within:border-[#635BFF] focus-within:ring-2 focus-within:ring-[#EEECFF] transition-all shadow-xs">
+          <Search size={18} className="text-[#6B7280] shrink-0" />
           <input
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search the web or enter a URL"
-            className="flex-1 bg-transparent text-sm text-[#1F1A14] outline-none placeholder:text-[#6B5E50]/70 min-w-0"
+            className="flex-1 bg-transparent text-sm text-[#111827] outline-none placeholder:text-[#6B7280]/80 min-w-0"
             autoFocus
             spellCheck={false}
           />
@@ -111,7 +114,7 @@ export default function NewTabPage() {
 
       {/* Footer */}
       <div className="mt-8 sm:absolute sm:bottom-4">
-        <span className="text-xs text-[#6B5E50]">Automaten v0.1.15</span>
+        <span className="text-xs text-[#6B7280]">Automaten v0.1.16</span>
       </div>
     </div>
   )

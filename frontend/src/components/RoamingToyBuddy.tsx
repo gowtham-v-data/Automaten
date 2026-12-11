@@ -409,7 +409,7 @@ export default function RoamingToyBuddy() {
           <button
             type="button"
             onClick={() => setPickerOpen((v) => !v)}
-            className="px-3 py-1 rounded-full bg-[#FAF5EC] hover:bg-[#F2EAE0] border border-[#E5DACB] text-[11px] font-medium text-[#856038] shadow-xs transition-colors cursor-pointer"
+            className="px-3 py-1 rounded-full bg-[#EEECFF] hover:bg-[#DCD8FF] border border-[#DCD8FF] text-[11px] font-medium text-[#4338CA] shadow-xs transition-colors cursor-pointer"
           >
             {TOY_BUDDY_CATALOG.find((b) => b.id === animal)?.name || 'Toy Buddy'} ▾
           </button>
@@ -419,14 +419,14 @@ export default function RoamingToyBuddy() {
               const info = TOY_BUDDY_CATALOG.find((b) => b.id === animal)
               if (info) setAction(info.signatureAction)
             }}
-            className="px-2.5 py-1 rounded-full bg-[#9C7448] hover:bg-[#856038] text-[11px] font-medium text-white shadow-xs transition-colors cursor-pointer"
+            className="px-2.5 py-1 rounded-full bg-[#635BFF] hover:bg-[#5249F5] text-[11px] font-medium text-white shadow-xs transition-colors cursor-pointer"
           >
             Funny Action
           </button>
           <button
             type="button"
             onClick={() => setHidden(true)}
-            className="px-2.5 py-1 rounded-full bg-white/95 border border-[#E5DACB] text-[11px] text-[#6B5E50] hover:text-[#1F1A14] shadow-xs cursor-pointer"
+            className="px-2.5 py-1 rounded-full bg-white/95 border border-[#E4E4EA] text-[11px] text-[#6B7280] hover:text-[#111827] shadow-xs cursor-pointer"
           >
             Hide
           </button>

@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Minus, Square, X, Copy } from 'lucide-react'
 import clsx from 'clsx'
 import { isWebFallbackMode } from '@/lib/webOrbitFallback'
-import CloverLogo, { AutomatenWordmark } from './landing/CloverLogo'
+import CloverLogo from './landing/CloverLogo'
 
 export default function TitleBar() {
   const [isMaximized, setIsMaximized] = useState(false)
@@ -15,11 +15,11 @@ export default function TitleBar() {
   }, [])
 
   return (
-    <div className="h-8 flex items-center bg-chrome-bg drag-region select-none shrink-0">
+    <div className="h-8 flex items-center bg-[#F4F4F6] border-b border-[#E4E4EA] drag-region select-none shrink-0">
       {/* App logo */}
       <div className="flex items-center gap-2 px-3 no-drag">
-        <CloverLogo size={18} variant="calm" />
-        <AutomatenWordmark height={12} variant="calm" />
+        <CloverLogo size={18} />
+        <span className="text-xs font-bold tracking-wider text-[#111827]">AUTOMATEN</span>
       </div>
 
       {/* Spacer */}

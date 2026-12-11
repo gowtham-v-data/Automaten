@@ -41,18 +41,18 @@ export default function Sidebar() {
   if (!sidebarPanel) return null
 
   return (
-    <div className="fixed inset-0 z-40 w-full md:static md:w-[380px] border-l border-chrome-border bg-chrome-bg flex flex-col shrink-0 shadow-xl md:shadow-none">
+    <div className="fixed inset-0 z-40 w-full md:static md:w-[370px] md:my-1.5 md:mr-1.5 md:rounded-xl border border-[#E4E4EA] bg-white flex flex-col shrink-0 shadow-lg md:shadow-xs overflow-hidden">
       {/* Header */}
-      <div className="h-10 flex items-center justify-between px-4 border-b border-chrome-border shrink-0">
-        <h2 className="text-sm font-medium text-chrome-text">
+      <div className="h-11 flex items-center justify-between px-4 border-b border-[#E4E4EA] bg-white shrink-0">
+        <h2 className="text-sm font-semibold text-[#111827]">
           {PANEL_TITLES[sidebarPanel] || sidebarPanel}
         </h2>
         <button
           onClick={closePanel}
-          className="p-1 rounded hover:bg-chrome-hover transition-colors"
+          className="p-1.5 rounded-lg hover:bg-[#F4F4F6] transition-colors"
           title="Close"
         >
-          <X size={14} className="text-chrome-text-secondary" />
+          <X size={14} className="text-[#6B7280]" />
         </button>
       </div>
 

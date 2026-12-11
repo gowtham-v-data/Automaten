@@ -14,7 +14,7 @@ export default function TabBar() {
   })
 
   return (
-    <div className="h-9 flex items-end bg-chrome-bg px-1 shrink-0 overflow-hidden">
+    <div className="h-9 flex items-end bg-[#F4F4F6]/80 border-b border-[#E4E4EA] px-2 shrink-0 overflow-hidden">
       {/* Tabs */}
       <div className="flex items-end flex-1 overflow-x-auto scrollbar-hide">
         {sortedTabs.map((tab) => (
