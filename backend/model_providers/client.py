@@ -158,6 +158,15 @@ async def _call_openai(
             if resp.status_code == 400 and "response_format" in body:
                 body.pop("response_format", None)
                 continue
+            if resp.status_code == 400 and ("tool_use_failed" in resp.text or "Tool choice is none" in resp.text):
+                if not any(m.get("content", "").startswith("[NO_TOOLS]") for m in body["messages"]):
+                    body["messages"] = list(body["messages"]) + [
+                        {
+                            "role": "system",
+                            "content": "[NO_TOOLS] Do not call any tools or functions. Answer directly in plain text/Markdown.",
+                        }
+                    ]
+                    continue
             if resp.status_code >= 400:
                 raise ModelProviderError(f"{provider_label} error {resp.status_code}: {resp.text[:300]}")
             data = resp.json()

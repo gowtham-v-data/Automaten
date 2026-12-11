@@ -307,9 +307,9 @@ function CompanionChatView({
         )}
 
         {error && (
-          <div className="flex items-start gap-2 bg-red-500/10 border border-red-500/30 rounded-lg p-2.5 text-xs text-red-300">
-            <AlertTriangle size={14} className="shrink-0 mt-0.5" />
-            <span>{error}</span>
+          <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-lg p-2.5 text-xs text-red-700 overflow-hidden">
+            <AlertTriangle size={14} className="shrink-0 mt-0.5 text-red-500" />
+            <span className="min-w-0 break-words">{error}</span>
           </div>
         )}
         <div ref={endRef} />
