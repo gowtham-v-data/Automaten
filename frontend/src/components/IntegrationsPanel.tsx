@@ -335,7 +335,7 @@ export default function IntegrationsPanel() {
                   </div>
                   <button
                     onClick={() => setConnectingId(connectingId === item.id ? null : item.id)}
-                    className="px-2.5 py-1 rounded bg-orbit-600/20 hover:bg-orbit-600/30 text-orbit-300 text-xs shrink-0"
+                    className="px-2.5 py-1 rounded-md bg-[#EEECFF] hover:bg-[#E0DCFF] text-[#4338CA] border border-[#D4D0FF] font-medium text-xs shrink-0 transition-colors"
                   >
                     Connect
                   </button>

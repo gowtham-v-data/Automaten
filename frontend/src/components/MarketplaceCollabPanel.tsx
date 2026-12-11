@@ -217,14 +217,14 @@ export default function MarketplaceCollabPanel() {
 
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {error && (
-          <div className="flex items-start gap-2 bg-red-500/10 border border-red-500/30 rounded-lg p-2.5 text-xs text-red-300">
-            <AlertTriangle size={14} className="shrink-0 mt-0.5" />
-            <span>{error}</span>
+          <div className="flex items-start gap-2 bg-red-50 border border-red-200 rounded-lg p-2.5 text-xs text-red-700 overflow-hidden">
+            <AlertTriangle size={14} className="shrink-0 mt-0.5 text-red-500" />
+            <span className="min-w-0 break-words">{error}</span>
           </div>
         )}
 
         {notice && (
-          <div className="flex items-start gap-2 bg-orbit-500/10 border border-orbit-500/30 rounded-lg p-2.5 text-xs text-green-300">
+          <div className="flex items-start gap-2 bg-[#EEECFF] border border-[#D4D0FF] rounded-lg p-2.5 text-xs text-[#4338CA]">
             <CheckCircle2 size={14} className="shrink-0 mt-0.5" />
             <span>{notice}</span>
           </div>
@@ -298,7 +298,7 @@ export default function MarketplaceCollabPanel() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5">
                       <p className="font-semibold text-chrome-text truncate">{agent.name}</p>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-orbit-500/15 text-green-300 flex items-center gap-0.5 shrink-0">
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#EEECFF] text-[#4338CA] border border-[#D4D0FF] font-medium flex items-center gap-0.5 shrink-0">
                         <ShieldCheck size={10} /> {agent.security_status}
                       </span>
                     </div>
@@ -311,15 +311,15 @@ export default function MarketplaceCollabPanel() {
                 <div className="flex items-center justify-between pt-1 border-t border-chrome-border/60 text-[11px] text-chrome-text-secondary">
                   <span className="flex items-center gap-2">
                     <span>v{agent.latest_version}</span>
-                    <span className="flex items-center gap-0.5 text-amber-300">
-                      <Star size={11} className="fill-amber-300" /> {agent.rating_avg}
+                    <span className="flex items-center gap-0.5 text-amber-600 font-medium">
+                      <Star size={11} className="fill-amber-400 text-amber-500" /> {agent.rating_avg}
                     </span>
                     <span>{agent.install_count} installs</span>
                   </span>
 
                   <button
                     onClick={() => handleInstall(agent)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded bg-orbit-600/20 hover:bg-orbit-600/30 text-orbit-300 font-medium"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#EEECFF] hover:bg-[#E0DCFF] text-[#4338CA] border border-[#D4D0FF] font-medium transition-colors"
                   >
                     <Download size={11} /> Install
                   </button>
@@ -423,7 +423,7 @@ export default function MarketplaceCollabPanel() {
                     </select>
                     <button
                       onClick={handleShareCompanion}
-                      className="flex items-center gap-1 px-2.5 rounded bg-orbit-600/20 hover:bg-orbit-600/30 text-orbit-300 text-[11px]"
+                      className="flex items-center gap-1 px-2.5 rounded-md bg-[#EEECFF] hover:bg-[#E0DCFF] text-[#4338CA] border border-[#D4D0FF] font-medium text-[11px] transition-colors"
                     >
                       <Share2 size={11} /> Share
                     </button>

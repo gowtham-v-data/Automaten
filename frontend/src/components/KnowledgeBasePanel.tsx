@@ -414,10 +414,10 @@ export default function KnowledgeBasePanel() {
                     <span className="font-medium text-chrome-text truncate">{log.query}</span>
                     <span
                       className={clsx(
-                        'text-[10px] px-1.5 py-0.5 rounded shrink-0',
+                        'text-[10px] px-1.5 py-0.5 rounded font-medium shrink-0',
                         log.abstained
-                          ? 'bg-amber-500/20 text-amber-300'
-                          : 'bg-orbit-500/20 text-green-300'
+                          ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                          : 'bg-[#EEECFF] text-[#4338CA] border border-[#D4D0FF]'
                       )}
                     >
                       {log.abstained ? 'abstained' : `score ${log.top_score.toFixed(2)}`}

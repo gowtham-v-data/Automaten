@@ -7,7 +7,6 @@ import {
 import clsx from 'clsx'
 import { useAIStore } from '@/stores/aiStore'
 import MarkdownContent from '@/components/MarkdownContent'
-import CloverBuddy, { detectPromptMood, type BuddyMood } from '@/components/CloverBuddy'
 
 type SubTab = 'chat' | 'tasks' | 'healing' | 'models'
 
@@ -22,18 +21,6 @@ export default function AIAssistantPanel() {
   const checkBackend = useAIStore((s) => s.checkBackend)
   const loadChatHistory = useAIStore((s) => s.loadChatHistory)
   const loadModelConfigs = useAIStore((s) => s.loadModelConfigs)
-
-  const lastUserMsg = [...messages].reverse().find((m) => m.role === 'user')?.content || ''
-  const buddyMood: BuddyMood =
-    chatError || taskError
-      ? 'sad'
-      : chatLoading || taskLoading
-        ? 'thinking'
-        : lastUserMsg
-          ? detectPromptMood(lastUserMsg)
-          : backendOnline
-            ? 'happy'
-            : 'idle'
 
   useEffect(() => {
     checkBackend()
@@ -74,11 +61,6 @@ export default function AIAssistantPanel() {
             )
           })}
         </div>
-      </div>
-
-      {/* Interactive Clover Buddy Toy */}
-      <div className="px-3 py-2 border-b border-chrome-border bg-gradient-to-r from-orbit-100/70 via-white to-sky-50/60 transition-all duration-300">
-        <CloverBuddy mood={buddyMood} size={44} />
       </div>
 
       {/* Tab Content */}
