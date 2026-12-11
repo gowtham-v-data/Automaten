@@ -269,7 +269,7 @@ export function registerIpcHandlers({
         }
       })
 
-      authWin.loadURL('https://clover-ten-gamma.vercel.app/?desktopAuth=1').catch((err) => {
+      authWin.loadURL('https://automaten-browser.web.app/?desktopAuth=1').catch((err) => {
         if (!settled) {
           settled = true
           resolve({ ok: false, error: err instanceof Error ? err.message : String(err) })
