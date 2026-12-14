@@ -1,4 +1,4 @@
-name: Build & Release Clover Desktop
+name: Build & Release Automaten Desktop
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install dependencies
         run: npm install
@@ -26,6 +26,27 @@ jobs:
         run: npm run dist:win
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      - name: Sign Windows Installer via SignPath
+        if: env.SIGNPATH_API_TOKEN != ''
+        shell: pwsh
+        env:
+          SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
+        run: |
+          Install-Module -Name SignPath -Force -Scope CurrentUser
+          Import-Module SignPath
+          $exe = Get-ChildItem -Path "dist\*.exe" | Where-Object { $_.Name -notlike "__uninstaller*" } | Select-Object -First 1
+          if (-not $exe) { throw "No installer .exe found in dist/" }
+          $signedPath = Join-Path $exe.DirectoryName ("signed-" + $exe.Name)
+          Submit-SigningRequest `
+            -InputArtifactPath $exe.FullName `
+            -ApiToken $env:SIGNPATH_API_TOKEN `
+            -OrganizationId "968058c4-449f-4835-8d97-4d0cf92dd52a" `
+            -ProjectSlug "Automaten" `
+            -SigningPolicySlug "release-signing" `
+            -OutputArtifactPath $signedPath `
+            -WaitForCompletion
+          Move-Item -Force $signedPath $exe.FullName
 
       - name: Upload Release Asset
         uses: softprops/action-gh-release@v2
