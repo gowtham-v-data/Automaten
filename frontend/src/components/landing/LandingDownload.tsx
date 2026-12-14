@@ -24,14 +24,6 @@ export default function LandingDownload() {
     setDownloadingId(platform.id)
     setDownloadedId(null)
 
-    const link = document.createElement('a')
-    link.href = platform.downloadUrl
-    if (platform.fileName) link.download = platform.fileName
-    link.rel = 'noopener noreferrer'
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-
     window.setTimeout(() => {
       setDownloadingId(null)
       setDownloadedId(platform.id)
@@ -148,8 +140,10 @@ export default function LandingDownload() {
                   <div className="mt-7">
                     {platform.available ? (
                       <div className="space-y-3">
-                        <button
-                          type="button"
+                        <a
+                          href={platform.downloadUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           onClick={() => handleDownload(platform)}
                           className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#9C7448] hover:bg-[#856038] text-white font-bold text-base shadow-lg shadow-[#9C7448]/25 transition-all duration-300 cursor-pointer"
                         >
@@ -157,7 +151,7 @@ export default function LandingDownload() {
                           {isDownloading
                             ? `Starting ${platform.fileName || 'download'}...`
                             : `Download AUTOMATEN for ${platform.name}`}
-                        </button>
+                        </a>
 
                         {isDone && (
                           <div className="rounded-xl bg-[#FAF5EC] border border-[#C49B6C] px-4 py-2.5 text-xs text-[#1F1A14] flex items-center justify-between gap-2">
@@ -167,7 +161,7 @@ export default function LandingDownload() {
                             </span>
                             <a
                               href={platform.downloadUrl}
-                              download={platform.fileName}
+                              target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-[#9C7448] font-semibold hover:underline shrink-0"
                             >
