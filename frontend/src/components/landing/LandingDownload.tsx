@@ -218,6 +218,28 @@ export default function LandingDownload() {
             )
           })}
         </div>
+
+        <p className="mt-8 text-center text-xs text-[#5E5448]">
+          Free code signing provided by{' '}
+          <a
+            href="https://signpath.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#9C7448] font-medium hover:underline"
+          >
+            SignPath.io
+          </a>
+          , certificate by{' '}
+          <a
+            href="https://signpath.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#9C7448] font-medium hover:underline"
+          >
+            SignPath Foundation
+          </a>
+          .
+        </p>
       </div>
     </section>
   )

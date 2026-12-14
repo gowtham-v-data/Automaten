@@ -18,7 +18,7 @@ interface LandingPageProps {
   onOpenWebApp: () => void
 }
 
-const VALID_PATHS = new Set(['/', '/features', '/companions', '/docs', '/security', '/download'])
+const VALID_PATHS = new Set(['/', '/features', '/companions', '/docs', '/security', '/download', '/privacy'])
 
 function getNormalizedPath(): string {
   const raw = window.location.pathname.replace(/\/+$/, '') || '/'
@@ -104,6 +104,36 @@ export default function LandingPage({ onOpenWebApp: _onOpenWebApp }: LandingPage
         )}
 
         {currentPath === '/security' && <LandingSecurity />}
+
+        {currentPath === '/privacy' && (
+          <section className="py-24 sm:py-28 bg-white border-t border-[#E8DDD0]">
+            <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-6 text-[#1F1A14]">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">AUTOMATEN Privacy Policy</h1>
+              <p className="text-sm text-[#5E5448]">Last updated: December 2026</p>
+              <div className="space-y-4 text-sm sm:text-base text-[#5E5448] leading-relaxed">
+                <p>
+                  AUTOMATEN is an open-source Agentic AI Desktop Browser. Your browsing history, bookmarks,
+                  local RAG collections, and AI model API keys are stored locally on your device unless you
+                  explicitly sign in or send prompts to a configured third-party AI provider (such as OpenAI,
+                  Google Gemini, Anthropic Claude, Groq, or your local Ollama instance).
+                </p>
+                <p>
+                  When you sign in with email/password or Google OAuth, only your basic account profile
+                  (name, email, and authentication token) is stored to sync your workspace session. We do not
+                  sell personal data or inject advertising trackers.
+                </p>
+                <p>
+                  Consequential browser automation actions pause for your explicit approval before execution.
+                  For questions or data deletion requests, contact{' '}
+                  <a href="mailto:viji29783@gmail.com" className="text-[#9C7448] font-medium hover:underline">
+                    viji29783@gmail.com
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
 
         {currentPath === '/download' && (
           <>
