@@ -407,6 +407,7 @@ export function ensureOrbitWebBridge(): void {
       captureScreenshot: async () => null,
     },
     ai: {
+      getBackendUrl: () => 'https://clover-37ii.onrender.com',
       getBackendStatus: async () => {
         try {
           const res = await fetch(`${BACKEND_ORIGIN}/health`)

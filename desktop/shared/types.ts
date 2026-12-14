@@ -266,6 +266,7 @@ export const IPC = {
   PAGE_EXECUTE_ACTION: 'page:executeAction',
   PAGE_CAPTURE_SCREENSHOT: 'page:captureScreenshot',
   AI_BACKEND_STATUS: 'ai:backendStatus',
+  AI_BACKEND_URL_SYNC: 'ai:backendUrlSync',
 
   // File communication bridge (user-selected dialog only)
   FILE_PICK_AND_READ: 'file:pickAndRead',
@@ -446,6 +447,7 @@ export interface OrbitAPI {
   }
   ai: {
     getBackendStatus(): Promise<{ running: boolean; url: string }>
+    getBackendUrl(): string
   }
   files: {
     pickAndRead(): Promise<{ name: string; path: string; content: string; size: number } | null>

@@ -168,7 +168,8 @@ const api: OrbitAPI = {
   },
 
   ai: {
-    getBackendStatus: () => ipcRenderer.invoke(IPC.AI_BACKEND_STATUS)
+    getBackendStatus: () => ipcRenderer.invoke(IPC.AI_BACKEND_STATUS),
+    getBackendUrl: () => ipcRenderer.sendSync(IPC.AI_BACKEND_URL_SYNC) as string
   },
 
   files: {

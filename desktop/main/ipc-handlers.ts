@@ -130,6 +130,9 @@ export function registerIpcHandlers({
   ipcMain.handle(IPC.PAGE_EXECUTE_ACTION, (_e, action) => browserBridge.executeAction(action))
   ipcMain.handle(IPC.PAGE_CAPTURE_SCREENSHOT, () => browserBridge.captureScreenshot())
   ipcMain.handle(IPC.AI_BACKEND_STATUS, () => backendManager.getStatus())
+  ipcMain.on(IPC.AI_BACKEND_URL_SYNC, (event) => {
+    event.returnValue = backendManager.getUrl()
+  })
 
   // === File Communication Bridge (native dialog) ===
   ipcMain.handle(IPC.FILE_PICK_AND_READ, async () => {

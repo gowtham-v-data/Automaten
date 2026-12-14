@@ -30,7 +30,7 @@ let tabManager: TabManager | null = null
 let sessionManager: SessionManager | null = null
 let backendManager: BackendManager | null = null
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   // Set app user model ID for Windows
   electronApp.setAppUserModelId('com.project-orbit.browser')
 
@@ -60,6 +60,12 @@ app.whenReady().then(() => {
   initDatabase()
   const db = getDb()
 
+  // Start or attach to AI backend before creating main window so renderer gets exact backend URL
+  backendManager = new BackendManager()
+  await backendManager.start().catch((err) => {
+    console.error('Failed to start AI backend:', err)
+  })
+
   // Create main window
   mainWindow = createMainWindow()
 
@@ -76,10 +82,6 @@ app.whenReady().then(() => {
   const passwordManager = new PasswordManager()
   const extensionManager = new ExtensionManager()
   const browserImporter = new BrowserImporter(bookmarkStore)
-  backendManager = new BackendManager()
-  backendManager.start().catch((err) => {
-    console.error('Failed to start AI backend:', err)
-  })
   extensionManager.loadStartupExtensions().catch((err) => {
     console.error('Failed to load startup extensions:', err)
   })
