@@ -187,7 +187,8 @@ export default function LandingDocsPage({ onNavigate }: LandingDocsPageProps) {
                   </p>
                   <a
                     href={LANDING_CONFIG.platforms[0].downloadUrl}
-                    download={LANDING_CONFIG.platforms[0].fileName}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9C7448] hover:underline pt-1"
                   >
                     Download {LANDING_CONFIG.platforms[0].fileName} →
