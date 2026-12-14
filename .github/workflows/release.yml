@@ -28,11 +28,14 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: false
 
       - name: Sign Windows Installer via SignPath
-        if: env.SIGNPATH_API_TOKEN != ''
         shell: pwsh
         env:
           SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
         run: |
+          if ([string]::IsNullOrWhiteSpace($env:SIGNPATH_API_TOKEN)) {
+            Write-Host "SIGNPATH_API_TOKEN secret is not set; skipping SignPath signing."
+            exit 0
+          }
           Install-Module -Name SignPath -Force -Scope CurrentUser
           Import-Module SignPath
           $exe = Get-ChildItem -Path "dist\*.exe" | Where-Object { $_.Name -notlike "__uninstaller*" } | Select-Object -First 1
