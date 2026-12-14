@@ -524,9 +524,11 @@ function ModelsTab() {
   const [temperature, setTemperature] = useState(0.3)
   const [availableModels, setAvailableModels] = useState<string[]>([])
   const [fetchingModels, setFetchingModels] = useState(false)
+  const [fetchError, setFetchError] = useState<string | null>(null)
 
   const handleFetchModels = async () => {
     setFetchingModels(true)
+    setFetchError(null)
     try {
       const res = await fetch(`${API_BASE}/models/available`, {
         method: 'POST',
@@ -534,10 +536,18 @@ function ModelsTab() {
         body: JSON.stringify({ provider, model, endpoint, api_key: apiKey })
       })
       const data = await res.json().catch(() => ({}))
-      if (res.ok && Array.isArray(data.models) && data.models.length > 0) {
+      if (!res.ok) {
+        setFetchError(data.detail || `Failed to load models (${res.status})`)
+        return
+      }
+      if (Array.isArray(data.models) && data.models.length > 0) {
         setAvailableModels(data.models)
         setModel(data.models[0])
+      } else {
+        setFetchError('No models returned for this provider.')
       }
+    } catch (err) {
+      setFetchError(err instanceof Error ? err.message : 'Failed to load models')
     } finally {
       setFetchingModels(false)
     }
@@ -545,6 +555,8 @@ function ModelsTab() {
 
   const handleProviderChange = (next: string) => {
     setProvider(next)
+    setAvailableModels([])
+    setFetchError(null)
     if (next === 'openai') {
       setModel('gpt-4o-mini')
       setEndpoint('https://api.openai.com/v1')
@@ -592,11 +604,16 @@ function ModelsTab() {
               type="button"
               onClick={handleFetchModels}
               disabled={fetchingModels}
-              className="text-[11px] text-orbit-400 hover:text-orbit-300 disabled:opacity-50"
+              className="text-[11px] font-medium text-[#635BFF] hover:text-[#4338CA] disabled:opacity-50"
             >
               {fetchingModels ? 'Loading...' : 'Load available models'}
             </button>
           </div>
+          {fetchError && (
+            <p className="text-[11px] text-red-600 bg-red-50 border border-red-200 rounded px-2 py-1">
+              {fetchError}
+            </p>
+          )}
           {availableModels.length > 0 ? (
             <select
               value={model}

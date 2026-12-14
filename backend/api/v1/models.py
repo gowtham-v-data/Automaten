@@ -113,25 +113,77 @@ async def list_available_models(req: TestModelRequest):
         )
         if not api_key:
             raise HTTPException(status_code=400, detail="API key is required to fetch models.")
-        async with httpx.AsyncClient(timeout=20.0) as client:
-            resp = await client.get(
-                f"{base}/models",
-                headers={"Authorization": f"Bearer {api_key}"},
-            )
-            if resp.status_code >= 400:
-                raise HTTPException(status_code=400, detail=f"Error {resp.status_code}: {resp.text[:300]}")
-            data = resp.json()
-            ids: List[str] = sorted([m["id"] for m in data.get("data", []) if m.get("id")])
-            return {"models": ids}
+        try:
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.get(
+                    f"{base}/models",
+                    headers={"Authorization": f"Bearer {api_key}"},
+                )
+        except httpx.RequestError as exc:
+            raise HTTPException(status_code=400, detail=f"Could not reach {provider} endpoint: {exc}") from exc
+        if resp.status_code >= 400:
+            raise HTTPException(status_code=400, detail=f"Error {resp.status_code}: {resp.text[:300]}")
+        data = resp.json()
+        ids: List[str] = sorted([m["id"] for m in data.get("data", []) if m.get("id")])
+        return {"models": ids}
+
+    if provider == "gemini":
+        if not api_key:
+            raise HTTPException(status_code=400, detail="API key is required to fetch Gemini models.")
+        base = endpoint or "https://generativelanguage.googleapis.com/v1beta"
+        try:
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.get(f"{base}/models", params={"key": api_key})
+        except httpx.RequestError as exc:
+            raise HTTPException(status_code=400, detail=f"Could not reach Gemini endpoint: {exc}") from exc
+        if resp.status_code >= 400:
+            raise HTTPException(status_code=400, detail=f"Gemini error {resp.status_code}: {resp.text[:300]}")
+        data = resp.json()
+        ids = sorted(
+            [
+                str(m["name"]).replace("models/", "")
+                for m in data.get("models", [])
+                if m.get("name") and "generateContent" in (m.get("supportedGenerationMethods") or [])
+            ]
+        )
+        return {"models": ids or ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"]}
+
+    if provider == "anthropic":
+        if not api_key:
+            raise HTTPException(status_code=400, detail="API key is required to fetch Anthropic models.")
+        base = endpoint or "https://api.anthropic.com/v1"
+        try:
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                resp = await client.get(
+                    f"{base}/models",
+                    headers={"x-api-key": api_key, "anthropic-version": "2023-06-01"},
+                )
+        except httpx.RequestError as exc:
+            raise HTTPException(status_code=400, detail=f"Could not reach Anthropic endpoint: {exc}") from exc
+        if resp.status_code == 404:
+            return {"models": ["claude-3-5-sonnet-latest", "claude-3-5-haiku-latest", "claude-3-7-sonnet-latest"]}
+        if resp.status_code >= 400:
+            raise HTTPException(status_code=400, detail=f"Anthropic error {resp.status_code}: {resp.text[:300]}")
+        data = resp.json()
+        ids = sorted([m["id"] for m in data.get("data", []) if m.get("id")])
+        return {"models": ids or ["claude-3-5-sonnet-latest", "claude-3-5-haiku-latest"]}
 
     if provider == "ollama":
         base = endpoint or "http://127.0.0.1:11434"
-        async with httpx.AsyncClient(timeout=10.0) as client:
-            resp = await client.get(f"{base}/api/tags")
-            if resp.status_code >= 400:
-                raise HTTPException(status_code=400, detail=f"Ollama error {resp.status_code}")
-            data = resp.json()
-            ids = sorted([m["name"] for m in data.get("models", []) if m.get("name")])
-            return {"models": ids}
+        try:
+            async with httpx.AsyncClient(timeout=10.0) as client:
+                resp = await client.get(f"{base}/api/tags")
+        except httpx.RequestError as exc:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Could not connect to Ollama at {base}. Make sure Ollama is running locally.",
+            ) from exc
+        if resp.status_code >= 400:
+            raise HTTPException(status_code=400, detail=f"Ollama error {resp.status_code}")
+        data = resp.json()
+        ids = sorted([m["name"] for m in data.get("models", []) if m.get("name")])
+        if not ids:
+            raise HTTPException(status_code=400, detail="No Ollama models found. Run 'ollama pull llama3.2' first.")
+        return {"models": ids}
 
-    return {"models": []}
+    raise HTTPException(status_code=400, detail=f"Unsupported provider: {provider}")
