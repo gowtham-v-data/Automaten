@@ -36,7 +36,7 @@ export class BrowserBridge {
             .slice(0, 12000);
 
           const selectorCandidates = document.querySelectorAll(
-            'a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="link"], [role="textbox"], [contenteditable="true"]'
+            'a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="link"], [role="textbox"], [role="menuitem"], [role="option"], [contenteditable="true"]'
           );
           const interactiveElements = [];
           let index = 0;
