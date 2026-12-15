@@ -1,5 +1,5 @@
 from contextlib import asynccontextmanager
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, FastAPI, Response
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import init_db
 from backend.api.v1.chat import router as chat_router
@@ -72,6 +72,11 @@ v1_router.include_router(browser_web_router)
 v1_router.include_router(auth_router)
 
 app.include_router(v1_router)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    return Response(status_code=204)
 
 
 @app.get("/health")
