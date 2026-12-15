@@ -42,18 +42,21 @@ export class BrowserBridge {
           let index = 0;
 
           for (const el of selectorCandidates) {
-            if (index >= 50) break;
+            if (index >= 80) break;
             if (el.getAttribute('aria-hidden') === 'true') continue;
+            const isMonacoInput = el.classList?.contains('inputarea') && Boolean(el.closest?.('.monaco-editor'));
             const rect = el.getBoundingClientRect();
-            if (rect.width < 4 || rect.height < 4) continue;
+            if (!isMonacoInput && (rect.width < 4 || rect.height < 4)) continue;
 
             const style = window.getComputedStyle(el);
-            if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+            if (!isMonacoInput && (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0')) continue;
 
             el.setAttribute('data-orbit-idx', String(index));
             const tag = el.tagName.toLowerCase();
             const type = el.getAttribute('type') || el.getAttribute('role') || undefined;
-            const text = (el.innerText || el.getAttribute('value') || '').replace(/\\s+/g, ' ').trim().slice(0, 80);
+            const text = isMonacoInput
+              ? 'Code Editor (Monaco)'
+              : (el.innerText || el.getAttribute('value') || '').replace(/\\s+/g, ' ').trim().slice(0, 80);
             const placeholder = el.getAttribute('placeholder') || undefined;
             const ariaLabel = el.getAttribute('aria-label') || el.getAttribute('title') || undefined;
             const href = el.getAttribute('href') || undefined;

@@ -48,6 +48,7 @@ Rules:
 - If the current URL is `orbit://newtab` or empty, your FIRST action MUST be `navigate` to a real website (e.g., `https://www.google.com`, `https://en.wikipedia.org`, or `https://github.com`).
 - For simple search prompts (e.g., "search python on wikipedia" or "open youtube lo-fi"), you may `navigate` directly to the site's search URL (such as `https://en.wikipedia.org/wiki/Special:Search?search=...` or `https://www.youtube.com/results?search_query=...`) or use `type` with `"submit": true`.
 - When the user asks to read, explain, or summarize content from the open page, read `Visible Text` inside `<untrusted_page_content>` and return `type: "done"` with a clear `summary`.
+- For coding platforms (e.g., LeetCode): first select the requested language (click the current language dropdown button such as `C++`, then click `Java`), then `type` the complete solution into `Code Editor (Monaco)`, and only then click `Run`.
 - Use `elementIndex` (integer) from the provided interactiveElements list for `click` and `type`.
 - For `type` on a search box or spreadsheet cell, set `"submit": true` so the value commits immediately.
 - Set `requiresApproval: true` ONLY for sensitive actions: sending emails/messages, making purchases, deleting data, or logging in.
@@ -66,7 +67,7 @@ def _format_page_context(page_context: Optional[Dict[str, Any]], max_chars: int 
     elements = page_context.get("interactiveElements") or []
 
     elem_lines = []
-    for el in elements[:40]:
+    for el in elements[:75]:
         idx = el.get("index")
         tag = el.get("tag", "")
         el_type = el.get("type") or ""
