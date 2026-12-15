@@ -48,7 +48,7 @@ Rules:
 - If the current URL is `orbit://newtab` or empty, your FIRST action MUST be `navigate` to a real website (e.g., `https://www.google.com`, `https://en.wikipedia.org`, or `https://github.com`).
 - For simple search prompts (e.g., "search python on wikipedia" or "open youtube lo-fi"), you may `navigate` directly to the site's search URL (such as `https://en.wikipedia.org/wiki/Special:Search?search=...` or `https://www.youtube.com/results?search_query=...`) or use `type` with `"submit": true`.
 - When the user asks to read, explain, or summarize content from the open page, read `Visible Text` inside `<untrusted_page_content>` and return `type: "done"` with a clear `summary`.
-- For coding platforms (e.g., LeetCode): first select the requested language (click the current language dropdown button such as `C++`, then click `Java`), then `type` the complete solution into `Code Editor (Monaco)`, and only then click `Run`.
+- For coding platforms (e.g., LeetCode): first click the language dropdown in the **right-pane** Code editor (not any `C++` tab in the left-pane examples), then click `Java`, verify the editor template changed to Java, `type` the complete solution into `Code Editor (Monaco)`, click `Run`, wait `2000`ms if needed, and report the actual `Test Result` in `done.summary`.
 - Use `elementIndex` (integer) from the provided interactiveElements list for `click` and `type`.
 - For `type` on a search box or spreadsheet cell, set `"submit": true` so the value commits immediately.
 - Set `requiresApproval: true` ONLY for sensitive actions: sending emails/messages, making purchases, deleting data, or logging in.
@@ -72,11 +72,14 @@ def _format_page_context(page_context: Optional[Dict[str, Any]], max_chars: int 
         tag = el.get("tag", "")
         el_type = el.get("type") or ""
         label = el.get("text") or el.get("ariaLabel") or el.get("placeholder") or ""
+        aria = el.get("ariaLabel") or ""
         href = el.get("href") or ""
         desc = f"[{idx}] <{tag}"
         if el_type:
             desc += f" type={el_type}"
         desc += f"> {label}"
+        if aria and aria != label:
+            desc += f" [{aria}]"
         if href:
             desc += f" (href={href[:60]})"
         elem_lines.append(desc)

@@ -35,14 +35,23 @@ export class BrowserBridge {
             .trim()
             .slice(0, 12000);
 
-          const selectorCandidates = document.querySelectorAll(
-            'a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="link"], [role="textbox"], [role="menuitem"], [role="option"], [contenteditable="true"], [data-radix-popper-content-wrapper] div, [role="listbox"] div, [role="menu"] div'
-          );
+          const popoverItems = Array.from(document.querySelectorAll(
+            '[data-radix-popper-content-wrapper] [role="option"], [data-radix-popper-content-wrapper] [role="menuitem"], [data-radix-popper-content-wrapper] div, [role="listbox"] [role="option"], [role="listbox"] div, [role="menu"] [role="menuitem"], [role="menu"] div'
+          ));
+          const standardItems = Array.from(document.querySelectorAll(
+            'a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="link"], [role="textbox"], [role="menuitem"], [role="option"], [contenteditable="true"]'
+          ));
+          const seen = new Set();
+          const selectorCandidates = [...popoverItems, ...standardItems].filter((el) => {
+            if (seen.has(el)) return false;
+            seen.add(el);
+            return true;
+          });
           const interactiveElements = [];
           let index = 0;
 
           for (const el of selectorCandidates) {
-            if (index >= 90) break;
+            if (index >= 100) break;
             if (el.getAttribute('aria-hidden') === 'true') continue;
             const isMonacoInput = el.classList?.contains('inputarea') && Boolean(el.closest?.('.monaco-editor'));
             // Skip container divs inside popovers/menus that have child elements (keep leaf items like "Java")
@@ -59,11 +68,14 @@ export class BrowserBridge {
             el.setAttribute('data-orbit-idx', String(index));
             const tag = el.tagName.toLowerCase();
             const type = el.getAttribute('type') || el.getAttribute('role') || undefined;
+            const sideHint = rect.left > window.innerWidth * 0.45 ? 'right-pane' : 'left-pane';
+            const locator = el.getAttribute('data-e2e-locator');
             const text = isMonacoInput
               ? 'Code Editor (Monaco)'
               : rawText.slice(0, 80);
             const placeholder = el.getAttribute('placeholder') || undefined;
-            const ariaLabel = el.getAttribute('aria-label') || el.getAttribute('title') || undefined;
+            const baseAria = el.getAttribute('aria-label') || el.getAttribute('title') || locator || '';
+            const ariaLabel = baseAria ? (baseAria + ' (' + sideHint + ')') : sideHint;
             const href = el.getAttribute('href') || undefined;
 
             interactiveElements.push({
@@ -269,9 +281,13 @@ export class BrowserBridge {
           const typed = await view.webContents.executeJavaScript(`
             (() => {
               const sel = ${JSON.stringify(targetSelector)};
+              const rawText = ${JSON.stringify(text)};
               let el = sel ? document.querySelector(sel) : null;
+              if ((!el || (rawText.includes('\\n') && !el.closest?.('.monaco-editor'))) && document.querySelector('.monaco-editor textarea.inputarea')) {
+                el = document.querySelector('.monaco-editor textarea.inputarea');
+              }
               if (!el) {
-                el = document.querySelector('input[type="search"], input[name="q"], input[name="search"], textarea, input[type="text"]');
+                el = document.querySelector('.monaco-editor textarea.inputarea, input[type="search"], input[name="q"], input[name="search"], textarea, input[type="text"]');
               }
               if (!el) return { ok: false, error: 'Input not found: ' + (sel || 'auto') };
               el.scrollIntoView({ behavior: 'instant', block: 'center' });
@@ -322,13 +338,17 @@ export class BrowserBridge {
             if (typed.x > 0 && typed.y > 0) {
               view.webContents.sendInputEvent({ type: 'mouseDown', x: typed.x, y: typed.y, button: 'left', clickCount: 1 })
               view.webContents.sendInputEvent({ type: 'mouseUp', x: typed.x, y: typed.y, button: 'left', clickCount: 1 })
-              await this.sleep(100)
+              await this.sleep(120)
             }
-            view.webContents.selectAll()
+            view.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'A', modifiers: ['control'] })
+            view.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'A', modifiers: ['control'] })
+            await this.sleep(60)
+            view.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Backspace' })
+            view.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Backspace' })
             await this.sleep(60)
             clipboard.writeText(text)
             view.webContents.paste()
-            await this.sleep(200)
+            await this.sleep(250)
             clipboard.writeText(prevClipboard)
           }
 
