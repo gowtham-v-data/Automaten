@@ -1,4 +1,5 @@
-import time
+import json
+from pathlib import Path
 from typing import Any, Dict, Optional
 import httpx
 from fastapi import APIRouter, HTTPException
@@ -7,46 +8,68 @@ from fastapi.responses import StreamingResponse
 router = APIRouter(prefix="/download", tags=["download"])
 
 GITHUB_RELEASES_LATEST = "https://api.github.com/repos/gowtham-v-data/Automaten/releases/latest"
-_release_cache: Dict[str, Any] = {"ts": 0.0, "name": None, "url": None, "size": None}
 
 
-async def _get_latest_windows_asset() -> Dict[str, Any]:
-    now = time.time()
-    if _release_cache["url"] and (now - _release_cache["ts"]) < 300:
-        return _release_cache
+def _get_app_version() -> str:
+    try:
+        pkg_path = Path(__file__).resolve().parents[3] / "package.json"
+        if pkg_path.exists():
+            data = json.loads(pkg_path.read_text(encoding="utf-8"))
+            ver = str(data.get("version", "")).strip()
+            if ver:
+                return ver
+    except Exception:
+        pass
+    return "0.1.29"
 
+
+async def _resolve_windows_asset() -> Dict[str, Any]:
+    ver = _get_app_version()
+    filename = f"Automaten.Setup.{ver}.exe"
+    direct_url = f"https://github.com/gowtham-v-data/Automaten/releases/download/v{ver}/{filename}"
+
+    # 1. Try direct GitHub release asset URL first (no api.github.com rate limit)
     async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+        try:
+            head = await client.head(direct_url, headers={"User-Agent": "Automaten-Backend"})
+            if head.status_code < 400:
+                return {
+                    "name": filename,
+                    "url": direct_url,
+                    "size": head.headers.get("Content-Length"),
+                }
+        except Exception:
+            pass
+
+        # 2. Fallback to GitHub Releases API only if versioned tag asset isn't ready yet
         resp = await client.get(
             GITHUB_RELEASES_LATEST,
             headers={"Accept": "application/vnd.github+json", "User-Agent": "Automaten-Backend"},
         )
         if resp.status_code >= 400:
-            raise HTTPException(status_code=502, detail="Could not fetch latest release from GitHub.")
+            raise HTTPException(
+                status_code=502,
+                detail=f"Release asset not reachable yet (status {resp.status_code}). Please try All GitHub Releases.",
+            )
         data = resp.json()
-
-    assets = data.get("assets") or []
-    exe_asset: Optional[Dict[str, Any]] = next(
-        (a for a in assets if str(a.get("name", "")).lower().endswith(".exe")),
-        None,
-    )
-    if not exe_asset or not exe_asset.get("browser_download_url"):
-        raise HTTPException(status_code=404, detail="No Windows installer found in latest release.")
-
-    _release_cache.update(
-        {
-            "ts": now,
+        assets = data.get("assets") or []
+        exe_asset: Optional[Dict[str, Any]] = next(
+            (a for a in assets if str(a.get("name", "")).lower().endswith(".exe")),
+            None,
+        )
+        if not exe_asset or not exe_asset.get("browser_download_url"):
+            raise HTTPException(status_code=404, detail="No Windows installer found in latest release.")
+        return {
             "name": exe_asset["name"],
             "url": exe_asset["browser_download_url"],
             "size": exe_asset.get("size"),
         }
-    )
-    return _release_cache
 
 
 @router.get("/windows")
 async def download_windows_installer():
     """Stream the latest Windows .exe installer via Render so ISP/CDN resets on GitHub are bypassed."""
-    asset = await _get_latest_windows_asset()
+    asset = await _resolve_windows_asset()
     filename = asset["name"]
     download_url = asset["url"]
 

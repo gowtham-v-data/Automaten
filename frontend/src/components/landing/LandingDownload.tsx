@@ -155,12 +155,12 @@ export default function LandingDownload() {
 
                         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E5448] px-1">
                           <a
-                            href="https://clover-37ii.onrender.com/api/v1/download/windows"
+                            href={`https://github.com/gowtham-v-data/Automaten/releases/download/${platform.version}/${platform.fileName}`}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-[#9C7448] font-medium hover:underline"
                           >
-                            Mirror Download <ArrowUpRight className="w-3.5 h-3.5" />
+                            Direct GitHub Link <ArrowUpRight className="w-3.5 h-3.5" />
                           </a>
                           <a
                             href={LANDING_CONFIG.releasesUrl}

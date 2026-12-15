@@ -23,7 +23,7 @@ export const LANDING_CONFIG = {
       available: true,
       version: 'v0.1.29',
       requirements: 'Windows 10 / 11 (64-bit) • 4 GB RAM • 300 MB free space',
-      downloadUrl: 'https://github.com/gowtham-v-data/Automaten/releases/download/v0.1.29/Automaten.Setup.0.1.29.exe',
+      downloadUrl: 'https://clover-37ii.onrender.com/api/v1/download/windows',
       fileName: 'Automaten.Setup.0.1.29.exe',
       note: 'Includes full Chromium tabs, local coding sandbox, and desktop automation.',
     },
