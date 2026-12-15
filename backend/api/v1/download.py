@@ -1,0 +1,82 @@
+import time
+from typing import Any, Dict, Optional
+import httpx
+from fastapi import APIRouter, HTTPException
+from fastapi.responses import StreamingResponse
+
+router = APIRouter(prefix="/download", tags=["download"])
+
+GITHUB_RELEASES_LATEST = "https://api.github.com/repos/gowtham-v-data/Automaten/releases/latest"
+_release_cache: Dict[str, Any] = {"ts": 0.0, "name": None, "url": None, "size": None}
+
+
+async def _get_latest_windows_asset() -> Dict[str, Any]:
+    now = time.time()
+    if _release_cache["url"] and (now - _release_cache["ts"]) < 300:
+        return _release_cache
+
+    async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
+        resp = await client.get(
+            GITHUB_RELEASES_LATEST,
+            headers={"Accept": "application/vnd.github+json", "User-Agent": "Automaten-Backend"},
+        )
+        if resp.status_code >= 400:
+            raise HTTPException(status_code=502, detail="Could not fetch latest release from GitHub.")
+        data = resp.json()
+
+    assets = data.get("assets") or []
+    exe_asset: Optional[Dict[str, Any]] = next(
+        (a for a in assets if str(a.get("name", "")).lower().endswith(".exe")),
+        None,
+    )
+    if not exe_asset or not exe_asset.get("browser_download_url"):
+        raise HTTPException(status_code=404, detail="No Windows installer found in latest release.")
+
+    _release_cache.update(
+        {
+            "ts": now,
+            "name": exe_asset["name"],
+            "url": exe_asset["browser_download_url"],
+            "size": exe_asset.get("size"),
+        }
+    )
+    return _release_cache
+
+
+@router.get("/windows")
+async def download_windows_installer():
+    """Stream the latest Windows .exe installer via Render so ISP/CDN resets on GitHub are bypassed."""
+    asset = await _get_latest_windows_asset()
+    filename = asset["name"]
+    download_url = asset["url"]
+
+    client = httpx.AsyncClient(timeout=httpx.Timeout(30.0, read=120.0), follow_redirects=True)
+    req = client.build_request("GET", download_url, headers={"User-Agent": "Automaten-Backend"})
+    upstream = await client.send(req, stream=True)
+
+    if upstream.status_code >= 400:
+        await upstream.aclose()
+        await client.aclose()
+        raise HTTPException(status_code=502, detail=f"Upstream release server returned {upstream.status_code}")
+
+    async def stream_bytes():
+        try:
+            async for chunk in upstream.aiter_bytes(chunk_size=65536):
+                yield chunk
+        finally:
+            await upstream.aclose()
+            await client.aclose()
+
+    headers = {
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "Cache-Control": "no-store",
+    }
+    content_len = upstream.headers.get("Content-Length") or (str(asset["size"]) if asset.get("size") else None)
+    if content_len:
+        headers["Content-Length"] = content_len
+
+    return StreamingResponse(
+        stream_bytes(),
+        media_type="application/octet-stream",
+        headers=headers,
+    )
