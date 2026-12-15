@@ -260,6 +260,15 @@ export class BrowserBridge {
               el.style.outline = '2px solid #5c7cfa';
               setTimeout(() => { el.style.outline = prevOutline; }, 700);
               el.focus();
+              const isMonaco = el.classList?.contains('inputarea') || Boolean(el.closest?.('.monaco-editor'));
+              const monacoApi = window.monaco;
+              if (isMonaco && monacoApi?.editor?.getModels) {
+                const models = monacoApi.editor.getModels();
+                if (models && models.length > 0 && typeof models[0].setValue === 'function') {
+                  models[0].setValue(${JSON.stringify(text)});
+                  return { ok: true };
+                }
+              }
               if (el instanceof HTMLInputElement) {
                 const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
                 if (setter) setter.call(el, ${JSON.stringify(text)});
