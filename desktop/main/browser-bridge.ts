@@ -183,7 +183,7 @@ export class BrowserBridge {
               let el = sel ? document.querySelector(sel) : null;
               if (!el && ${JSON.stringify(fallbackHint)}) {
                 const hint = ${JSON.stringify(fallbackHint)}.toLowerCase();
-                const candidates = Array.from(document.querySelectorAll('a, button, [role="button"], input[type="submit"]'));
+                const candidates = Array.from(document.querySelectorAll('a, button, [role="button"], [role="menuitem"], [role="option"], input[type="submit"]'));
                 el = candidates.find((c) => {
                   const txt = (c.innerText || c.getAttribute('aria-label') || c.getAttribute('value') || '').toLowerCase();
                   return txt && (txt.includes(hint) || hint.includes(txt));
@@ -317,6 +317,9 @@ export class BrowserBridge {
                 const setter = Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, 'value')?.set;
                 if (setter) setter.call(el, ${JSON.stringify(text)});
                 else el.value = ${JSON.stringify(text)};
+              } else if (el.isContentEditable) {
+                const r = el.getBoundingClientRect();
+                return { ok: true, useMonacoPaste: true, x: Math.round(r.left + Math.min(40, r.width / 2)), y: Math.round(r.top + Math.min(20, r.height / 2)) };
               } else if ('value' in el) {
                 el.value = ${JSON.stringify(text)};
               }
