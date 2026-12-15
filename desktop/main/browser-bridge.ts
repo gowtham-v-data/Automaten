@@ -1,4 +1,4 @@
-import type { WebContentsView } from 'electron'
+import { clipboard, type WebContentsView } from 'electron'
 import type { ActionResult, BrowserAction, PageContext } from '@shared/types'
 import type { TabManager } from './tab-manager'
 
@@ -36,27 +36,32 @@ export class BrowserBridge {
             .slice(0, 12000);
 
           const selectorCandidates = document.querySelectorAll(
-            'a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="link"], [role="textbox"], [role="menuitem"], [role="option"], [contenteditable="true"]'
+            'a[href], button, input:not([type="hidden"]), textarea, select, [role="button"], [role="link"], [role="textbox"], [role="menuitem"], [role="option"], [contenteditable="true"], [data-radix-popper-content-wrapper] div, [role="listbox"] div, [role="menu"] div'
           );
           const interactiveElements = [];
           let index = 0;
 
           for (const el of selectorCandidates) {
-            if (index >= 80) break;
+            if (index >= 90) break;
             if (el.getAttribute('aria-hidden') === 'true') continue;
             const isMonacoInput = el.classList?.contains('inputarea') && Boolean(el.closest?.('.monaco-editor'));
+            // Skip container divs inside popovers/menus that have child elements (keep leaf items like "Java")
+            if (el.tagName === 'DIV' && !el.getAttribute('role') && el.children.length > 2) continue;
             const rect = el.getBoundingClientRect();
             if (!isMonacoInput && (rect.width < 4 || rect.height < 4)) continue;
 
             const style = window.getComputedStyle(el);
             if (!isMonacoInput && (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0')) continue;
 
+            const rawText = (el.innerText || el.getAttribute('value') || '').replace(/\\s+/g, ' ').trim();
+            if (el.tagName === 'DIV' && !el.getAttribute('role') && (!rawText || rawText.length > 40)) continue;
+
             el.setAttribute('data-orbit-idx', String(index));
             const tag = el.tagName.toLowerCase();
             const type = el.getAttribute('type') || el.getAttribute('role') || undefined;
             const text = isMonacoInput
               ? 'Code Editor (Monaco)'
-              : (el.innerText || el.getAttribute('value') || '').replace(/\\s+/g, ' ').trim().slice(0, 80);
+              : rawText.slice(0, 80);
             const placeholder = el.getAttribute('placeholder') || undefined;
             const ariaLabel = el.getAttribute('aria-label') || el.getAttribute('title') || undefined;
             const href = el.getAttribute('href') || undefined;
@@ -179,13 +184,22 @@ export class BrowserBridge {
               el.style.outline = '2px solid #5c7cfa';
               el.style.boxShadow = '0 0 12px rgba(92, 124, 250, 0.7)';
               setTimeout(() => { el.style.outline = prevOutline; el.style.boxShadow = prevShadow; }, 700);
+              const r = el.getBoundingClientRect();
+              const x = Math.round(r.left + r.width / 2);
+              const y = Math.round(r.top + r.height / 2);
               el.click();
-              return { ok: true, text: (el.innerText || el.getAttribute('aria-label') || el.tagName).slice(0, 60) };
+              return { ok: true, x, y, text: (el.innerText || el.getAttribute('aria-label') || el.tagName).slice(0, 60) };
             })()
           `)
 
           if (!clicked.ok) {
             return { success: false, message: clicked.error }
+          }
+
+          if (clicked.x > 0 && clicked.y > 0) {
+            view.webContents.focus()
+            view.webContents.sendInputEvent({ type: 'mouseDown', x: clicked.x, y: clicked.y, button: 'left', clickCount: 1 })
+            view.webContents.sendInputEvent({ type: 'mouseUp', x: clicked.x, y: clicked.y, button: 'left', clickCount: 1 })
           }
 
           await this.waitForLoad(view, 4000)
@@ -264,13 +278,18 @@ export class BrowserBridge {
               setTimeout(() => { el.style.outline = prevOutline; }, 700);
               el.focus();
               const isMonaco = el.classList?.contains('inputarea') || Boolean(el.closest?.('.monaco-editor'));
-              const monacoApi = window.monaco;
-              if (isMonaco && monacoApi?.editor?.getModels) {
-                const models = monacoApi.editor.getModels();
-                if (models && models.length > 0 && typeof models[0].setValue === 'function') {
-                  models[0].setValue(${JSON.stringify(text)});
-                  return { ok: true };
+              if (isMonaco) {
+                const monacoApi = window.monaco;
+                if (monacoApi?.editor?.getModels) {
+                  const models = monacoApi.editor.getModels();
+                  if (models && models.length > 0 && typeof models[0].setValue === 'function') {
+                    models[0].setValue(${JSON.stringify(text)});
+                    return { ok: true };
+                  }
                 }
+                const editorSurface = el.closest?.('.monaco-editor')?.querySelector?.('.view-lines') || el.closest?.('.monaco-editor') || el;
+                const r = editorSurface.getBoundingClientRect();
+                return { ok: true, useMonacoPaste: true, x: Math.round(r.left + Math.min(80, r.width / 2)), y: Math.round(r.top + Math.min(40, r.height / 2)) };
               }
               if (el instanceof HTMLInputElement) {
                 const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
@@ -294,6 +313,22 @@ export class BrowserBridge {
               return { ok: true };
             })()
           `)
+
+          if (typed.useMonacoPaste) {
+            const prevClipboard = clipboard.readText()
+            view.webContents.focus()
+            if (typed.x > 0 && typed.y > 0) {
+              view.webContents.sendInputEvent({ type: 'mouseDown', x: typed.x, y: typed.y, button: 'left', clickCount: 1 })
+              view.webContents.sendInputEvent({ type: 'mouseUp', x: typed.x, y: typed.y, button: 'left', clickCount: 1 })
+              await this.sleep(100)
+            }
+            view.webContents.selectAll()
+            await this.sleep(60)
+            clipboard.writeText(text)
+            view.webContents.paste()
+            await this.sleep(200)
+            clipboard.writeText(prevClipboard)
+          }
 
           if (!typed.ok) {
             // Fallback for canvas-based apps (Google Sheets, Docs, Excel Online) using native key input
