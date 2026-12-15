@@ -153,6 +153,25 @@ export default function LandingDownload() {
                             : `Download AUTOMATEN for ${platform.name}`}
                         </a>
 
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#5E5448] px-1">
+                          <a
+                            href="https://clover-37ii.onrender.com/api/v1/download/windows"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#9C7448] font-medium hover:underline"
+                          >
+                            Mirror Download <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                          <a
+                            href={LANDING_CONFIG.releasesUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#5E5448] hover:text-[#1F1A14] hover:underline"
+                          >
+                            All GitHub Releases <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+
                         {isDone && (
                           <div className="rounded-xl bg-[#FAF5EC] border border-[#C49B6C] px-4 py-2.5 text-xs text-[#1F1A14] flex items-center justify-between gap-2">
                             <span className="flex items-center gap-2">
