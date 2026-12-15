@@ -187,7 +187,9 @@ export class BrowserBridge {
               const r = el.getBoundingClientRect();
               const x = Math.round(r.left + r.width / 2);
               const y = Math.round(r.top + r.height / 2);
-              el.click();
+              if (x <= 0 || y <= 0) {
+                el.click();
+              }
               return { ok: true, x, y, text: (el.innerText || el.getAttribute('aria-label') || el.tagName).slice(0, 60) };
             })()
           `)
