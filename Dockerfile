@@ -6,7 +6,8 @@ WORKDIR /app
 COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 
-# Copy backend source
+# Copy backend source and package.json (for app version metadata)
+COPY package.json ./package.json
 COPY backend ./backend
 
 # Persist SQLite DB in /app/data
