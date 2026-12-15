@@ -384,15 +384,44 @@ export function ensureOrbitWebBridge(): void {
     },
     page: {
       getContext: async () => {
-        const cached = (window as unknown as { __CLOVER_WEB_PAGE_CONTEXT__?: unknown }).__CLOVER_WEB_PAGE_CONTEXT__
-        if (cached) return cached as ReturnType<OrbitAPI['page']['getContext']> extends Promise<infer R> ? R : never
         const active = tabs.find((t) => t.id === activeTabId)
         if (!active || active.url === 'orbit://newtab') return null
+        const cached = (window as unknown as {
+          __CLOVER_WEB_PAGE_CONTEXT__?: ReturnType<OrbitAPI['page']['getContext']> extends Promise<infer R> ? R : never
+        }).__CLOVER_WEB_PAGE_CONTEXT__
+        if (cached && cached.url === active.url && cached.textContent) {
+          return cached
+        }
+        try {
+          const res = await fetch(`${BACKEND_ORIGIN}/api/v1/web/fetch?url=${encodeURIComponent(active.url)}`)
+          if (res.ok) {
+            const json = await res.json()
+            const ctx = {
+              url: json.final_url || active.url,
+              title: json.title || active.title,
+              metaDescription: json.meta_description || '',
+              textContent: json.text_content || '',
+              interactiveElements: (json.links || []).slice(0, 25).map((l: { title: string; url: string }, idx: number) => ({
+                index: idx + 1,
+                tag: 'a',
+                text: l.title,
+                href: l.url,
+                selector: `a[href="${l.url}"]`,
+              })),
+              capturedAt: Date.now(),
+            }
+            ;(window as unknown as { __CLOVER_WEB_PAGE_CONTEXT__?: unknown }).__CLOVER_WEB_PAGE_CONTEXT__ = ctx
+            return ctx
+          }
+        } catch {
+          // fallback below
+        }
+        if (cached) return cached
         return {
           url: active.url,
           title: active.title,
           metaDescription: '',
-          textContent: `Active URL in Clover Web: ${active.url}`,
+          textContent: `Active URL in Automaten Web: ${active.url}`,
           interactiveElements: [],
           capturedAt: Date.now(),
         }
@@ -400,9 +429,37 @@ export function ensureOrbitWebBridge(): void {
       executeAction: async (action) => {
         if (action.type === 'navigate' && action.url && activeTabId) {
           await api.tabs.navigate(activeTabId, action.url)
-          return { success: true, message: `Navigated to ${action.url}` }
+          const pageContext = await api.page.getContext()
+          return { success: true, message: `Navigated to ${pageContext?.url || action.url}`, pageContext: pageContext || undefined }
         }
-        return { success: false, message: 'Full DOM automation requires Clover Desktop (Electron).' }
+        if (action.type === 'new_tab' && action.url) {
+          await api.tabs.create(action.url)
+          const pageContext = await api.page.getContext()
+          return { success: true, message: `Opened ${action.url} in new tab`, pageContext: pageContext || undefined }
+        }
+        if (action.type === 'click' && action.elementIndex != null && activeTabId) {
+          const ctx = await api.page.getContext()
+          const target = ctx?.interactiveElements?.find((el) => el.index === action.elementIndex)
+          if (target?.href) {
+            await api.tabs.navigate(activeTabId, target.href)
+            const nextCtx = await api.page.getContext()
+            return { success: true, message: `Opened link: ${target.text || target.href}`, pageContext: nextCtx || undefined }
+          }
+          return { success: false, message: 'Interactive click on non-link elements requires Automaten Desktop (Electron).' }
+        }
+        if (action.type === 'extract') {
+          const pageContext = await api.page.getContext()
+          return { success: true, message: `Extracted ${pageContext?.textContent?.length || 0} chars from page`, pageContext: pageContext || undefined }
+        }
+        if (action.type === 'wait') {
+          await new Promise((r) => setTimeout(r, Math.min(action.ms || 1000, 3000)))
+          const pageContext = await api.page.getContext()
+          return { success: true, message: 'Waited', pageContext: pageContext || undefined }
+        }
+        if (action.type === 'done') {
+          return { success: true, message: action.summary || 'Task completed' }
+        }
+        return { success: false, message: 'Full DOM interaction (typing/forms) requires Automaten Desktop (Electron).' }
       },
       captureScreenshot: async () => null,
     },

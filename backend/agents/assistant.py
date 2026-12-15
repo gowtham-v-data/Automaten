@@ -46,6 +46,8 @@ Rules:
 - Strictly follow the user's exact goal, values, names, URLs, and order—never substitute, alter, or skip any user-provided item.
 - Check Previous Steps carefully before planning the next step so you continue sequentially from the last completed item without repeating or skipping.
 - If the current URL is `orbit://newtab` or empty, your FIRST action MUST be `navigate` to a real website (e.g., `https://www.google.com`, `https://en.wikipedia.org`, or `https://github.com`).
+- For simple search prompts (e.g., "search python on wikipedia" or "open youtube lo-fi"), you may `navigate` directly to the site's search URL (such as `https://en.wikipedia.org/wiki/Special:Search?search=...` or `https://www.youtube.com/results?search_query=...`) or use `type` with `"submit": true`.
+- When the user asks to read, explain, or summarize content from the open page, read `Visible Text` inside `<untrusted_page_content>` and return `type: "done"` with a clear `summary`.
 - Use `elementIndex` (integer) from the provided interactiveElements list for `click` and `type`.
 - For `type` on a search box or spreadsheet cell, set `"submit": true` so the value commits immediately.
 - Set `requiresApproval: true` ONLY for sensitive actions: sending emails/messages, making purchases, deleting data, or logging in.
